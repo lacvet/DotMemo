@@ -59,6 +59,8 @@ export function aiApi({ core, rules, announce, onLock, readPicture }: AiParts) {
     agentGuide: {
       state: async () => (await agents()).state(),
       install: async (id) => (await agents()).install(id),
+      // 개발 실행과 시험이 진짜 사용자 폴더의 안내를 바꾸지 않게 한다
+      refresh: async () => (process.env['SNOTION_AGENT_HOME'] || (app.isPackaged && !isE2E) ? (await agents()).refresh() : { updated: [], failed: [] }),
       remove: async (id) => (await agents()).remove(id),
       text: async () => (await agents()).text()
     }

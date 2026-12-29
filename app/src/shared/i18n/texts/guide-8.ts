@@ -2,6 +2,42 @@ import type { TextTable } from '.'
 
 /** 5.34.0부터 1.0.0까지의 가이드와 새로운 기능 */
 export default {
+  'AI에게 말로 넣는 것이 늘었습니다': {
+    en: 'Ask an AI tool to add more',
+    ja: 'AIに頼んで入れられるものが増えました',
+    'zh-Hans': '可以让 AI 工具添加更多内容',
+    vi: 'Nhờ công cụ AI thêm được nhiều hơn'
+  },
+  'Claude Code와 Codex에 “내일 2시 회의 넣어 줘”, “다음 주 월요일 연차 넣어 줘”, “오늘 일지에 점검 결과 적어 줘”라고 하면 일정, 할 일, 일지, 연차, 알림까지 넣습니다. 앱에 뜨는 알림에서 바로 되돌립니다. 할 수 있는 말은 설정의 ‘AI’에 있습니다.': {
+    en: 'Tell Claude Code or Codex “Add a meeting tomorrow at 2”, “Add a day off next Monday” or “Put the inspection result in today’s journal”, and it adds events, tasks, journal lines, days off and reminders. Undo it right from the message in the app. “AI” in Settings lists what you can say.',
+    ja: 'Claude CodeやCodexに「明日2時の会議を入れて」「来週の月曜に休暇を入れて」「今日の日誌に点検結果を書いて」と頼むと、予定、タスク、日誌、休暇、通知まで入れます。アプリの通知からすぐ元に戻せます。頼める言葉は設定の「AI」にあります。',
+    'zh-Hans': '对 Claude Code 或 Codex 说“添加明天 2 点的会议”“下周一添加年假”“把检查结果写进今天的日志”，即可添加日程、待办、日志、年假和提醒。可在应用的提示中立即撤销。能说什么请看设置的“AI”。',
+    vi: 'Nói với Claude Code hoặc Codex “Thêm cuộc họp 2 giờ ngày mai”, “Thêm ngày phép thứ Hai tuần sau” hay “Ghi kết quả kiểm tra vào nhật ký hôm nay” để thêm lịch, việc, nhật ký, ngày phép và nhắc nhở. Hoàn tác ngay trong thông báo của ứng dụng. Xem những câu có thể nói trong “AI” của Cài đặt.'
+  },
+  '구성도가 든 보고서': {
+    en: 'Reports with diagrams',
+    ja: '構成図入りの報告書',
+    'zh-Hans': '带结构图的报告',
+    vi: 'Báo cáo có sơ đồ'
+  },
+  '“구성도를 그려서 보고서로 정리해 줘”라고 하면 AI가 결론부터 읽기 좋게 쓰고, 구성도와 흐름도를 본문에 그림으로 넣습니다. 그림은 앱이 인터넷 없이 그리고, 나중에 고칠 수 있습니다.': {
+    en: 'Say “Write a report with a system diagram” and the AI puts the conclusion first, keeps it easy to read, and adds diagrams and flowcharts to the note. The app draws them without the internet, and you can edit them later.',
+    ja: '「構成図を描いて報告書にまとめて」と頼むと、AIが結論から読みやすく書き、構成図やフロー図を本文に図として入れます。図はアプリがインターネットなしで描き、あとから直せます。',
+    'zh-Hans': '说“画出结构图并整理成报告”，AI 会先写结论，行文清晰，并把结构图和流程图放入正文。图由应用离线绘制，之后也可以修改。',
+    vi: 'Nói “Vẽ sơ đồ hệ thống và viết thành báo cáo”, AI sẽ nêu kết luận trước, viết dễ đọc và đưa sơ đồ, lưu đồ vào ghi chú. Ứng dụng tự vẽ không cần mạng và bạn có thể sửa sau.'
+  },
+  '새 스킬 이름 dotmemo': {
+    en: 'The skill is now called dotmemo',
+    ja: 'スキルの名前がdotmemoになりました',
+    'zh-Hans': '技能名称改为 dotmemo',
+    vi: 'Skill nay có tên dotmemo'
+  },
+  '예전에 넣은 안내(snotion-record)가 있으면 이 버전을 처음 켤 때 dotmemo로 바꾸고 알려 줍니다. 직접 고쳐 쓴 안내는 그대로 두며, 설정의 ‘AI’에서 ‘다시 넣기’를 누르면 바꿉니다.': {
+    en: 'If you added the guide before (snotion-record), it is changed to dotmemo the first time you open this version, and the app tells you. A guide you edited yourself is left alone. Click “Add again” under “AI” in Settings to change it.',
+    ja: '以前入れた案内（snotion-record）があれば、このバージョンを初めて開いたときにdotmemoへ変えてお知らせします。自分で書き直した案内はそのまま残し、設定の「AI」で「入れ直す」を押すと変わります。',
+    'zh-Hans': '如果以前添加过说明（snotion-record），首次打开此版本时会改为 dotmemo 并提示您。您自己修改过的说明保持不变，在设置的“AI”中点击“重新添加”即可更换。',
+    vi: 'Nếu trước đây bạn đã thêm hướng dẫn (snotion-record), nó sẽ được đổi thành dotmemo khi mở phiên bản này lần đầu và ứng dụng báo cho bạn. Hướng dẫn bạn đã tự sửa được giữ nguyên. Bấm “Thêm lại” trong “AI” của Cài đặt để đổi.'
+  },
   '구글 달력을 함께 보기': {
     en: 'See Google Calendar too',
     ja: 'Googleカレンダーも一緒に表示',
@@ -82,30 +118,6 @@ export default {
     ja: '設定の「一般」にある「祝日の国」で、韓国、日本、中国、ベトナム、アメリカから選ぶか、オフにできます。カレンダーと営業日の計算が合わせて変わります。変えなければ韓国のままです。',
     'zh-Hans': '在设置“常规”的“公共假日所属国家”中选择韩国、日本、中国、越南或美国，也可以关闭。日历和工作日计算会随之改变。不更改则仍为韩国。',
     vi: 'Trong mục “Chung” của Cài đặt, ở “Ngày lễ của nước”, chọn Hàn Quốc, Nhật Bản, Trung Quốc, Việt Nam hoặc Hoa Kỳ, hay tắt đi. Lịch và ngày làm việc thay đổi theo. Nếu không đổi thì vẫn là Hàn Quốc.'
-  },
-  '근거 기록을 열어도 남는 대화': {
-    en: 'Conversations stay when you open a source',
-    ja: '根拠のノートを開いても残る会話',
-    'zh-Hans': '打开依据笔记后对话仍保留',
-    vi: 'Mở ghi chú căn cứ mà không mất trò chuyện'
-  },
-  '‘기록에 묻기’에서 답의 근거가 된 기록을 열어도 묻던 대화가 남습니다. 알림의 ‘대화로 돌아가기’를 누르거나 ‘기록에 묻기’를 다시 열면 이어집니다. 창을 닫거나 앱을 잠그면 사라집니다.': {
-    en: 'In “Ask your notes”, opening a note that an answer is based on no longer loses the conversation. Click “Back to conversation” in the notice or open “Ask your notes” again to go on. It is gone once you close the window or lock the app.',
-    ja: '「ノートに質問」で回答の根拠になったノートを開いても、質問中の会話が残ります。通知の「会話に戻る」を押すか、「ノートに質問」をもう一度開くと続けられます。ウィンドウを閉じるかアプリをロックすると消えます。',
-    'zh-Hans': '在“向笔记提问”中打开回答所依据的笔记后，对话仍会保留。点击通知中的“返回对话”或再次打开“向笔记提问”即可继续。关闭窗口或锁定应用后会消失。',
-    vi: 'Trong “Hỏi ghi chú”, mở ghi chú làm căn cứ cho câu trả lời không còn làm mất cuộc trò chuyện. Bấm “Quay lại trò chuyện” trong thông báo hoặc mở lại “Hỏi ghi chú” để tiếp tục. Cuộc trò chuyện mất khi bạn đóng cửa sổ hoặc khóa ứng dụng.'
-  },
-  'AI 서버 점검': {
-    en: 'AI server check',
-    ja: 'AIサーバーの確認',
-    'zh-Hans': 'AI 服务器检查',
-    vi: 'Kiểm tra máy chủ AI'
-  },
-  '설정의 ‘AI’에서 ‘점검’을 누르면 이은 서버가 답하는지, 얼마나 빠른지, 할 일 뽑기와 일정 만들기를 쓸 수 있는지 보입니다. 지어낸 글만 보내고 기록은 보내지 않습니다.': {
-    en: 'Press “Check” under “AI” in settings to see whether the connected server answers, how fast it is, and whether finding tasks and creating events will work. Only made-up text is sent, never your notes.',
-    ja: '設定の「AI」で「確認」を押すと、接続したサーバーが答えるか、どのくらい速いか、タスクの抽出と予定の作成が使えるかを表示します。送るのは作り物の文章だけで、ノートは送りません。',
-    'zh-Hans': '在设置的“AI”中点击“检查”，即可查看已连接的服务器能否回答、速度如何，以及能否提取待办和创建日程。只发送虚构的文字，不发送笔记。',
-    vi: 'Bấm “Kiểm tra” trong mục “AI” của phần cài đặt để xem máy chủ đã kết nối có trả lời không, nhanh thế nào và có rút việc, tạo lịch được không. Chỉ gửi văn bản bịa ra, không gửi ghi chú.'
   },
   '말이나 그림으로 일정 등록': {
     en: 'Events from a sentence or a picture',

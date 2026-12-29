@@ -2,7 +2,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { type FormEvent, type ReactElement, type ReactNode, useEffect, useState } from 'react'
 import { addressRule, type AiModel, type AiState, readAddress, readPrompts } from '../../../../shared/ai'
-import type { AgentId, AgentState, GuideStatus } from '../../../../shared/agent-guide'
+import { AGENT_NAME as TOOL, AGENT_SKILL, type AgentId, type AgentState, type GuideStatus } from '../../../../shared/agent-guide'
 import { type Msg, tr, trLater } from '../../../../shared/i18n'
 import { num } from '../../../../shared/i18n/dates'
 import { api } from '../../lib/api'
@@ -115,9 +115,8 @@ function Prompts(): ReactElement {
 }
 
 // ── 이 컴퓨터의 AI 도구 ──
-const TOOL: Record<AgentId, string> = { claude: 'Claude Code', codex: 'Codex' }
 const STATUS: Record<GuideStatus, Msg> = {
-  none: trLater('넣지 않았습니다'), ready: trLater('넣었습니다'), old: trLater('앱의 자리나 안내가 바뀌었습니다. 다시 넣으세요'), other: trLater('같은 이름의 다른 안내가 있습니다. 넣으면 그 파일은 .bak으로 남깁니다')
+  none: trLater('넣지 않았습니다'), ready: trLater('넣었습니다'), old: trLater('앱의 자리나 안내가 바뀌었습니다. 다시 넣으세요'), renamed: trLater('예전 이름(snotion-record)으로 넣은 안내가 있습니다. 다시 넣으면 새 이름으로 바꿉니다'), other: trLater('같은 이름의 다른 안내가 있습니다. 넣으면 그 파일은 .bak으로 남깁니다')
 }
 function Guide({ id }: { id: AgentId }): ReactElement {
   const client = useQueryClient()
@@ -135,9 +134,29 @@ function Guide({ id }: { id: AgentId }): ReactElement {
       <p>{at.found || at.status === 'ready' ? tr(STATUS[at.status]) : tr('이 컴퓨터에서 {name}를 찾지 못했습니다. 설치한 뒤에 넣으세요.', { name })}</p>
       <div>{at.files.map((f) => <div key={f} className={s.path}>{f}</div>)}</div>
       <div className={s.line}>
-        {at.status !== 'ready' && <Button size="sm" disabled={busy || !at.found} onClick={() => act(() => api.agentGuide.install(id), tr('{name}에 안내를 넣었습니다. 새 대화에서 “DotMemo에 오늘 작업 정리해 줘”라고 해 보세요.', { name }))}>{at.status === 'old' ? tr('다시 넣기') : tr('안내 넣기')}</Button>}
-        {(at.status === 'ready' || at.status === 'old') && <Button size="sm" variant="ghost" disabled={busy} onClick={() => act(() => api.agentGuide.remove(id), tr('{name}에서 안내를 뺐습니다.', { name }))}>{tr('빼기')}</Button>}
+        {at.status !== 'ready' && <Button size="sm" disabled={busy || !at.found} onClick={() => act(() => api.agentGuide.install(id), tr('{name}에 안내를 넣었습니다. 새 대화에서 “DotMemo에 오늘 작업 정리해 줘”라고 해 보세요.', { name }))}>{at.status === 'old' || at.status === 'renamed' ? tr('다시 넣기') : tr('안내 넣기')}</Button>}
+        {(at.status === 'ready' || at.status === 'old' || at.status === 'renamed') && <Button size="sm" variant="ghost" disabled={busy} onClick={() => act(() => api.agentGuide.remove(id), tr('{name}에서 안내를 뺐습니다.', { name }))}>{tr('빼기')}</Button>}
       </div>
+    </div>
+  )
+}
+
+/** 안내를 넣은 뒤 AI에게 할 수 있는 말과 앱에 생기는 것 */
+const SAYS: readonly (readonly [Msg, Msg])[] = [
+  [trLater('“DotMemo에 오늘 작업 정리해 줘”'), trLater('새 기록. 정한 것과 할 일도 모읍니다')],
+  [trLater('“구성도를 그려서 보고서로 정리해 줘”'), trLater('본문에 그림으로 보이는 구성도와 흐름도, 표')],
+  [trLater('“내일 2시 회의 넣어 줘”, “4일부터 사흘 부산 출장”'), trLater('달력의 일정. 시간, 하루 종일, 여러 날')],
+  [trLater('“금요일까지 견적서 보내기, 할 일로 넣어 줘”'), trLater('할 일. 맡은 사람, 시간, 반복까지')],
+  [trLater('“오늘 일지에 점검 결과 적어 줘”'), trLater('그날 일지의 끝에 덧붙입니다')],
+  [trLater('“다음 주 월요일 연차 넣어 줘”'), trLater('연차와 반차. 쉬는 날은 뺍니다')],
+  [trLater('“회의 10분 전에 알려 줘”'), trLater('이 컴퓨터에 뜨는 알림')],
+  [trLater('“이 캡처도 같이 붙여 줘”'), trLater('기록에 그림과 파일 붙이기')]
+]
+function Says(): ReactElement {
+  return (
+    <div className={s.server}>
+      <dl className={s.says}>{SAYS.map(([say, does]) => <div key={tr(say)}><dt>{tr(say)}</dt><dd>{tr(does)}</dd></div>)}</dl>
+      <p className={s.muted}>{tr('이미 있는 것을 찾거나 고치거나 지우지는 못합니다. 넣은 것은 앱의 알림에서 바로 되돌릴 수 있습니다.')}</p>
     </div>
   )
 }
@@ -152,9 +171,10 @@ export function aiRows(): AiRowView[] {
     { label: tr('저장한 지시'), words: trLater('프롬프트 명령'), block: <Prompts /> },
     {
       head: tr('이 컴퓨터의 AI 도구'), spot: 'agents', label: TOOL.claude, words: trLater('클로드 코드 안내 스킬 기록 일정 자동'), block: <Guide id="claude" />,
-      desc: tr('“DotMemo에 오늘 작업 정리해 줘”, “내일 2시 회의 넣어 줘”라고 하면 기록과 일정을 만들게 안내 파일을 넣습니다. 누를 때만 쓰고, 우리가 만든 것만 지웁니다.')
+      desc: tr('AI에게 말로 시켜 기록, 일정, 할 일, 일지, 연차를 넣게 하는 안내 파일을 넣습니다. 누를 때 쓰고, 넣어 두었으면 새 버전을 처음 켤 때 새것으로 바꿔 알립니다. 우리가 만든 것만 지웁니다.')
     },
     { label: TOOL.codex, desc: tr('늘 읽는 지시 파일에는 안내를 가리키는 줄만 더하고, 적혀 있던 것은 그대로 둡니다.'), words: trLater('코덱스 안내 agents 기록 일정 자동'), block: <Guide id="codex" /> },
+    { label: tr('이렇게 말하면 됩니다'), desc: tr('안내를 넣은 AI의 새 대화에서 씁니다. Claude Code에서는 /{skill}로도 부릅니다.', { skill: AGENT_SKILL }), words: trLater('할 수 있는 것 예시 스킬 dotmemo 일정 할 일 일지 연차 알림'), block: <Says /> },
     {
       label: tr('다른 AI에 알려 주기'), desc: tr('같은 안내를 복사해 다른 AI의 지시에 붙여 넣습니다.'), words: trLater('안내 복사 cursor gemini copilot'),
       control: <Button onClick={() => void api.agentGuide.text().then((text) => api.clipboard.write({ text })).then(() => toast(tr('안내를 복사했습니다.'))).catch(toastError)}>{tr('안내 복사')}</Button>

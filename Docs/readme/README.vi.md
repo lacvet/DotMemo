@@ -61,6 +61,7 @@
 - AI tùy chọn: tóm tắt, rút ra việc cần làm, chỉnh văn, lập bảng, dịch
 - **AI**: Viết “họp thứ Ba 15 giờ, công tác ba ngày từ thứ Năm”, hoặc chụp màn hình có lịch, để nhận thẻ sự kiện và công việc; chỉ được lưu khi bạn xác nhận. Chữ trong ảnh được đọc ngay trên máy, ảnh không được gửi đi
 - **AI**: Hỏi trên ghi chú và hỏi tiếp; soạn biên bản họp từ bản chép lời, và bản tóm tắt ngày hoặc tuần
+- **AI**: Nhờ Claude Code hoặc Codex trên máy thêm ghi chú, lịch, việc, nhật ký và ngày phép, hoặc viết báo cáo có sơ đồ. Thêm hướng dẫn trong **Cài đặt → AI**
 - Nhập và xuất theo định dạng Obsidian, Notion, Logseq, Joplin, Evernote
 - Xuất Markdown, PDF, Word, HTML, PNG, văn bản, CSV, Excel; nhập bảng Excel/CSV
 

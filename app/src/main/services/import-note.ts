@@ -3,7 +3,7 @@ import { stat } from 'node:fs/promises'
 import { basename } from 'node:path'
 import { tr } from '../../shared/i18n'
 import { SPAN_COLORS, SPAN_SCOPE } from '../../shared/span'
-import type { ImportReport } from '../../shared/types'
+import type { EntryPriority, EntryStatus, ImportReport, OpenedFile } from '../../shared/types'
 import type { Core } from '../core'
 import { MAX_ATTACHMENT_BYTES } from '../repos/attachments'
 import { isAttachmentRef, isFileRef, readImage, replaceDests } from './export/links'
@@ -20,6 +20,12 @@ export interface NoteIn {
   start?: string
   end?: string
   until?: string
+  /** 하루뿐이어도 달력에 띠로 둔다. 시각이 없는 일정이다 */
+  band?: boolean
+  status?: EntryStatus
+  priority?: EntryPriority
+  /** 알림 시각(ISO) */
+  remind?: string
   /** 넣을 프로젝트. 없으면 project의 이름으로 찾거나 만든다 */
   projectId?: string | null
   project?: string
@@ -36,14 +42,16 @@ export interface NoteIn {
   find(dest: string): Promise<string | null>
 }
 
-/** reuse: 제목과 본문이 같은 기록이 있으면 오류 대신 그 기록을 돌려준다. made: 이번에 함께 가져온 기록의 원래 본문 */
-export async function saveNote(core: Core, note: NoteIn, report: ImportReport, made = new Map<string, string>(), reuse = false): Promise<{ id: string; isNew: boolean }> {
+/** reuse: 제목과 본문이 같은 기록이 있으면 오류 대신 그 기록을 돌려준다. never: 찾지 않고 늘 새로 만든다. made: 이번에 함께 가져온 기록의 원래 본문 */
+export async function saveNote(core: Core, note: NoteIn, report: ImportReport, made = new Map<string, string>(), reuse: boolean | 'never' = false): Promise<{ id: string; isNew: boolean; undo?: OpenedFile['undo'] }> {
   const { title, body, entryDate } = note
   const mark = body + (note.files ?? '')
-  if (reuse) {
-    const same = core.db.get<{ id: string }>('SELECT id FROM entries WHERE deleted_at IS NULL AND title = ? AND content = ? LIMIT 1', [title, body])
+  if (reuse === true) {
+    // 날짜나 시각을 적었으면 그것까지 같아야 한다. 같은 이름의 회의를 여러 날에 넣을 수 있다
+    const same = core.db.get<{ id: string }>("SELECT id FROM entries WHERE deleted_at IS NULL AND title = ? AND content = ? AND entry_date = COALESCE(?, entry_date) AND COALESCE(start_time, '') = COALESCE(?, start_time, '') LIMIT 1",
+      [title, body, entryDate ?? null, note.start ?? null])
     if (same) return { id: same.id, isNew: false }
-  } else {
+  } else if (!reuse) {
     // 날짜가 없거나 이번에 함께 가져온 파일은 내용까지 같아야 같은 기록으로 본다. 하루에 같은 제목으로 두 번 적을 수 있다.
     // 날짜가 다르면 내용이 같아도 다른 기록이다. 서식만 채운 주간 회의가 그렇다
     const same = core.db.all<{ id: string; content: string }>(`SELECT id, content FROM entries WHERE deleted_at IS NULL AND title = ? AND ${
@@ -59,12 +67,14 @@ export async function saveNote(core: Core, note: NoteIn, report: ImportReport, m
       report.projects++
     }
   }
-  const entry = core.entries.create({ title, content: body, entryDate, startTime: note.start, endTime: note.end, projectId: project, tags: note.tags, isPinned: note.isPinned, isFavorite: note.isFavorite })
+  const entry = core.entries.create({ title, content: body, entryDate, startTime: note.start, endTime: note.end, projectId: project, tags: note.tags, status: note.status, priority: note.priority, isPinned: note.isPinned, isFavorite: note.isFavorite })
   report.entries++
   made.set(entry.id, mark)
 
   // 여러 날이면 달력에 띠로도 둔다. 자세한 글은 기록에 있다
-  if (note.until && note.until > entry.entryDate) core.views.save({ name: title, scope: SPAN_SCOPE, type: 'list', config: { span: { from: entry.entryDate, to: note.until, color: SPAN_COLORS[0]!.value } } })
+  const undo: { views: string[]; reminders: string[] } = { views: [], reminders: [] }
+  if ((note.until && note.until > entry.entryDate) || note.band) undo.views.push(core.views.save({ name: title, scope: SPAN_SCOPE, type: 'list', config: { span: { from: entry.entryDate, to: note.until ?? entry.entryDate, color: SPAN_COLORS[0]!.value } } }).id)
+  if (note.remind) undo.reminders.push(core.reminders.create({ entryId: entry.id, title, remindAt: note.remind }).id)
 
   const next = await attach(core, entry.id, note, report)
   for (const file of note.extra ?? [])
@@ -73,7 +83,7 @@ export async function saveNote(core: Core, note: NoteIn, report: ImportReport, m
   if (note.created || note.updated)
     core.db.run('UPDATE entries SET created_at = COALESCE(?, created_at), updated_at = COALESCE(?, updated_at) WHERE id = ?', [note.created ?? null, note.updated ?? null, entry.id])
   core.changed('entries', [entry.id])
-  return { id: entry.id, isNew: true }
+  return { id: entry.id, isNew: true, undo }
 }
 
 const unread = (basename: string, dest: string, e: unknown): string => tr('{basename}: 파일을 읽지 못해 붙이지 않았습니다. {dest} ({why})', { basename, dest, why: e instanceof Error ? e.message : String(e) })

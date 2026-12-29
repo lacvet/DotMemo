@@ -1,5 +1,5 @@
 /** AI 서버 잇기, 정리, 기록에 묻기, 이 컴퓨터의 AI 도구에 안내 넣기. 서버는 이 컴퓨터 안의 가짜다 */
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test, type ElectronApplication, type Page } from '@playwright/test'
@@ -187,12 +187,91 @@ test('Codex에 안내를 넣고 뺀다. 없는 도구에는 넣지 않는다. �
   await shot('ai-agents')
   await add.last().click()
   await expect(settings.getByText('넣었습니다', { exact: true })).toBeVisible()
-  expect(readFileSync(join(root, 'home/.codex/AGENTS.md'), 'utf8')).toContain('snotion:start')
-  expect(readFileSync(join(root, 'home/.agents/skills/snotion-record/SKILL.md'), 'utf8')).toContain('until')
+  expect(readFileSync(join(root, 'home/.codex/AGENTS.md'), 'utf8')).toContain('dotmemo:start')
+  expect(readFileSync(join(root, 'home/.agents/skills/dotmemo/SKILL.md'), 'utf8')).toContain('until')
   await settings.getByRole('button', { name: '빼기' }).click()
   await expect.poll(() => existsSync(join(root, 'home/.codex/AGENTS.md'))).toBe(false)
   await page.keyboard.press('Escape')
   await command('ai')
   await expect(page.getByRole('dialog', { name: '기록에 묻기' }).getByRole('button', { name: 'AI 서버 잇기' })).toBeVisible()
   await shot('ai-none')
+})
+
+const HAND = join(import.meta.dirname, '../unit/services/agent-guide/copied-by-hand.md')
+const openPath = (path: string): Promise<unknown> => app.evaluate(({ app: a }, f) => a.emit('open-file', { preventDefault: () => {} }, f), path)
+const drop = (name: string, text: string): string => { const p = join(root, name); writeFileSync(p, text); return p }
+
+test('예전 이름의 안내가 있으면 새 버전에서 새 이름으로 바꾸고 알림창으로 알린다', async () => {
+  const at = (p: string): string => join(root, 'home', p)
+  await call('settings.setMany', { onboarding_completed: 'true', last_seen_version: '1.3.0-old' })
+  await app.close()
+  mkdirSync(at('.claude/skills/snotion-record'), { recursive: true })
+  cpSync(HAND, at('.claude/skills/snotion-record/SKILL.md'))
+  cpSync(HAND, at('.codex/snotion-record.md'))
+  writeFileSync(at('.codex/AGENTS.md'), 'S-Notion에 기록을 남기라고 하면 ~/.codex/snotion-record.md를 읽고 그대로 한다.\n')
+  // 자동 안내를 켠다
+  process.env['SNOTION_BACKGROUND'] = '1'
+  ;({ app, page, errors } = await launchApp(join(root, 'data')).finally(() => delete process.env['SNOTION_BACKGROUND']))
+  await page.waitForFunction(() => (window as { __snotionReady?: boolean }).__snotionReady)
+  // 새 소식이 먼저 떠 있으면 닫은 뒤에 나온다
+  const news = page.getByRole('dialog', { name: '새로운 기능' })
+  const told = page.getByRole('dialog', { name: 'AI 도구에 새 스킬을 등록했습니다' })
+  await expect(news).toBeVisible()
+  await page.waitForTimeout(3500)
+  await expect(told).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(told).toBeVisible({ timeout: 15_000 })
+  await expect(told).toContainText('Claude Code, Codex')
+  await shot('agent-notice')
+  expect([existsSync(at('.claude/skills/dotmemo/SKILL.md')), existsSync(at('.claude/skills/snotion-record')), existsSync(at('.codex/snotion-record.md'))]).toEqual([true, false, false])
+  await told.getByRole('button', { name: '할 수 있는 것 보기' }).click()
+  const settings = page.getByRole('dialog', { name: '설정' })
+  await expect(settings.getByText('넣었습니다', { exact: true })).toHaveCount(2)
+  await settings.getByText('이렇게 말하면 됩니다').scrollIntoViewIfNeeded()
+  await shot('agent-says')
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.setContentSize(720, 700))
+  await call('settings.set', 'theme', 'Dark')
+  await settings.getByText('이렇게 말하면 됩니다').scrollIntoViewIfNeeded()
+  await shot('agent-says-dark')
+})
+
+test('AI가 넘긴 파일로 일정, 일지, 연차를 넣고 알림에서 모두 되돌린다', async () => {
+  const views = async (scope: string): Promise<number> => (await call<unknown[]>('views.list', scope)).length
+  const undo = page.getByRole('button', { name: '실행 취소' })
+  await openPath(drop('trip.md', '---\ndotmemo: event\ntitle: 부산 출장\ndate: 2027-01-04\nuntil: 2027-01-06\n---\n- 묵는 곳\n'))
+  await expect(page.getByText('넣었습니다: 일정 ‘부산 출장’', { exact: false })).toBeVisible()
+  expect(await views('span')).toBe(1)
+  await undo.click()
+  await expect.poll(() => views('span')).toBe(0)
+  await openPath(drop('leave.md', '---\ndotmemo: leave\ndate: 2027-01-11\nuntil: 2027-01-12\n---\n'))
+  await expect(page.getByText('연차를 넣었습니다: 2027-01-11, 2027-01-12')).toBeVisible()
+  expect(await views('leave')).toBe(2)
+  await undo.last().click()
+  await expect.poll(() => views('leave')).toBe(0)
+  const day = await call<{ id: string }>('entries.journal', '2026-04-13', true)
+  await call('entries.update', day.id, { content: '아침에 적은 글\n' })
+  await openPath(drop('day.md', '---\ndotmemo: journal\ndate: 2026-04-13\n---\n- [ ] 견적서 >2026-04-17\n'))
+  await expect(page.locator('.ProseMirror').first()).toContainText('견적서')
+  expect(await content(day.id)).toMatch(/^아침에 적은 글\n[\s\S]*- \[ \] 견적서 >2026-04-17\n$/)
+  await undo.last().click()
+  await expect.poll(() => content(day.id)).toBe('아침에 적은 글\n')
+  await openPath(drop('wrong.md', '---\ndotmemo: event\ntitle: 회의\ndate: 내일\n---\n'))
+  await expect(page.getByText('date의 값 ‘내일’', { exact: false })).toBeVisible()
+  expect(readFileSync(join(root, 'wrong.md.result.txt'), 'utf8')).toMatch(/^ERROR\n/)
+})
+
+test('안내대로 쓴 보고서의 구성도와 SVG 그림, 표, 콜아웃이 본문에 보인다', async () => {
+  const guide = await call<string>('agentGuide.text')
+  const report = /^````markdown\n([\s\S]*?)^````$/m.exec(guide)![1]!
+  writeFileSync(join(root, '구성도.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="360" height="90" viewBox="0 0 360 90"><rect width="360" height="90" fill="#fff"/><rect x="10" y="20" width="140" height="50" rx="8" fill="#dbeafe" stroke="#2563eb"/><text x="80" y="50" text-anchor="middle" font-size="14">현장 PC</text><path d="M150 45h60" stroke="#475569" stroke-width="2"/><rect x="210" y="20" width="140" height="50" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="280" y="50" text-anchor="middle" font-size="14">기록 서버</text></svg>')
+  await openPath(drop('report.md', report.replace('## 결과', '![구성도](구성도.svg)\n\n## 결과')))
+  const body = page.locator('.ProseMirror').first()
+  await expect(body.locator('.diagram svg')).toContainText('API 서버', { timeout: 20_000 })
+  await expect.poll(() => body.locator('img[alt="구성도"]').evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(100)
+  await expect(body.locator('table')).toBeVisible()
+  await shot('agent-report')
+  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0]!.setContentSize(720, 900))
+  await call('settings.set', 'theme', 'Dark')
+  await expect(body.locator('.diagram svg')).toBeVisible()
+  await shot('agent-report-dark')
 })

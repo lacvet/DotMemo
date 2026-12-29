@@ -306,7 +306,7 @@ export function Dialog({ title, onClose, children, footer, width = 480, top, bar
   )
 }
 interface AskRequest {
-  id: number; kind: 'confirm' | 'prompt'; title: string; message?: string; confirmLabel?: string; danger?: boolean
+  id: number; kind: 'confirm' | 'prompt'; title: string; message?: string; confirmLabel?: string; cancelLabel?: string; danger?: boolean
   initial?: string; placeholder?: string; password?: boolean; resolve: (v: string | null) => void
 }
 /** 묻는 창은 쌓인다. 창이 떠 있는데 또 물으면 그 위에 새 창이 뜨고, 앞의 물음은 그대로 기다린다 */
@@ -317,7 +317,7 @@ const ask = (req: Omit<AskRequest, 'id'>): void => useAsk.setState((x) => ({ ask
  * 확인 대화상자. 되돌릴 수 없는 작업에만 쓰고, 되돌릴 수 있으면 토스트의 '실행 취소'를 쓴다.
  * danger: 지우거나 버리는 일. 초점을 [취소]에 두어 Enter 한 번이나 누르고 있는 Enter로 지워지지 않는다
  */
-export const confirm = (o: { title: string; message?: string; confirmLabel?: string; danger?: boolean }): Promise<boolean> =>
+export const confirm = (o: { title: string; message?: string; confirmLabel?: string; cancelLabel?: string; danger?: boolean }): Promise<boolean> =>
   new Promise((r) => ask({ kind: 'confirm', ...o, resolve: (v) => r(v !== null) }))
 export const prompt = (o: { title: string; message?: string; confirmLabel?: string; initial?: string; placeholder?: string; password?: boolean }): Promise<string | null> =>
   new Promise((r) => ask({ kind: 'prompt', ...o, resolve: r }))
@@ -352,7 +352,7 @@ function Ask({ req }: { req: AskRequest }): ReactElement {
       onClose={() => done(null)}
       footer={
         <>
-          <RDialog.Close asChild><Button ref={cancel} onKeyDown={once}>{tr('취소')}</Button></RDialog.Close>
+          <RDialog.Close asChild><Button ref={cancel} onKeyDown={once}>{req.cancelLabel ?? tr('취소')}</Button></RDialog.Close>
           <Button ref={ok} form={`ask-form-${req.id}`} onKeyDown={once} type="submit" variant={req.danger ? 'danger' : 'primary'} disabled={req.kind === 'prompt' && !value.trim()}>{req.confirmLabel ?? tr('확인')}</Button>
         </>
       }

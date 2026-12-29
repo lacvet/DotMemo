@@ -11,6 +11,23 @@ A released version is never changed. If one has to be withdrawn, it stays in thi
 
 ## [Unreleased]
 
+## [1.4.0]
+
+### Added
+
+- Claude Code and Codex can add calendar events (timed, all day or several days), tasks, journal lines, days off and reminders, not only notes. The app writes the result next to the file so the assistant can check it, and the message in the app undoes all of it.
+- The guide for those assistants now covers how to write a note that is easy to read, and how to add diagrams (Mermaid or SVG) that show as pictures.
+- Settings and the manual list what you can ask for.
+
+### Changed
+
+- The skill is named `dotmemo` instead of `snotion-record`. A guide you added before is replaced the first time you open this version, and the app tells you. A guide you edited yourself is left alone until you click “Add again”.
+
+### Fixed
+
+- Undoing an event of several days left its bar in the calendar.
+- A meeting with the same title and text as an earlier one was treated as already added, even on another day.
+
 ## [1.3.0]
 
 ### Added
@@ -58,6 +75,15 @@ The first public release. Before this, the app was called S-Notion and used the 
 ---
 
 ## 한국어
+
+### 1.4.0
+
+- **더한 것:** Claude Code와 Codex가 기록뿐 아니라 일정(시각, 하루 종일, 여러 날), 할 일, 일지, 연차, 알림도 넣습니다. 결과를 파일 옆에 적어 AI가 확인하고, 앱의 알림에서 모두 되돌립니다.
+- **더한 것:** AI에게 주는 안내에 읽기 좋게 쓰는 방법과, 본문에 그림으로 보이는 구성도(Mermaid, SVG)를 넣는 방법을 담았습니다.
+- **더한 것:** 할 수 있는 말을 설정과 설명서에 적었습니다.
+- **바뀐 것:** 스킬 이름이 `snotion-record`에서 `dotmemo`로 바뀌었습니다. 넣어 둔 안내는 이 버전을 처음 켤 때 바꾸고 알려 줍니다. 직접 고쳐 쓴 안내는 ‘다시 넣기’를 누를 때만 바꿉니다.
+- **고친 것:** 여러 날 일정을 되돌리면 달력의 띠가 남던 것.
+- **고친 것:** 제목과 글이 같은 회의를 다른 날에 넣으면 이미 넣은 것으로 보던 것.
 
 ### 1.3.0
 

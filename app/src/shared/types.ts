@@ -844,6 +844,11 @@ export interface OpenedFile {
   /** 새로 가져왔으면 true, 전에 가져온 기록을 찾았으면 false */
   isNew: boolean
   warnings: string[]
+  /** AI 도구가 시킨 것이면 무엇을 넣었는지. leave는 열 기록이 없어 id가 비어 있다 */
+  kind?: 'note' | 'event' | 'journal' | 'leave'
+  said?: string
+  /** 새 기록을 휴지통에 넣는 것 말고 되돌릴 것. 여러 날 일정의 띠와 연차, 알림, 일지에 더한 글 */
+  undo?: { views?: string[]; reminders?: string[]; carry?: CarryUndo }
 }
 
 export type LegacySourceKind = 'data-folder' | 'backup-zip' | 'database-file'

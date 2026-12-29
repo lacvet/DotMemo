@@ -7,7 +7,7 @@ import type { ImportReport, OpenedFile } from '../../shared/types'
 import type { Core } from '../core'
 import { isInside } from '../db/paths'
 import type { ProgressFn } from './data/files'
-import { saveNote } from './import-note'
+import { type NoteIn, saveNote } from './import-note'
 import { tr } from '../../shared/i18n'
 import { csvToTable } from '../../shared/markdown-table'
 
@@ -151,32 +151,40 @@ export async function importFiles(core: Core, paths: string[], projectId: string
 }
 /** 전에 연 파일을 이만큼 기억한다 */
 const MAX_OPENED = 100
+/** 머리글을 이미 읽어 확인한 글(order-file.ts). 파일에서 다시 읽지 않는다 */
+export type Given = Pick<NoteIn, 'title' | 'body' | 'entryDate' | 'start' | 'end' | 'until' | 'band' | 'project' | 'tags' | 'status' | 'priority' | 'remind'>
 /** 파일을 기록으로 가져와 연다. 같은 내용의 파일을 다시 열면 그사이 고친 기록이라도 그 기록을 연다 */
-export async function openFile(core: Core, path: string): Promise<OpenedFile> {
+export async function openFile(core: Core, path: string, given?: Given): Promise<OpenedFile & { projects: number }> {
   const report = emptyReport()
   await checkText(path)
   const hash = createHash('sha256').update(await readFile(path)).digest('hex').slice(0, 24)
   const opened = (core.settings.get('v5_opened_files') ?? '').split(',').filter(Boolean).map((x) => x.split(':') as [string, string])
   const known = core.db.get<{ id: string }>('SELECT id FROM entries WHERE id = ? AND deleted_at IS NULL', [opened.find(([h]) => h === hash)?.[1] ?? ''])
-  const { id, isNew } = known ? { id: known.id, isNew: false } : await importOne(core, path, null, report, true)
+  // 시킨 것은 제목과 글이 같아도 시각이나 알림이 다를 수 있다. 같은 파일을 다시 연 것만 이미 있는 것으로 본다
+  const { id, isNew, undo } = known ? { id: known.id, isNew: false, undo: undefined } : await importOne(core, path, null, report, given ? 'never' : true, new Map(), given)
   core.settings.setMany({ v5_opened_files: [[hash, id], ...opened.filter(([h]) => h !== hash)].slice(0, MAX_OPENED).map((x) => x.join(':')).join(',') })
-  return { id, title: core.entries.require(id).title, isNew, warnings: report.warnings }
+  return { id, title: core.entries.require(id).title, isNew, warnings: report.warnings, projects: report.projects, ...(undo && { undo }) }
 }
 export const tagCount = (core: Core): number => core.db.get<{ n: number }>('SELECT COUNT(*) AS n FROM tags')!.n
 
-async function checkText(path: string): Promise<void> {
+export async function checkText(path: string): Promise<void> {
   const info = await stat(path)
   if (!info.isFile()) throw new Error(tr('파일이 아닙니다.'))
   if (info.size > MAX_TEXT) throw new Error(tr('20MB보다 큰 텍스트 파일은 가져올 수 없습니다.'))
 }
 
 /** reuse: 제목과 본문이 같은 기록이 있으면 오류 대신 그 기록을 돌려준다. made: 이번에 함께 가져온 기록의 원래 본문 */
-async function importOne(core: Core, path: string, projectId: string | null, report: ImportReport, reuse = false, made = new Map<string, string>()): Promise<{ id: string; isNew: boolean }> {
+async function importOne(core: Core, path: string, projectId: string | null, report: ImportReport, reuse: boolean | 'never' = false, made = new Map<string, string>(), given?: Given): ReturnType<typeof saveNote> {
   const ext = extname(path).toLowerCase()
   const name = basename(path, extname(path)).normalize('NFC')
   if (!['.md', '.markdown', '.txt', '.csv', '.tsv'].includes(ext)) throw new Error(tr('지원하지 않는 형식입니다. MD, TXT, CSV만 가져올 수 있습니다.'))
   await checkText(path)
   const text = decodeText(await readFile(path))
+  const root = await realpath(dirname(path))
+  // 프로젝트별 폴더로 내보낸 ZIP은 첨부가 한 단계 위에 있다. 그 폴더만 예외로 허용한다.
+  const shared = join(root, '..', 'attachments')
+  const find = (dest: string): Promise<string | null> => locate(dest, root, shared)
+  if (given) return saveNote(core, { ...given, from: basename(path), find }, report, made, reuse)
   const parsed = ext === '.md' || ext === '.markdown' ? readFrontMatter(text) : { meta: {} as FrontMatter, body: text }
   const { meta } = parsed
   let { body } = parsed
@@ -203,12 +211,9 @@ async function importOne(core: Core, path: string, projectId: string | null, rep
   title ||= (nameDate && name.slice(10).replace(/^[_\s-]+/, '')) || name
   const entryDate = isDate(meta.date) ?? nameDate ?? undefined
 
-  const root = await realpath(dirname(path))
-  // 프로젝트별 폴더로 내보낸 ZIP은 첨부가 한 단계 위에 있다. 그 폴더만 예외로 허용한다.
-  const shared = join(root, '..', 'attachments')
   return saveNote(core, {
     from: basename(path), title, body, entryDate, start: meta.start, end: meta.end, until: meta.until, projectId, project: meta.project, tags: meta.tags, isPinned: meta.pinned, isFavorite: meta.favorite,
-    created: isoTime(meta.created), updated: isoTime(meta.updated), extra: keepOriginal ? [path] : [], find: (dest) => locate(dest, root, shared)
+    created: isoTime(meta.created), updated: isoTime(meta.updated), extra: keepOriginal ? [path] : [], find
   }, report, made, reuse)
 }
 async function locate(dest: string, root: string, shared: string): Promise<string | null> {

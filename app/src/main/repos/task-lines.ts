@@ -162,7 +162,10 @@ export function appendItems(body: string, items: readonly string[]): string {
 export function dropAdded(body: string, before: string, after: string): string | null {
   if (!after.startsWith(before)) return null
   const bare = (line: string): string => line.replace(/\r$/, '')
-  const added = after.slice(before.length).split('\n').map(bare).filter((l) => l.startsWith('- [ ] '))
+  const all = after.slice(before.length).split('\n').map(bare).filter((l) => l.trim())
+  const added = all.filter((l) => l.startsWith('- [ ] '))
+  // 할 일이 아닌 글도 더했으면(일지에 덧붙인 글) 일부만 빼지 않는다. 울타리는 코드 블록을 닫은 줄이다
+  if (all.some((l) => !l.startsWith('- [ ] ') && !/^\s*(?:`{3,}|~{3,})$/.test(l))) return null
   const lines = body.split('\n')
   const count = (list: string[], line: string): number => list.filter((l) => bare(l) === line).length
   const just = after.split('\n')

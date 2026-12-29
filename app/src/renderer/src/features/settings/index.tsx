@@ -12,6 +12,7 @@ import { toast, toastError } from '../../lib/toast'
 import { flushEditors } from '../editor'
 import { flushToEnd } from '../shell/actions'
 import { MindMap } from '../views'
+import { useAgentNotice } from './agent-notice'
 import { BlockedLink } from './BlockedLink'
 import { FocusTimer, openFocusTimer } from './FocusTimer'
 import { FIXED_KEYS } from './keys'
@@ -132,6 +133,7 @@ export function DialogHost(): ReactElement | null {
   const auto = !!info?.autoDialogs
   const [welcome, closeWelcome] = useWelcome(auto, info?.version)
   useUiFont()
+  useAgentNotice(auto && isMain && !welcome, info?.version)
   useDialogCommands(auto)
   useSyncEvents(isMain)
   useEffect(() => {

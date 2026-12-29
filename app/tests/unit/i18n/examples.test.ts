@@ -4,8 +4,8 @@ import { type Lang, setTexts } from '../../../src/shared/i18n'
 import { readQuickTask } from '../../../src/shared/quick-task'
 
 const today = '2026-12-24'
-/** 예문이 든 글. 따옴표 안이나 쌍점 뒤가 예문이다 */
-const examples = Object.entries(allTexts()).filter(([k]) => /내일 14시|금요일까지/.test(k))
+/** 예문이 든 글. 따옴표 안이나 쌍점 뒤가 예문이다. ‘넣어 줘’는 AI에게 하는 말이라 뺀다 */
+const examples = Object.entries(allTexts()).filter(([k]) => /내일 14시|금요일까지/.test(k) && !k.includes('할 일로 넣어 줘'))
 /** 언어마다 예문에 쓰는 날짜 */
 const DATED = /[Tt]omorrow|Friday|明日|金曜日|明天|周五|[Nn]gày mai|thứ sáu/
 const inside = (t: string): string[] => {

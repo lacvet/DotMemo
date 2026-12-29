@@ -310,9 +310,9 @@ export default {
     en: 'claude code guide skill note event automatic', ja: 'クロード コード 案内 スキル ノート 予定 自動',
     'zh-Hans': 'claude code 说明 技能 笔记 日程 自动', vi: 'claude code hướng dẫn skill ghi chú lịch tự động'
   },
-  '“DotMemo에 오늘 작업 정리해 줘”, “내일 2시 회의 넣어 줘”라고 하면 기록과 일정을 만들게 안내 파일을 넣습니다. 누를 때만 쓰고, 우리가 만든 것만 지웁니다.': {
-    en: 'Adds a guide file so that “Write up today’s work in DotMemo” or “Add a meeting tomorrow at 2” creates notes and events. It is written only when you click, and only our own file is ever removed.', ja: '「DotMemoに今日の作業をまとめて」「明日2時の会議を入れて」と頼むとノートや予定を作れるよう、案内ファイルを入れます。押したときだけ書き、このアプリが作ったものだけを消します。',
-    'zh-Hans': '添加说明文件后，说“把今天的工作整理到 DotMemo”或“添加明天 2 点的会议”就会创建笔记和日程。仅在点击时写入，也只删除本应用创建的文件。', vi: 'Thêm tệp hướng dẫn để khi nói “Ghi lại việc hôm nay vào DotMemo” hay “Thêm cuộc họp 2 giờ ngày mai” sẽ tạo ghi chú và lịch. Chỉ ghi khi bạn bấm và chỉ xóa tệp do ứng dụng tạo.'
+  'AI에게 말로 시켜 기록, 일정, 할 일, 일지, 연차를 넣게 하는 안내 파일을 넣습니다. 누를 때 쓰고, 넣어 두었으면 새 버전을 처음 켤 때 새것으로 바꿔 알립니다. 우리가 만든 것만 지웁니다.': {
+    en: 'Adds a guide file so you can ask an AI tool to add notes, events, tasks, journal lines and days off. It is written when you click. If you have added it, it is updated the first time you open a new version, and the app tells you. Only our own files are removed.', ja: 'AIに言葉で頼んで、ノート、予定、タスク、日誌、休暇を入れられるようにする案内ファイルを入れます。押したときに書き、入れてあれば新しいバージョンを初めて開いたときに新しくしてお知らせします。このアプリが作ったものだけを消します。',
+    'zh-Hans': '添加说明文件后，可以让 AI 工具添加笔记、日程、待办、日志和年假。点击时写入；如已添加，首次打开新版本时会更新并提示您。只删除本应用创建的文件。', vi: 'Thêm tệp hướng dẫn để bạn nhờ công cụ AI thêm ghi chú, lịch, việc, nhật ký và ngày phép. Tệp được ghi khi bạn bấm. Nếu đã thêm, tệp được cập nhật khi mở phiên bản mới lần đầu và ứng dụng báo cho bạn. Chỉ xóa tệp do ứng dụng tạo.'
   },
   '늘 읽는 지시 파일에는 안내를 가리키는 줄만 더하고, 적혀 있던 것은 그대로 둡니다.': {
     en: 'Only a few lines that point to the guide are added to the instruction file it always reads. What was there stays as it is.', ja: 'いつも読む指示ファイルには案内を指す行だけを足し、書いてあったものはそのままにします。',

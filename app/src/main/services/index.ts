@@ -210,8 +210,8 @@ export function installServices(core: Core, host: ServiceHost): Services {
         return importFiles(core, paths, projectId ?? null, (n, m) => progress('import-files', n, m))
       },
       async openFile(path) {
-        const { openFile } = await import('./import-files')
-        return openFile(core, path)
+        const { openDocument } = await import('./order-file')
+        return openDocument(core, path)
       },
       saveMarkdownAs(markdown, format, name) {
         return exporter.saveMarkdownAs(markdown, format, name, this.event.sender)

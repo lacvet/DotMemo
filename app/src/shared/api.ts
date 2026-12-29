@@ -442,7 +442,7 @@ export const API_SHAPE: Shape = {
     state: true, models: true, save: true, forget: true, pick: true, draft: true, find: true, run: true, stop: true,
     lookUp: true, talk: true, plan: true, ready: true, readPicture: true, check: true
   },
-  agentGuide: { state: true, install: true, remove: true, text: true },
+  agentGuide: { state: true, install: true, refresh: true, remove: true, text: true },
   google: GOOGLE_API,
   exporter: { run: true, privacy: true, importFiles: true, openFile: true, saveMarkdownAs: true, saveCsv: true, saveXlsx: true },
   lock: { state: true, unlock: true, lockNow: true, enable: true, change: true, disable: true },
