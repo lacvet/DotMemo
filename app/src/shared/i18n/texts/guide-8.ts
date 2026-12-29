@@ -2,6 +2,18 @@ import type { TextTable } from '.'
 
 /** 5.34.0부터 1.0.0까지의 가이드와 새로운 기능 */
 export default {
+  '주간 보고서에 다른 기록의 글도': {
+    en: 'Text from other notes in the weekly report',
+    ja: '週間レポートにほかのノートの文章も',
+    'zh-Hans': '周报也可包含其他笔记的内容',
+    vi: 'Báo cáo tuần có cả nội dung ghi chú khác'
+  },
+  '보고서 오른쪽의 ‘다른 기록에 적은 글’을 켜면 제목을 붙인 기록에 적은 글도 금주 실적에 들어갑니다. 지금까지는 일지의 글만 들어가고 다른 기록은 제목만 나왔습니다. 처음에는 꺼져 있습니다.': {
+    en: 'Turn on “Text from other notes” on the right of the report and the text of titled notes goes into done this week. Until now only journal text was included and other notes showed just their titles. It’s off at first.',
+    ja: 'レポートの右の「ほかのノートに書いた文章」をオンにすると、タイトルのあるノートの文章も今週の実績に入ります。これまでは日誌の文章だけが入り、ほかのノートはタイトルだけでした。最初はオフです。',
+    'zh-Hans': '开启报告右侧的“其他笔记中写的内容”后，有标题的笔记内容也会放入本周完成。此前只包含日志内容，其他笔记只显示标题。默认关闭。',
+    vi: 'Bật “Nội dung từ ghi chú khác” ở bên phải báo cáo thì nội dung của ghi chú có tiêu đề cũng vào kết quả tuần này. Trước đây chỉ có nội dung nhật ký, ghi chú khác chỉ hiện tiêu đề. Lúc đầu mục này tắt.'
+  },
   'AI가 쓰는 말투 고르기': {
     en: 'Choose the tone AI writes in',
     ja: 'AIの文体を選べます',
@@ -145,18 +157,6 @@ export default {
     ja: '設定の「AI」で「確認」を押すと、接続したサーバーのモデルが画像を読めるか、埋め込みが使えるかもわかります。数字を描いた小さな画像と短い文章だけを送り、ノートは送りません。',
     'zh-Hans': '在设置的“AI”中点击“检查”，还会告知所连服务器的模型能否读取图片、能否使用嵌入。只发送一张画有数字的小图片和简短文字，不会发送笔记。',
     vi: 'Bấm “Kiểm tra” trong “AI” của Cài đặt sẽ cho biết thêm mô hình trên máy chủ có đọc được ảnh không và embedding có dùng được không. Chỉ gửi một ảnh nhỏ vẽ con số và vài từ ngắn, không gửi ghi chú.'
-  },
-  '그림 속 일본어와 중국어 읽기': {
-    en: 'Japanese and Chinese text in images',
-    ja: '画像内の日本語と中国語を読み取り',
-    'zh-Hans': '识别图片中的日语和中文',
-    vi: 'Đọc chữ Nhật và chữ Trung trong ảnh'
-  },
-  '기록에 붙인 그림에서 일본어와 중국어 글자도 읽어 찾기에 나옵니다. 한 그림에 여러 언어가 섞여 있어도 됩니다. 이미 붙여 둔 그림은 뒤에서 한 번 다시 읽습니다.': {
-    en: 'Text in the images you attach is now read in Japanese and Chinese too, so you can find it by searching. One image can mix languages. Images you already attached are read once more in the background.',
-    ja: 'ノートに添付した画像の日本語と中国語も読み取り、検索で見つかるようになりました。1枚の画像に複数の言語が混ざっていても読み取ります。添付済みの画像は、裏側で一度だけ読み直します。',
-    'zh-Hans': '现在也能读取笔记所附图片中的日语和中文，并可通过搜索找到。一张图片中混有多种语言也可以。已附加的图片会在后台重新读取一次。',
-    vi: 'Chữ Nhật và chữ Trung trong ảnh đính kèm nay cũng được đọc và tìm thấy khi tìm kiếm. Một ảnh có thể lẫn nhiều ngôn ngữ. Ảnh đã đính kèm trước đây sẽ được đọc lại một lần ở chế độ nền.'
   },
   '말이나 그림으로 일정 등록': {
     en: 'Events from a sentence or a picture',

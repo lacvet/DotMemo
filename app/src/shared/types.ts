@@ -415,6 +415,8 @@ export interface ReportOptions {
   week?: number
   /** 주간 보고서의 실적에 일지에 적은 글을 넣는다 */
   journal?: boolean
+  /** 제목을 붙인 다른 기록에 적은 글도 넣는다 */
+  notes?: boolean
   /** AI로 보낼 글이다. 보내지 않기로 한 태그가 붙은 기록을 뺀다 */
   forAi?: boolean
 }
@@ -738,6 +740,8 @@ export interface ReportPick {
   links: boolean
   /** 일지에 적은 글을 주간 보고서에 넣을지. 남에게 내는 글이라 직접 켠 때(true)만 넣는다. false면 넣지 않기로 한 것이라 묻지도 않는다. 5.11까지는 이 값을 모르고 그대로 둔다 */
   journal?: boolean
+  /** 일지가 아닌 기록에 적은 글도 넣을지. 직접 켠 때만 넣는다. 1.6.0까지는 이 값을 모르고 그대로 둔다 */
+  notes?: boolean
   /** 분기, 반기, 연간 정리. 뺀 것과 프로젝트마다 보일 줄(0은 모두). 5.20까지는 이 값을 모르고 그대로 둔다 */
   review?: { off: string[]; lines: number; blank: boolean }
 }

@@ -44,7 +44,7 @@ const KEPT: Readonly<Record<string, readonly [count: number, why: string]>> = {
   'renderer/src/features/settings/Print.tsx': [1, '하려던 일의 값'],
   'renderer/src/features/settings/Settings.tsx': [2, '언어를 찾는 여러 나라 말과 템플릿 변수'],
   'renderer/src/features/settings/Templates.tsx': [12, '템플릿 변수의 이름'],
-  'renderer/src/features/settings/changelog.ts': [942, '최근 다섯 버전보다 앞선 변경 내역은 한국어로만 있다'],
+  'renderer/src/features/settings/changelog.ts': [944, '최근 다섯 버전보다 앞선 변경 내역은 한국어로만 있다'],
   'renderer/src/features/settings/parts.tsx': [1, '글꼴을 재는 글자'],
   'renderer/src/features/shell/input.ts': [1, '검색 연산자'],
   'renderer/src/features/shell/match.ts': [1, '초성으로 찾는 규칙'],

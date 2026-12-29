@@ -52,6 +52,7 @@ export default {
   '보고서에 넣을 것': { en: 'Include in report', ja: 'レポートに入れるもの', 'zh-Hans': '要加入报告的内容', vi: 'Đưa vào báo cáo' },
   '넣을 내용 고르기': { en: 'Choose what to include', ja: '入れる内容を選択', 'zh-Hans': '选择要加入的内容', vi: 'Chọn nội dung' },
   '넣을 내용': { en: 'What to include', ja: '入れる内容', 'zh-Hans': '要加入的内容', vi: 'Nội dung đưa vào' },
+  '다른 기록에 적은 글': { en: 'Text from other notes', ja: 'ほかのノートに書いた文章', 'zh-Hans': '其他笔记中写的内容', vi: 'Nội dung từ ghi chú khác' },
   '일지에 적은 글': { en: 'Text from journals', ja: '日誌に書いた文章', 'zh-Hans': '日志中写的内容', vi: 'Nội dung từ nhật ký' },
   '출처 링크': { en: 'Source links', ja: '出典リンク', 'zh-Hans': '来源链接', vi: 'Liên kết nguồn' },
   '화면에 보이기': { en: 'Show on screen', ja: '画面に表示', 'zh-Hans': '在屏幕上显示', vi: 'Hiện trên màn hình' },

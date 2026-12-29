@@ -111,6 +111,8 @@ const TASK = /^(?:(?:[-*+]|\d+[.)])\s+)+\[[ xX]\](?:\s|$)/
 const MOVED = /(?: >\d{4}-\d{2}-\d{2})? → \[\[([^\]|]+)\]\]$/
 /** 글 없이 파일만 붙인 줄 */
 const FILE = /^(?:[-*+]\s+)?\[[^\]]*\]\(<?(?!https?:|mailto:|#)[^)]*\)$/i
+/** 앱이 AI가 넣은 기록 끝에 붙인 ‘이어진 기록: [[…]]’(order-fit.ts). 한 일이 아니다 */
+const KIN = /^(?:이어진 기록|Related notes|関連するノート|相关笔记|Ghi chú liên quan)[:：] ?\[\[[^\]\n]+\]\](?: · \[\[[^\]\n]+\]\])*$/
 /** 일지에 글로 적은 줄. 보고서의 다른 곳에 나오는 할 일·정한 것·이슈와 제목·표·코드·그림은 뺀다 */
 export function journalLines(content: string): { text: string; at: number }[] {
   const out: { text: string; at: number }[] = []
@@ -134,7 +136,7 @@ export function journalLines(content: string): { text: string; at: number }[] {
       table = true
       if (out.at(-1)?.at === at - 1) out.pop()
     }
-    if (level || table || box === 'skip' || s.startsWith('|') || s.startsWith('<!--') || TASK.test(s) || FILE.test(s)) return
+    if (level || table || box === 'skip' || s.startsWith('|') || s.startsWith('<!--') || TASK.test(s) || FILE.test(s) || KIN.test(s)) return
     // 빠른 메모의 시각과 구버전 상자의 이름
     if (q !== undefined && /^(?:⚡ ?\d{1,2}:\d{2}|\S+ \*\*[A-Z]+\*\*)$/u.test(q)) return
     const moved = MOVED.exec(s)
@@ -214,12 +216,15 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
     }
     // 앱이 자동으로 만들고 아무것도 적지 않은 날짜 기록은 뺀다
     const blank = (i.title.trim() === dayTitle(i.date) || i.title.trim() === i.date) && i.content.replace(/^# .*/, '').trim() === ''
-    const written = weekly && o.journal && isJournal(i) ? journalLines(i.content) : undefined
-    const title = (project: string | null, lines?: string[]): Todo => ({ text: bare(nameOf(i), marks), person: null, due: null, when: [], project, from: i.title, lines })
+    const diary = isJournal(i)
+    const written = weekly && (diary ? o.journal : o.notes) ? journalLines(i.content) : undefined
+    const text = bare(nameOf(i), marks)
+    // 제목이 없으면 첫 줄이 이름이 된다. 같은 글을 두 번 적지 않는다
+    const title = (project: string | null, lines?: string[]): Todo => ({ text, person: null, due: null, when: [], project, from: i.title, lines: lines?.[0] === text ? lines.slice(1) : lines })
     if (written?.length) {
-      // 일지에 적은 글은 줄의 프로젝트마다 나눈다
+      // 적은 글은 줄의 프로젝트마다 나눈다
       for (const [project, list] of Map.groupBy(written, (x) => i.at(x.at))) if (inScope(project)) titles.push(title(project, list.map((x) => bare(x.text, marks))))
-    } else if (inScope(known(i.pid)) && !i.todos.length && !blank && !(written && titleDate(i.title))) titles.push(title(known(i.pid)))
+    } else if (inScope(known(i.pid)) && !i.todos.length && !blank && !(diary && written && titleDate(i.title))) titles.push(title(known(i.pid)))
   }
   const seen = new Set(own.map((i) => i.id))
   for (const t of tasks) {

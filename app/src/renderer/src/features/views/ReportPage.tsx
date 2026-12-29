@@ -62,6 +62,7 @@ function Draft({ kind }: { kind: DraftKind }): ReactElement {
     sections: sections.filter((x) => !off.has(x.id)).map((x) => x.id),
     ...(chosen && { projects: chosen }),
     ...(kind === 'weekly' && pick.journal === true && { journal: true }),
+    ...(kind === 'weekly' && pick.notes === true && { notes: true }),
     ...(week && { week })
   }
   // 일지에 적은 글은 처음에 넣지 않는다. 넣을지 정한 적이 없으면 글이 있다고 보고서 밖에서 알린다
@@ -99,7 +100,12 @@ function Draft({ kind }: { kind: DraftKind }): ReactElement {
               {sections.map((x) => (
                 <Fragment key={x.id}>
                   <Check on={!off.has(x.id)} onChange={(on) => savePick({ ...pick, [kind]: [...flip(off, [x.id], !on)] })}>{x.label}</Check>
-                  {kind === 'weekly' && x.id === 'done' && <Check depth={1} disabled={off.has('done')} on={pick.journal === true} onChange={(on) => savePick({ ...pick, journal: on })}>{tr('일지에 적은 글')}</Check>}
+                  {kind === 'weekly' && x.id === 'done' && (
+                    <>
+                      <Check depth={1} disabled={off.has('done')} on={pick.journal === true} onChange={(on) => savePick({ ...pick, journal: on })}>{tr('일지에 적은 글')}</Check>
+                      <Check depth={1} disabled={off.has('done')} on={pick.notes === true} onChange={(on) => savePick({ ...pick, notes: on })}>{tr('다른 기록에 적은 글')}</Check>
+                    </>
+                  )}
                 </Fragment>
               ))}
             </fieldset>

@@ -183,6 +183,23 @@ describe('일지에 적은 글을 주간 보고서에 넣기', () => {
     expect(c.tasks.undated().length + c.tasks.list({ includeDone: true }).length).toBe(tasks)
     expect(part(at({ journal: true }), '금주 실적')).toEqual(part(on, '금주 실적'))
   })
+  it('다른 기록에 적은 글도 켜면 제목 아래에 넣는다. 할 일이 든 기록도 빠지지 않는다', async () => {
+    const { c } = await week()
+    c.entries.create({ title: '2호기 압력 점검', entryDate: '2026-12-25', content: '압력이 기준을 넘음\n\n- [ ] 온도 재기\n\n참고: [[현장 메모]]\n\n이어진 기록: [[현장 메모]] · [[2026-12-01]]\n\n相关笔记：[[현장 메모]]' })
+    c.entries.create({ title: '', entryDate: '2026-12-26', content: '제목 없는 글\n둘째 줄' })
+    const at = (o: ReportOptions = {}): string[] => part(report(c.db, 'weekly', '2026-12-24', o, '2026-12-24'), '금주 실적')
+    // 일지만 켜면 다른 기록은 제목만 나온다
+    expect(at({ journal: true })).toEqual(expect.arrayContaining(['  - 견적서 받음', '- 현장 메모']))
+    expect(at({ journal: true }).join()).not.toMatch(/제목만 나온다|압력이|둘째 줄/)
+    const both = at({ journal: true, notes: true }).join('\n')
+    expect(both).toContain('  - 견적서 받음')
+    expect(both).toContain('- 현장 메모\n  - 회의록이라 제목만 나온다')
+    expect(both).toContain('- 2호기 압력 점검\n  - 압력이 기준을 넘음\n  - 참고: 현장 메모\n- 제목 없는 글\n  - 둘째 줄')
+    expect(both).not.toMatch(/이어진 기록|相关笔记/)
+    // 이것만 켜면 일지의 글은 넣지 않는다
+    expect(at({ notes: true }).join()).toContain('회의록이라 제목만 나온다')
+    expect(at({ notes: true }).join()).not.toContain('견적서 받음')
+  })
   it('같은 날짜의 일지가 둘이어도 글이 빠지지 않고, 제목을 바꾼 일지는 제목으로 적는다', async () => {
     const c = await openCore()
     const j = c.entries.journal('2026-12-22', true)!

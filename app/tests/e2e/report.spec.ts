@@ -256,6 +256,21 @@ test('일지에 적은 글은 넣겠다고 한 때만 주간 보고서에 넣고
   await expect(page.locator('[data-body] .ProseMirror li li')).toHaveText(['견적서 받아 비교표에 넣음', '이대리 전화. 납기가 밀림', '현장 방문'])
 })
 
+test('제목을 붙인 기록에 적은 글도 골라서 넣고, 그 선택을 기억한다', async () => {
+  await page.evaluate((day) => window.snotion.entries.create({ title: '2호기 압력 점검', content: '압력이 기준을 넘음\n\n- [ ] 온도 재기\n', entryDate: day }), today)
+  const s = screen('보고서')
+  const box = s.getByRole('checkbox', { name: '다른 기록에 적은 글' })
+  const item = s.getByRole('article').getByRole('listitem').filter({ hasText: '2호기 압력 점검' }).getByRole('listitem')
+  await side().getByRole('button', { name: '보고서' }).click()
+  await expect(box).not.toBeChecked()
+  await expect(s.getByRole('article')).not.toContainText('압력이 기준을 넘음')
+  await box.click()
+  await expect(item).toHaveText(['압력이 기준을 넘음'])
+  if (process.env['SNOTION_SHOTS']) await page.screenshot({ path: `${process.env['SNOTION_SHOTS']}/report-notes.png` })
+  await page.reload()
+  await side().getByRole('button', { name: '보고서' }).click()
+  await expect(item).toHaveText(['압력이 기준을 넘음'])
+})
 test('키보드로 보고서 종류를 옮겨도 초점이 고른 칸에 남는다', async () => {
   await add('점검', '이상 없음\n')
   await side().getByRole('button', { name: '보고서' }).click()

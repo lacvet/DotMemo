@@ -11,6 +11,12 @@ A released version is never changed. If one has to be withdrawn, it stays in thi
 
 ## [Unreleased]
 
+## [1.7.0]
+
+### Added
+
+- The weekly report can include the text of titled notes, not only journals, with “Text from other notes”. It is off at first. When it is on, notes that contain tasks are listed too.
+
 ## [1.6.0]
 
 ### Added
@@ -104,6 +110,10 @@ The first public release. Before this, the app was called S-Notion and used the 
 ---
 
 ## 한국어
+
+### 1.7.0
+
+- **더한 것:** 주간 보고서의 금주 실적에 일지뿐 아니라 제목을 붙인 기록의 글도 넣을 수 있습니다(‘다른 기록에 적은 글’). 처음에는 꺼져 있고, 켜면 할 일이 든 기록도 나옵니다.
 
 ### 1.6.0
 
