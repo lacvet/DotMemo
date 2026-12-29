@@ -1,0 +1,75 @@
+/*
+ * 움직임의 시간, 곡선, 모양을 여기에만 적는다. 값은 lib/motion.ts의 TIME과 같다(tests/unit/motion.test.ts가 견준다).
+ * --t-*는 색과 옅기, --m-*는 자리와 크기에 쓴다. '줄이기'는 --m-*와 --move를 0으로 만들어 옅어짐만 남긴다.
+ * 자리와 크기는 transform, translate, scale로만 바꾼다. 흐림, 그림자, 폭과 높이는 움직이지 않는다.
+ */
+:root {
+  /* 눌림 / 작은 변화 / 화면과 창 / 가장 긴 것 / 나갈 때 */
+  --t-press: 100ms;
+  --t-small: 140ms;
+  --t-view: 200ms;
+  --t-long: 300ms;
+  --t-leave: 110ms;
+  --m-press: var(--t-press);
+  --m-small: var(--t-small);
+  --m-view: var(--t-view);
+  --m-long: var(--t-long);
+  /* 옮기는 거리에 곱한다. 0이면 옮기지 않는다 */
+  --move: 1;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  /* CSS 모듈은 @keyframes의 이름을 파일마다 바꾼다. 그래서 이름 대신 이 변수로 쓴다: animation: var(--in-rise) */
+  --in-fade: in-fade var(--t-small) var(--ease);
+  --in-pop: in-pop var(--t-small) var(--ease);
+  --in-rise: in-rise var(--t-view) var(--ease);
+  --in-drop: in-drop var(--t-view) var(--ease);
+  --in-right: in-right var(--t-view) var(--ease);
+  --in-dialog: in-dialog var(--t-view) var(--ease);
+  /* 막대는 왼쪽에서, 기둥은 바닥에서 차오른다. 자리는 transform-origin으로 정한다 */
+  --in-bar: in-bar var(--m-long) var(--ease) backwards;
+  --in-column: in-column var(--m-long) var(--ease) backwards;
+  /* 0.3초 안에 끝나면 자리 그림을 보이지 않는다. 한 번 나타난 뒤에는 움직이지 않는다 */
+  --in-wait: in-fade var(--t-view) var(--ease) 300ms backwards;
+  /* 스크롤에 맞춰 나타난다. animation-timeline과 함께 쓴다 */
+  --edge: edge linear both;
+  --shake: shake var(--m-long) var(--ease);
+  /* 찾은 자리를 두르는 테두리. 조금 크게 시작해 좁혀 든다 */
+  --in-ring: in-ring var(--m-long) var(--ease) backwards;
+  --busy: busy 1.1s var(--ease) infinite;
+  /* 답을 기다리는 점 */
+  --pulse: pulse 1.2s var(--ease) infinite alternate;
+}
+[data-motion='less'] { --pulse: none; --m-press: 0ms; --m-small: 0ms; --m-view: 0ms; --m-long: 0ms; --move: 0; }
+[data-motion='off'] {
+  --t-press: 0ms; --t-small: 0ms; --t-view: 0ms; --t-long: 0ms; --t-leave: 0ms; --move: 0;
+  /* 0ms로 두면 Radix가 오지 않는 '끝났다'는 신호를 기다려 닫은 메뉴가 남는다 */
+  --in-fade: none; --in-pop: none; --in-rise: none; --in-drop: none; --in-dialog: none; --in-right: none; --in-bar: none; --in-column: none; --shake: none; --in-ring: none; --pulse: none;
+}
+/* 키보드로 연 메뉴와 창. lib/motion.ts의 overlay()가 단다 */
+[data-instant] { animation: none !important; }
+/* 설정을 읽기 전에 그리는 화면도 운영체제의 '동작 줄이기'를 따른다 */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion]) { --pulse: none; --m-press: 0ms; --m-small: 0ms; --m-view: 0ms; --m-long: 0ms; --move: 0; }
+}
+
+@keyframes edge { to { opacity: 1; } }
+@keyframes in-fade { from { opacity: 0; } }
+@keyframes in-pop { from { opacity: 0; translate: 0 calc(-4px * var(--move)); scale: calc(1 - 0.03 * var(--move)); } }
+@keyframes in-rise { from { opacity: 0; translate: 0 calc(8px * var(--move)); } }
+@keyframes in-drop { from { opacity: 0; translate: 0 calc(-8px * var(--move)); } }
+@keyframes in-right { from { opacity: 0; translate: calc(20px * var(--move)) 0; } }
+@keyframes in-dialog { from { opacity: 0; translate: 0 calc(10px * var(--move)); scale: calc(1 - 0.02 * var(--move)); } }
+@keyframes in-bar { from { scale: 0 1; } }
+@keyframes in-column { from { scale: 1 0; } }
+@keyframes in-ring { from { opacity: 0; scale: calc(1 + 0.12 * var(--move)); } }
+@keyframes shake { 25% { translate: calc(-6px * var(--move)) 0; } 50% { translate: calc(5px * var(--move)) 0; } 75% { translate: calc(-3px * var(--move)) 0; } }
+/* 끝을 모르는 진행. 줄이면 옮기지 않고 가득 찬 옅은 막대로 보인다 */
+@keyframes pulse { from { opacity: 0.25; scale: 0.8; } }
+@keyframes busy { from { translate: -100% 0; } to { translate: 340% 0; } }
+
+/* 닫힌 메뉴와 창, 지운 줄의 모습. lib/motion.ts의 leave()가 잠깐 남긴다. 누를 수 없고 읽히지 않는다 */
+[data-leaving] { pointer-events: none !important; }
+[data-leaving], [data-leaving] * { animation: none !important; transition: none !important; }
+
+/* 테마를 바꿀 때만 쓴다. 바뀌는 동안에도 아래 화면을 누를 수 있다 */
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--t-view); animation-timing-function: var(--ease); }

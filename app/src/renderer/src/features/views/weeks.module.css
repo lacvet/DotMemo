@@ -1,0 +1,30 @@
+/* 달력의 주차: 줄 맨 앞의 숫자, 머리글 옆의 숫자, 회사 숫자에 맞추는 칸 */
+.no {
+  display: grid; place-items: start center; min-width: 0; padding-top: 8px; font-size: 12px; line-height: 14px;
+  font-variant-numeric: tabular-nums; color: var(--text-muted); border-radius: var(--r-sm);
+}
+button.no:hover { background: var(--hover); color: var(--text); }
+button.no:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
+/* 작은 달력에서는 날짜와 같은 높이의 가운데에 둔다 */
+.no[data-small='true'] { place-items: center; width: 100%; height: 28px; padding: 0; }
+/* 아직 적지 않은 해의 숫자는 짐작이다 */
+.no[data-guess], .badge[data-guess] { text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.badge {
+  flex: none; padding: 2px 8px; border-radius: var(--r); background: var(--bg-sunken); color: var(--text-2);
+  font-size: 13px; line-height: 20px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+/* 좁으면 새 기록 단추가 다음 줄로 밀리지 않게 줄인다 */
+@container (max-width: 760px) { .wide { display: none; } .badge { padding: 2px 4px; } }
+button.badge:hover { background: var(--bg-selected); color: var(--text); }
+
+.pop { padding: 12px; display: grid; gap: 8px; }
+.why { font-size: 13px; line-height: 20px; color: var(--text-muted); }
+.match { display: grid; gap: 6px; }
+.match > div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+.match > div > button { margin-left: 4px; }
+.match p { font-size: 13px; line-height: 20px; color: var(--text-muted); }
+.match p b { font-weight: 600; color: var(--text); }
+.match p[data-bad] { color: var(--danger-text); }
+.number { width: 52px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }

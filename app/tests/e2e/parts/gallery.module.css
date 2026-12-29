@@ -1,0 +1,10 @@
+.room { display: flex; gap: 12px; height: 100vh; padding: 12px; background: var(--bg-side); }
+.rail { align-self: flex-start; }
+.stage { position: relative; flex: 1; min-width: 0; display: grid; place-items: center; }
+.paper { width: min(720px, 90%); height: 60%; background: linear-gradient(135deg, #dbe7fd, #9db9f5); box-shadow: var(--shadow-pop); }
+.side { display: flex; flex-direction: column; gap: 12px; width: 260px; overflow: hidden auto; margin: -12px; padding: 12px; box-sizing: content-box; }
+.line { display: grid; grid-template-columns: 56px 1fr; align-items: center; min-height: 32px; font-size: 13px; color: var(--text-2); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 6px; }
+.zoom { width: 120px; padding: 0 8px; }
+.key { width: 10px; height: 10px; rotate: 45deg; border: 1.5px solid var(--control); border-radius: 2px; }
+.key[data-on] { background: var(--accent); border-color: var(--accent); }

@@ -1,0 +1,42 @@
+/* 설정의 1주차 기준. 옅은 칸은 창 위에 놓이므로 어두운 화면에서도 보이게 글자색을 조금 섞는다 */
+.box { --tint: color-mix(in srgb, var(--text) 4%, transparent); display: grid; gap: 12px; }
+.list { display: grid; gap: 6px; }
+.basis { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-lg); cursor: pointer; }
+.basis:hover { background: var(--hover); }
+.basis[data-on='true'] { border-color: var(--accent); background: var(--accent-soft); color: var(--on-soft); }
+.basis:has(input:focus-visible) { outline: 2px solid var(--border-focus); outline-offset: 1px; }
+.basis input { appearance: none; flex: none; width: 16px; height: 16px; margin: 2px 0 0; border: 1.5px solid var(--text-3); border-radius: 50%; outline: none; }
+.basis input:checked { border: 5px solid var(--accent-fill); background: var(--on-accent); }
+.text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.text strong { font-weight: 500; }
+.text span { font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+.basis[data-on='true'] .text span, .basis[data-on='true'] .now { color: inherit; }
+.now { flex: none; font-size: 13px; line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.now b { font-size: 15px; font-weight: 700; color: var(--text); }
+.basis[data-on='true'] .now b { color: inherit; }
+
+.company { display: grid; gap: 12px; padding: 12px; border-radius: var(--r-lg); background: var(--tint); }
+.years { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.years caption { text-align: left; font-size: 13px; color: var(--text-muted); padding-bottom: 4px; }
+.years th { width: 72px; text-align: left; font-weight: 500; }
+.years :is(th, td) { height: 36px; border-top: 1px solid var(--border); padding: 0; }
+.years td:last-child { width: 1%; white-space: nowrap; text-align: right; }
+.years [data-guess] :is(th, td) { color: var(--text-muted); }
+.years em { margin-left: 8px; padding: 1px 6px; border-radius: var(--r-sm); background: var(--tint); font-style: normal; font-size: 12px; }
+.pop { padding: 8px; }
+
+.weeks {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.weeks li { display: grid; align-content: start; gap: 1px; padding: 8px 10px; border-radius: var(--r); background: var(--tint); min-width: 0; }
+.weeks li > :is(span, small) { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+.weeks b { font-size: 15px; line-height: 20px; font-weight: 600; }
+.weeks [data-now='true'] { background: var(--accent-soft); color: var(--on-soft); }
+.weeks [data-now='true'] > :is(span, small) { color: inherit; }
+/* 사이에 다른 주가 빠져 있다 */
+.weeks .gap { margin-left: 12px; }
+@container (max-width: 520px) {
+  .weeks { grid-auto-flow: row; }
+  .weeks .gap { margin: 6px 0 0; }
+}

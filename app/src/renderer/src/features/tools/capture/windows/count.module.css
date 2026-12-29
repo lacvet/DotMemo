@@ -1,0 +1,5 @@
+.clear, .clear body { background: transparent; }
+.count {
+  display: grid; place-items: center; height: 100%; border-radius: 50%; background: rgb(0 0 0 / 0.8);
+  font: 600 44px/1 var(--font-ui); font-variant-numeric: tabular-nums; color: #ffffff;
+}

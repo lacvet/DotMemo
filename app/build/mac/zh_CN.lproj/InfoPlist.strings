@@ -1,0 +1,4 @@
+"Image" = "图片";
+"Video" = "视频";
+"NSMicrophoneUsageDescription" = "录制会议或屏幕时，会录下所选麦克风的声音。录下的声音不会通过互联网发送。";
+"NSAudioCaptureUsageDescription" = "录屏时，会将电脑播放的声音录入视频。声音只保存在此电脑上。";

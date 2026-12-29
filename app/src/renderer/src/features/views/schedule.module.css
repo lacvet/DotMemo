@@ -1,0 +1,123 @@
+/* 월·주 달력 칸. 모아보기의 달력 보기와 달력 화면이 함께 쓴다 */
+.wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 32px 16px; }
+.nav { display: flex; align-items: center; gap: 4px; height: 44px; flex: none; }
+.month { font-size: 16px; font-weight: 600; padding: 2px 8px; margin-left: -8px; border-radius: var(--r); }
+.month:hover { background: var(--hover); }
+.title { flex-wrap: wrap; row-gap: 4px; }
+.title .month { font: inherit; letter-spacing: inherit; }
+.dayOff { margin-left: 4px; font-size: 13px; color: var(--danger-text); }
+/* 회사가 일하는 공휴일은 이름만 옅게 남긴다 */
+.dayOff[data-off='false'] { color: var(--text-muted); }
+.dayOff[data-leave] { color: var(--success); }
+.wd { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); font-size: 12px; color: var(--text-muted); height: 24px; flex: none; text-align: right; padding-right: 0; }
+.wd span { padding-right: 8px; }
+.wd [data-sun] { color: var(--danger-text); }
+/* 주차를 보이면 맨 앞에 좁은 열이 하나 생긴다. 끄면 격자는 그대로 일곱 칸이다 */
+.wd[data-weeks], .grid[data-weeks] { grid-template-columns: 36px repeat(7, minmax(0, 1fr)); }
+.wd[data-weeks] span:first-child { padding: 0; text-align: center; }
+.wk { display: grid; min-width: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--text) 2.5%, var(--bg)); }
+.grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); border-top: 1px solid var(--border); border-left: 1px solid var(--border); outline: none; }
+.cell { position: relative; min-width: 0; min-height: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: var(--cell, 4px); display: flex; flex-direction: column; gap: 2px; outline: none; overflow: visible clip; transition: background var(--t-small) var(--ease); }
+.cell:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
+.cell[data-out='true'] { background: color-mix(in srgb, var(--text) 2.5%, var(--bg)); }
+.cell[data-over='true'] { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--border-focus); }
+.cell[data-picked='true'] { background: color-mix(in srgb, var(--accent) 7%, var(--bg)); }
+.cellHead { display: flex; align-items: center; justify-content: flex-end; height: 22px; flex: none; position: relative; container: head / inline-size; }
+.add { opacity: 0; margin-right: auto; }
+.cell:hover .add ~ .off, .cell:focus-within .add ~ .off { padding-left: 2px; }
+.cell:hover .add, .cell:focus-within .add, .cell:focus .add { opacity: 1; }
+.num { font-size: 12px; min-width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 999px; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.cell[data-off='true'] .num { color: var(--danger-text); }
+.cell[data-out='true'] .num { color: var(--faint); }
+.off { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 4px; font-size: 12px; color: var(--danger-text); }
+/* 좁은 칸에서는 숨은 단추의 자리까지 이름에 쓰고, 세 글자도 들어가지 않으면 빨간 날짜만 남긴다 */
+@container head (max-width: 85px) {
+  .add { position: absolute; left: 0; top: -1px; }
+  .cell:hover .add ~ .off, .cell:focus-within .add ~ .off { visibility: hidden; }
+}
+@container head (max-width: 65px) { .off { display: none; } }
+.cell[data-off='false'] .off { color: var(--text-muted); }
+.cell[data-out='true'] .off { color: var(--faint); }
+.cell[data-today='true'] .num { background: var(--link); color: var(--bg); font-weight: 700; }
+/* 이어진 연차가 칸의 끝까지 닿도록 옆으로는 자르지 않는다 */
+.items { container: items / inline-size; display: flex; flex-direction: column; gap: 2px; min-height: 0; flex: 1; overflow: visible clip; }
+/* 시간이 없는 기록과 연차는 채운 막대, 시간이 있는 것은 점과 시간, 할 일은 네모로 구분한다. 색은 프로젝트다 */
+.ev { --tone: var(--c, var(--text-2)); display: flex; align-items: center; gap: var(--ev-gap, 5px); height: var(--ev-h, 22px); flex: none; padding: 0 var(--ev-pad, 6px); border-radius: var(--r-sm); font-size: 12px; font-weight: 500; min-width: 0; width: 100%; text-align: left; color: color-mix(in srgb, var(--tone) 30%, var(--text)); background: color-mix(in srgb, var(--tone) 15%, var(--bg)); outline: none; touch-action: none; }
+.ev i { flex: none; width: 7px; height: 7px; margin: 0 2px 0 1px; border-radius: 50%; background: var(--tone); }
+.ev small { font-size: inherit; font-weight: 400; color: var(--text-2); }
+/* 항목이 적은 칸에서는 이름을 두 줄까지 보인다 */
+.items[data-roomy='true'] .ev { height: auto; min-height: 22px; align-items: flex-start; padding-block: 3px; line-height: 16px; }
+.items[data-roomy='true'] .ev svg { margin-top: 2px; }
+.items[data-roomy='true'] .ev i { margin-top: 5px; }
+.items[data-roomy='true'] .ev > span:last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; }
+.ev:hover { background-color: color-mix(in srgb, var(--tone) 24%, var(--bg)); }
+.ev:focus-visible { box-shadow: 0 0 0 2px var(--border-focus); }
+.ev[data-ghost='true'] { opacity: 0.35; }
+.ev[data-on='true'] { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.ev[data-kind='task'], .ev[data-kind='reminder'], .ev[data-timed='true'] { background: none; color: var(--text); font-weight: 400; }
+.ev[data-kind='task'] svg { color: var(--tone); }
+.ev[data-kind='reminder'] svg { color: var(--warning); }
+.ev[data-kind='task']:hover, .ev[data-kind='reminder']:hover, .ev[data-timed='true']:hover { background: var(--hover); }
+.ev[data-done='true'] { text-decoration: line-through; opacity: 0.65; }
+.ev svg { flex: none; }
+/* 좁은 칸에서는 이름이 먼저다. 자리가 있으면 시간을 아래 줄에 두고, 없으면 뺀다(시간순으로 놓이고, 마우스를 올리면 보인다) */
+@container items (max-width: 150px) {
+  .items:not([data-roomy='true']) .ev time { display: none; }
+  .items[data-roomy='true'] .ev:has(> time) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 5px; }
+  .items[data-roomy='true'] .ev:has(> time) > :is(i, svg) { grid-area: 1 / 1; }
+  .items[data-roomy='true'] .ev:has(> time) > span:last-child { grid-area: 1 / 2; -webkit-line-clamp: 1; }
+  .items[data-roomy='true'] .ev:has(> time) > time { grid-area: 2 / 2; }
+}
+/* 아주 좁으면 여백을 줄여 글자를 더 보인다. 잘린 것을 알 수 있게 말줄임표는 남긴다 */
+@container items (max-width: 90px) {
+  .ev { --ev-pad: 3px; --ev-gap: 4px; }
+  .ev i { margin-right: 0; }
+}
+/* 지난 것은 한 단계 옅게. 밀린 할 일은 그대로 눈에 띈다 */
+.ev[data-past='true']:not([data-late='true']) { color: var(--text-muted); }
+.ev[data-past='true']:not([data-late='true']) i, .ev[data-past='true']:not([data-late='true']) svg { opacity: 0.6; }
+.ev[data-past='true'][data-kind='entry'][data-timed='false'], .ev[data-past='true'][data-kind='leave'] { --fill: 16%; background-color: color-mix(in srgb, var(--tone) 8%, var(--bg)); }
+.ev[data-late='true'], .ev[data-late='true'] svg { color: var(--danger-text); }
+/* 연차. 반차는 막대의 반만, 반반차는 반의반만 채운다 */
+.ev[data-kind='leave'] { --c: var(--success); }
+.ev[data-part='am'], .ev[data-part='pm'], .ev[data-part='quarter'] { --at: 50%; --dir: to right; background: linear-gradient(var(--dir), color-mix(in srgb, var(--tone) var(--fill, 20%), var(--bg)) var(--at), transparent 0); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 30%, var(--bg)); }
+.ev[data-part='pm'] { --dir: to left; }
+.ev[data-part='quarter'] { --at: 25%; }
+.ev[data-prev='true'] { margin-left: calc(-1 * var(--cell, 4px)); width: calc(100% + var(--cell, 4px)); padding-left: calc(var(--ev-pad, 6px) + var(--cell, 4px)); border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.ev[data-next='true'] { width: calc(100% + var(--cell, 4px)); border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.ev[data-prev='true'][data-next='true'] { width: calc(100% + 2 * var(--cell, 4px)); }
+.ev[data-quiet='true'] > * { visibility: hidden; }
+/* 이어진 띠는 어느 칸에서나 한 줄이다 */
+.items[data-roomy='true'] .ev:is([data-prev='true'], [data-next='true']) { height: var(--ev-h, 22px); }
+.items[data-roomy='true'] .ev:is([data-prev='true'], [data-next='true']) > span:last-child { display: block; white-space: nowrap; }
+/* 여러 날 일정. 이름은 첫 칸에만 두고 이어진 칸 위로 길게 적는다. 칸의 폭은 .items(100cqi)에 여백 둘과 선 1px이다 */
+.ev[data-kind='span'][data-prev='true'] { margin-left: calc(-1 * var(--cell, 4px) - 1px); width: calc(100% + var(--cell, 4px) + 1px); padding-left: calc(var(--ev-pad, 6px) + var(--cell, 4px) + 1px); }
+.ev[data-kind='span'][data-prev='true'][data-next='true'] { width: calc(100% + 2 * var(--cell, 4px) + 1px); }
+.items .ev[data-kind='span'] > span:last-child {
+  position: relative; z-index: 1; flex: none; width: calc(var(--run, 1) * (100cqi + 2 * var(--cell, 4px) + 1px) - 2 * var(--cell, 4px) - 2 * var(--ev-pad, 6px) - var(--ev-gap, 5px) - 14px); pointer-events: none;
+}
+.items .ev { margin-top: calc(var(--skip, 0) * (var(--ev-h, 22px) + 2px)); }
+/* 띠가 있는 칸에서는 위의 것이 모두 한 줄이라야 옆 칸과 높이가 맞는다 */
+.items[data-roomy='true'][data-bands='true'] .ev:is([data-kind='leave'], [data-kind='span']) { height: var(--ev-h, 22px); min-height: 0; }
+.items[data-roomy='true'][data-bands='true'] .ev:is([data-kind='leave'], [data-kind='span']) > span:last-child { display: block; white-space: nowrap; }
+.ev[data-past='true'][data-kind='span'] { background-color: color-mix(in srgb, var(--tone) 10%, var(--bg)); }
+.ev time { color: var(--text-muted); font-variant-numeric: tabular-nums; flex: none; }
+.lift { box-shadow: 0 0 0 1px var(--border), 0 6px 16px rgb(0 0 0 / 0.2) !important; background: var(--bg-elev) !important; width: 180px; }
+.rest { height: 18px; line-height: 18px; padding: 0 6px; font-size: 12px; color: var(--text-muted); text-align: left; border-radius: var(--r-sm); flex: none; }
+.rest:hover { background: var(--hover); color: var(--text); }
+.pop { padding: 8px; }
+.popHead { font-weight: 600; font-size: 13px; padding: 2px 6px 6px; display: block; }
+.popList { display: grid; gap: 2px; max-height: 320px; overflow: auto; }
+/* 주 보기는 제목이 길다. 좁을 때 새 기록 단추가 다음 줄로 밀리지 않게 줄이고, 주차까지 붙으면 더 줄인다 */
+@container (max-width: 760px) {
+  .title[data-unit='week'] h1 { font-size: 24px; }
+  .title[data-unit='day'] h1 { font-size: 20px; line-height: 28px; }
+  .title[data-unit='week'][data-badge] { column-gap: 6px; }
+  .title[data-unit='week'][data-badge] h1 { font-size: 20px; }
+}
+@container (max-width: 640px) {
+  .wrap { padding: 0 12px 12px; }
+  .wd[data-weeks], .grid[data-weeks] { grid-template-columns: 24px repeat(7, minmax(0, 1fr)); }
+  /* 칸(.items)도 컨테이너라, 화면의 폭은 변수로 물려준다 */
+  .grid { --cell: 2px; --ev-pad: 4px; --ev-gap: 3px; --ev-h: 20px; }
+}

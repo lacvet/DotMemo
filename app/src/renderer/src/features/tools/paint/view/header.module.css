@@ -1,0 +1,38 @@
+.expert {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; height: 28px; margin-right: 4px; padding: 0 10px 0 8px; border-radius: var(--r);
+  font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--bg-elev); box-shadow: 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.1);
+}
+.expert:hover, .expert[data-state='open'] { background: var(--active); }
+.expert svg { color: var(--link); }
+.note { padding: 10px 12px 12px; font-size: 13px; line-height: 20px; color: color-mix(in srgb, var(--text-2) 58%, var(--text)); }
+.note strong { display: block; margin-bottom: 2px; font-size: 14px; font-weight: 600; color: var(--text); }
+.tabs { display: flex; gap: 2px; min-width: 0; overflow: hidden; padding: 2px; isolation: isolate; }
+.tab { position: relative; display: flex; align-items: center; min-width: 0; height: 34px; border-radius: var(--r); font-size: 13px; color: var(--text-muted); }
+.tab:hover { color: var(--text); }
+.tab > button:first-child { display: flex; align-items: center; gap: 8px; min-width: 0; height: 100%; padding: 0 4px 0 6px; }
+.tab canvas { flex: none; width: 36px; height: 24px; border-radius: 4px; box-shadow: 0 0 0 1px var(--border); }
+.tab i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); }
+.tab[data-on='true'] { flex-shrink: 0; max-width: 260px; color: var(--text); font-weight: 600; }
+.tab[data-on='true']::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: var(--r); background: var(--bg-elev);
+  box-shadow: 0 0 0 1px var(--border), 0 1px 3px rgb(0 0 0 / 0.08);
+}
+.shut {
+  flex: none; display: grid; place-items: center; width: 20px; height: 20px; margin-right: 6px; border-radius: var(--r-sm);
+  color: var(--text-muted); opacity: 0;
+}
+.shut:focus-visible { opacity: 1; }
+.tab:hover .shut, .tab[data-on='true'] .shut { opacity: 1; }
+.shut:hover { background: var(--hover); color: var(--text); }
+.plus { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r); color: var(--text-muted); }
+.plus:hover { background: var(--hover); color: var(--text); }
+@media (max-width: 1000px) {
+  .tab:not([data-on='true']) span { display: none; }
+}
+.save { display: flex; margin-left: 4px; }
+.save > button:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.save > button:last-child { margin-left: 1px; padding: 0 6px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+@media (max-width: 900px) {
+  .expert { padding: 0 7px; }
+  .expert span { display: none; }
+}

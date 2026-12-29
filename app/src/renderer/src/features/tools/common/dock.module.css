@@ -1,0 +1,39 @@
+/* 다른 앱 위에 떠 있는 도구 막대. 밝은 화면에서는 어두운 선이, 어두운 화면에서는 밝은 선이 끝을 드러낸다 */
+.help {
+  max-width: 560px; padding: 4px 12px; border-radius: 99px; font: 500 13px/20px var(--font-ui); text-align: center; color: #ffffff; background: rgb(0 0 0 / 0.78);
+}
+.help:empty { display: none; }
+.bar, .card {
+  color: var(--text); background: var(--bg-elev); border-radius: var(--r-lg);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.3), 0 0 0 2px rgb(0 0 0 / 0.24), 0 8px 24px rgb(0 0 0 / 0.36);
+}
+.bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 2px; padding: 6px; }
+.bar > i { width: 1px; margin: 8px 4px; background: var(--border-soft); }
+.item {
+  position: relative; display: grid; justify-items: center; align-content: center; gap: 4px; min-width: 62px; height: 54px; padding: 0 9px;
+  border-radius: var(--r); font: 500 12px/16px var(--font-ui); white-space: nowrap; color: var(--text-2);
+  transition: background-color var(--t-small) var(--ease), color var(--t-small) var(--ease), scale var(--m-press) var(--ease);
+}
+.item kbd { position: absolute; top: 3px; right: 6px; font: 500 11px/14px var(--font-ui); color: var(--faint); }
+.item svg { margin-top: 2px; }
+.item[aria-keyshortcuts='Esc'] { min-width: 78px; }
+.item:hover { color: var(--text); background: var(--hover); }
+.item:active { scale: calc(1 - 0.04 * var(--move)); }
+/* 하나만 고르는 것은 꽉 채우고, 켜고 끄는 것은 옅게 칠한다 */
+.item[aria-pressed='true'] { color: var(--on-accent); background: var(--accent-fill); }
+.item[aria-pressed='true']:hover { background: var(--accent-fill-hover); }
+.item[aria-pressed='true'] kbd { color: inherit; opacity: 0.8; }
+.item[data-kind='toggle'][aria-pressed='true'] { color: var(--on-soft); background: var(--accent-soft); }
+.item[data-kind='go'] { min-width: 78px; color: #ffffff; background: var(--rec-fill); }
+.item[data-kind='go']:hover { filter: brightness(1.08); }
+.item[data-kind='go'] kbd { color: inherit; opacity: 0.9; }
+.item[data-kind='go'] svg { fill: currentColor; }
+/* 끝내기: 찍는 중을 뜻하는 빨강과 다른, 강조색 */
+.item[data-kind='done'] { min-width: 78px; color: var(--on-accent); background: var(--accent-fill); }
+.item[data-kind='done']:hover { color: var(--on-accent); background: var(--accent-fill-hover); }
+.item[data-kind='done'] kbd { color: inherit; opacity: 0.9; }
+.item[aria-disabled='true'] { opacity: 0.45; }
+@media (forced-colors: active) {
+  .bar, .card { border: 1px solid CanvasText; }
+  .item[aria-pressed='true'] { outline: 2px solid Highlight; outline-offset: -2px; }
+}

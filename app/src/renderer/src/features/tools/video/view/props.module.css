@@ -1,0 +1,27 @@
+.panel { --name: 52px; position: absolute; top: 12px; right: 12px; z-index: 5; width: 252px; max-height: calc(100% - 24px); animation: var(--in-right); }
+/* 좁으면 막대들이 비켜설 자리가 없다. 재생 막대 위에서 끝내고 그 안에서 굴린다 */
+@media (max-width: 1000px) { .panel { position-anchor: --video-room; bottom: anchor(bottom); align-self: start; max-height: stretch; } }
+.group { display: grid; gap: 8px; padding-bottom: 10px; }
+.group textarea { width: 100%; resize: vertical; min-height: 44px; font-size: 14px; line-height: 21px; }
+.group [role='radiogroup'] { justify-self: start; }
+.tip { margin: 0; font-size: 12px; line-height: 17px; color: var(--text-muted); text-wrap: pretty; }
+.warn {
+  display: flex; gap: 8px; margin: 0; padding: 8px 10px; border-radius: var(--r); font-size: 12px; line-height: 17px; color: var(--text);
+  background: color-mix(in srgb, var(--warning) 16%, var(--bg-elev)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warning) 45%, transparent);
+}
+.warn svg { flex: none; margin-top: 1px; color: var(--warning); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pair + .tip { margin-top: 8px; }
+.file { margin: 0 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 20px; color: var(--text-muted); }
+/* 전문가 모드에서는 미리 보기 옆에 자리를 잡는다 */
+.side { position: relative; inset: auto; flex: none; align-self: stretch; margin-left: 14px; max-height: none; --name: 62px; }
+.about { display: grid; gap: 2px; margin: 0 0 12px; font-size: 13px; line-height: 20px; }
+.about div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--border-soft); }
+.about dt { color: var(--text-muted); }
+.about dd { margin: 0; font-variant-numeric: tabular-nums; }
+.stack { display: grid; gap: 10px; justify-items: stretch; }
+.stack > button, .stack [role='radiogroup'] { justify-self: start; }
+.wide { width: 100%; }
+.hue { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; line-height: 20px; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; line-height: 18px; }
+.switch small { display: block; font-size: 11px; line-height: 15px; color: var(--text-muted); }

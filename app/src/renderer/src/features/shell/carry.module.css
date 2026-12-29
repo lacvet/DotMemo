@@ -1,0 +1,23 @@
+/* 오늘 기록 위의 한 줄 안내 */
+.notice { display: flex; align-items: center; gap: 8px; min-height: 36px; margin: 12px -8px 0; padding: 4px 4px 4px 8px; border-radius: var(--r); background: var(--hover); font-size: 13px; color: var(--text-2); animation: var(--in-fade); }
+.notice > svg { flex: none; color: var(--text-muted); }
+.notice > span { flex: 1; min-width: 0; }
+
+/* 고르는 창 */
+.item > time { flex: none; font-size: 12px; color: var(--text-muted); }
+.item > time[data-late] { color: var(--danger-text); }
+.group { min-width: 0; margin: 12px 0 0; padding: 0; border: 0; }
+.group legend { display: flex; align-items: center; gap: 8px; width: 100%; padding: 0 0 4px; font-size: 12px; font-weight: 500; color: var(--text-muted); }
+.group legend time { flex: none; font-weight: 400; }
+.item { display: flex; align-items: flex-start; gap: 8px; min-height: 32px; margin: 0 -8px; padding: 6px 8px; border-radius: var(--r); line-height: 20px; }
+.item:hover { background: var(--hover); }
+.item > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.item[data-all] { color: var(--text-2); }
+.check { appearance: none; display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; margin: 2px 0; border: 1.5px solid var(--control); border-radius: var(--r-sm); background: var(--bg); }
+/* 누르는 영역은 24px로 넓힌다 */
+.check { position: relative; }
+.check::before { content: ''; position: absolute; inset: -6px; }
+.check:checked, .check:indeterminate { background: var(--accent-fill); border-color: var(--accent-fill); }
+.check:checked::after { content: ''; width: 8px; height: 4px; margin-top: -2px; border-left: 1.8px solid var(--on-accent); border-bottom: 1.8px solid var(--on-accent); transform: rotate(-45deg); }
+.check:indeterminate::after { content: ''; width: 8px; height: 1.8px; background: var(--on-accent); }
+.hint { flex: 1; align-self: center; font-size: 12px; color: var(--text-muted); }

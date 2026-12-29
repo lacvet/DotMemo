@@ -1,0 +1,10 @@
+.root { display: flex; flex-direction: column; height: 100%; }
+/* 어두운 테마의 --bg-sunken은 판보다 밝거나 색이 짙어 그림의 색이 달라 보인다 */
+.main {
+  --mat: light-dark(var(--bg-sunken), color-mix(in srgb, var(--bg) 74%, #000000));
+  position: relative; flex: 1; min-height: 0; display: flex; gap: 12px; padding: 12px; background: var(--mat);
+}
+.side { container: side / size; flex: none; width: 236px; display: flex; flex-direction: column; gap: 12px; min-height: 0; z-index: 3; }
+.side > section:first-child { flex: none; }
+/* 좁으면 그림 위에 뜬다. 그림이 더 좁아지지 않는다 */
+.side[data-over='true'] { position: absolute; right: 12px; top: 12px; bottom: 12px; animation: var(--in-right); }

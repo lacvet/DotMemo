@@ -1,0 +1,4 @@
+"Image" = "Image";
+"Video" = "Video";
+"NSMicrophoneUsageDescription" = "DotMemo records the microphone you choose when you record a meeting or the screen. Recorded sound is never sent over the internet.";
+"NSAudioCaptureUsageDescription" = "DotMemo adds the sound your computer plays to screen recordings. The sound is saved only on this computer.";

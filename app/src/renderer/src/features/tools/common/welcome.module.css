@@ -1,0 +1,54 @@
+/* 첫 화면. 넓으면 가운데 한 단, 좁으면 위에서부터 흐른다 */
+/* 자리(.main)의 여백까지 덮는다 */
+.start { position: absolute; inset: -12px; overflow: auto; container-type: inline-size; color: var(--text-2); background: var(--bg); }
+.page { display: grid; gap: 32px; align-content: safe center; width: min(920px, 100%); min-height: 100%; margin: 0 auto; padding: 32px; }
+.hero {
+  position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: center; gap: 8px; padding: 36px 24px 32px; text-align: center;
+  border-radius: 16px; animation: var(--in-rise);
+  background: radial-gradient(120% 140% at 50% 0%, var(--accent-soft), transparent 62%), var(--bg-elev);
+  box-shadow: 0 0 0 1px var(--border);
+}
+/* 접힌 마름모가 뒤에 크게 비친다 */
+.hero::before, .hero::after { content: ''; position: absolute; z-index: -1; width: 220px; height: 220px; rotate: 45deg; border-radius: 36px; opacity: 0.5; }
+.hero::before { left: -120px; bottom: -130px; background: linear-gradient(135deg, var(--accent-soft), transparent 70%); }
+.hero::after { right: -110px; top: -140px; background: linear-gradient(315deg, var(--accent-soft), transparent 70%); }
+.hero h1 { margin-top: 4px; font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.hero p { font-size: 13px; line-height: 20px; text-wrap: balance; }
+.ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.ways kbd { opacity: 0.75; color: inherit; }
+
+.shelf { min-width: 0; animation: var(--in-rise); }
+.shelf h2 { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; font-size: 15px; line-height: 24px; font-weight: 600; color: var(--text); }
+.shelf h2 small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+.shelf ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(188px, 1fr)); gap: 16px 12px; margin: 0; padding: 0; list-style: none; }
+.card { position: relative; min-width: 0; }
+.picture {
+  position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--r-lg); color: var(--text-muted);
+  background: repeating-conic-gradient(var(--check-2) 0 25%, var(--check-1) 0 50%) 0 0 / 16px 16px; box-shadow: 0 0 0 1px var(--border);
+  transition: translate var(--m-small) var(--ease), box-shadow var(--t-small) var(--ease);
+}
+.picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: var(--in-fade); }
+.card:hover .picture { translate: 0 calc(-2px * var(--move)); box-shadow: 0 0 0 1px var(--border), 0 6px 16px rgb(0 0 0 / 0.08); }
+.card:has(.name:focus-visible) .picture { box-shadow: 0 0 0 2px var(--border-focus); }
+.goOn {
+  position: absolute; left: 8px; bottom: 8px; display: flex; align-items: center; gap: 4px; padding: 5px 9px; border-radius: 999px;
+  font-size: 12px; line-height: 1; font-weight: 600; color: var(--on-accent); background: var(--accent-fill);
+}
+.about { display: flex; align-items: flex-start; gap: 4px; margin-top: 8px; }
+.about > div { flex: 1; display: grid; min-width: 0; }
+.name { font-size: 13px; line-height: 20px; font-weight: 500; text-align: left; color: var(--text); outline: none; }
+.name::after { content: ''; position: absolute; inset: 0; border-radius: var(--r-lg); }
+.about small { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+.away { position: relative; z-index: 1; }
+
+.drop {
+  position: absolute; inset: 8px; z-index: 5; display: grid; place-items: center; border: 2px dashed var(--accent); border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--accent) 10%, color-mix(in srgb, var(--bg) 88%, transparent)); pointer-events: none; animation: var(--in-fade);
+}
+.drop > div { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.drop strong { font-size: 16px; line-height: 24px; color: var(--text); }
+.drop span { font-size: 13px; color: var(--text-2); }
+
+@container (max-width: 760px) {
+  .page { padding: 20px 16px; gap: 24px; }
+}

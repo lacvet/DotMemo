@@ -1,0 +1,10 @@
+.card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; margin: 0; padding: 12px 14px; border-radius: var(--r-lg); font-size: 13px; line-height: 20px; background: var(--bg-sunken); }
+.card dt { color: var(--text-muted); white-space: nowrap; }
+.card dd { grid-column: 2 / -1; margin: 0; min-width: 0; user-select: text; overflow-wrap: anywhere; }
+.card dd[data-act] { grid-column: 2; }
+.card code { font: 12px/20px var(--font-mono); }
+.copy { display: flex; align-items: center; gap: 14px; }
+.bar { flex: 1; height: 6px; border-radius: 3px; overflow: hidden; background: var(--active); }
+.bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent-fill); transform-origin: left; scale: var(--p, 0) 1; transition: scale var(--m-long) var(--ease); }
+.bad { display: flex; gap: 8px; margin: 0; font-size: 13px; line-height: 20px; color: var(--danger-text); }
+.bad svg { flex: none; margin-top: 3px; }

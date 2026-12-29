@@ -1,0 +1,4 @@
+"Image" = "Ảnh";
+"Video" = "Video";
+"NSMicrophoneUsageDescription" = "Khi ghi âm cuộc họp hoặc quay màn hình, DotMemo ghi âm thanh từ micrô bạn chọn. Âm thanh đã ghi không được gửi qua Internet.";
+"NSAudioCaptureUsageDescription" = "Khi quay màn hình, DotMemo đưa âm thanh phát ra từ máy tính vào video. Âm thanh chỉ được lưu trên máy tính này.";

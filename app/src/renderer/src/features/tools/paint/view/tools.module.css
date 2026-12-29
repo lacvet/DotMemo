@@ -1,0 +1,19 @@
+.tools { flex: none; align-self: flex-start; max-height: 100%; overflow: hidden auto; scrollbar-width: none; z-index: 3; }
+.fold { min-width: 0; padding: 5px; }
+.inks { grid-column: 1 / -1; position: relative; width: 70px; height: 52px; }
+.inks[data-narrow='true'] { width: 34px; height: 56px; }
+.ink, .back {
+  position: absolute; width: 28px; height: 28px; border-radius: var(--r); box-shadow: 0 0 0 2px var(--bg-elev), 0 0 0 3px var(--control);
+  transition: scale var(--m-press) var(--ease);
+}
+.ink:hover, .back:hover { scale: calc(1 + 0.06 * var(--move)); }
+.ink { left: 8px; top: 6px; }
+.back { left: 26px; top: 18px; }
+.inks[data-narrow='true'] .ink { left: 3px; top: 4px; }
+.inks[data-narrow='true'] .back { left: 3px; top: 34px; height: 16px; border-radius: var(--r-sm); }
+.swap {
+  position: absolute; left: 47px; top: 0; display: grid; place-items: center; width: 20px; height: 18px; border-radius: var(--r-sm);
+  color: var(--faint);
+}
+.swap:hover { background: var(--hover); color: var(--text); }
+.inks[data-narrow='true'] .swap { display: none; }

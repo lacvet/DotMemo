@@ -1,0 +1,53 @@
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 4px 0 32px; }
+.nums div { min-width: 0; padding: 14px 16px 12px; border-radius: var(--r-lg); background: color-mix(in srgb, var(--text) 3%, var(--bg)); }
+.nums div:first-child { background: color-mix(in srgb, var(--link) 9%, var(--bg)); }
+.nums dt { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.nums dd { margin: 0; font-size: 28px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+.nums .more {
+  font-size: 12px; line-height: 18px; font-weight: 400; letter-spacing: 0; white-space: normal; color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.chart { margin-bottom: 36px; min-width: 0; }
+.chartHead { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; min-height: 26px; }
+.chartHead h2 { font-size: 16px; font-weight: 700; }
+.chartHead p { font-size: 12px; color: var(--text-muted); }
+.chartHead > span { flex: 1; }
+/* 지도가 폭을 채우면 말로 적은 것이 아래로, 짧으면 옆으로 온다 */
+.activity { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; }
+.scrollX { overflow-x: auto; max-width: 100%; padding-bottom: 4px; }
+.facts { flex: 1 1 260px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 32px; padding-left: 24px; font-size: 13px; color: var(--text-muted); }
+.facts[data-beside='true'] { flex: 0 1 auto; flex-direction: column; gap: 10px; }
+.facts[data-beside='true'] .scale { margin: 6px 0 0; }
+.facts b { margin-right: 6px; font-size: 15px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.facts button { border-radius: var(--r-sm); color: var(--link); }
+.facts button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.heat { display: block; }
+.heat rect { stroke: transparent; stroke-width: 1.5; outline: none; }
+.heat rect:hover, .heat rect:focus { stroke: var(--text); }
+.heat text, .axis text { fill: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.scale { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-muted); margin-left: auto; }
+.scale i { width: 11px; height: 11px; border-radius: 2px; }
+.plot { width: 100%; display: block; overflow: visible; }
+.grid { stroke: var(--border); stroke-width: 1; }
+.col { fill: var(--accent); transform-box: fill-box; transform-origin: bottom; animation: var(--in-column); }
+.slot { fill: transparent; outline: none; }
+.slot:hover + .col, .slot:focus-visible + .col { fill: color-mix(in srgb, var(--accent) 75%, var(--text)); }
+.slot:focus-visible { stroke: var(--border-focus); stroke-width: 1.5; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 56px; align-items: start; }
+.bars { display: grid; gap: 2px; }
+.barRow { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 28px; font-size: 13px; width: 100%; text-align: left; border-radius: var(--r-sm); padding: 0 6px; margin: 0 -6px; }
+button.barRow:hover { background: var(--hover); }
+.barName { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.barTrack { display: flex; align-items: center; gap: 8px; }
+.barTrack i { display: block; height: 12px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--accent); transform-origin: left; animation: var(--in-bar); }
+.barTrack span { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table { width: 100%; max-height: 260px; overflow: auto; font-size: 13px; }
+.table table { border-collapse: collapse; width: 100%; }
+.table th, .table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); font-weight: 400; font-variant-numeric: tabular-nums; }
+.table th { color: var(--text-muted); font-size: 12px; position: sticky; top: 0; background: var(--bg); }
+.table td:not(:first-child), .table th:not(:first-child) { text-align: right; }
+.tip { position: fixed; z-index: 70; pointer-events: none; padding: 6px 10px; border-radius: var(--r); background: var(--text); color: var(--bg); font-size: 12px; line-height: 18px; transform: translate(-50%, calc(-100% - 10px)); white-space: nowrap; }
+.tip strong { display: block; font-weight: 600; }
+.tip span { opacity: 0.75; }
+@container (max-width: 760px) { .pair { grid-template-columns: minmax(0, 1fr); } .barRow { grid-template-columns: 104px minmax(0, 1fr); } }
+@container (max-width: 720px) { .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

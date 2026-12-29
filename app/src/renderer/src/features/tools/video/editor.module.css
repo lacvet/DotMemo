@@ -1,0 +1,16 @@
+.root { display: flex; flex-direction: column; height: 100%; }
+/* 어두운 테마의 --bg-sunken은 판보다 밝거나 색이 짙어 영상의 색이 달라 보인다 */
+.main {
+  position: relative; flex: 1; min-height: 0; display: flex; padding: 12px;
+  background: light-dark(var(--bg-sunken), color-mix(in srgb, var(--bg) 74%, #000000));
+}
+/* 0.3초 안에 끝나면 보이지 않는다 */
+.busy {
+  position: absolute; inset: 0; z-index: 9; display: grid; place-content: center; justify-items: center; gap: 12px; font-size: 14px; color: var(--text);
+  background: color-mix(in srgb, var(--bg) 70%, transparent); animation: var(--in-wait);
+}
+.busy i { position: relative; width: 180px; height: 4px; overflow: hidden; border-radius: 2px; background: color-mix(in srgb, var(--text) 12%, transparent); }
+.busy i::after { content: ''; position: absolute; inset: 0; width: 30%; border-radius: inherit; background: var(--accent-fill); animation: var(--busy); }
+/* 전문가 모드의 왼쪽 판이 들어올 자리. 읽는 동안에도 미리 보기가 흔들리지 않는다 */
+.wait { flex: none; width: 326px; }
+@media (max-width: 1000px) { .wait { width: 78px; } }

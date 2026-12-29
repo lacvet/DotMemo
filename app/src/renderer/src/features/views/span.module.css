@@ -1,0 +1,29 @@
+/* 여러 날 일정. 달 보기의 띠는 schedule.module.css의 .ev에 있다 */
+.form { display: flex; flex-direction: column; gap: 16px; }
+.days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.days > span { grid-column: 1 / -1; font-size: 12px; color: var(--text-muted); }
+.days > span[data-bad='true'] { color: var(--danger-text); }
+.colors { display: flex; flex-wrap: wrap; gap: 8px; }
+.colors button { width: 24px; height: 24px; border-radius: 50%; background: var(--c); display: grid; place-items: center; color: #fff; }
+.colors [aria-checked='true'] { box-shadow: 0 0 0 2px var(--bg-elev), 0 0 0 4px var(--c); }
+.colors button:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 5px; }
+/* 주 보기의 종일 칸. 칸의 폭을 알아야 이름을 이어진 칸까지 적는다. 칸의 여백은 4px, 선은 1px이다 */
+.bars { container-type: inline-size; display: flex; flex-direction: column; gap: 2px; flex: none; }
+.bar {
+  --fill: 20%; position: relative; display: flex; align-items: center; gap: 5px; flex: none; min-width: 0; width: 100%; height: 24px; padding: 0 6px; margin-top: calc(var(--skip, 0) * 26px);
+  border-radius: var(--r-sm); font-size: 12px; font-weight: 500; text-align: left; color: color-mix(in srgb, var(--c) 30%, var(--text)); background: color-mix(in srgb, var(--c) var(--fill), var(--bg));
+}
+.bar:hover { --fill: 28%; }
+.bar:focus-visible { z-index: 2; box-shadow: 0 0 0 2px var(--border-focus); }
+.bar svg { flex: none; }
+.bar[data-past='true'] { --fill: 14%; color: var(--text-muted); }
+.bar[data-prev='true'] { margin-left: -5px; width: calc(100% + 5px); padding-left: 11px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.bar[data-next='true'] { width: calc(100% + 4px); border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.bar[data-prev='true'][data-next='true'] { width: calc(100% + 9px); }
+.bar > span { position: relative; z-index: 1; flex: none; width: calc(var(--run) * (100cqi + 9px) - 38px); pointer-events: none; }
+.row { display: flex; gap: 8px; width: 100%; padding: 6px 8px; border-radius: var(--r-sm); text-align: left; }
+.row:hover { background: var(--hover); }
+.row i { flex: none; width: 4px; border-radius: 2px; background: var(--c); }
+.row > span { display: grid; min-width: 0; gap: 2px; }
+.row strong { font-size: 13px; font-weight: 500; }
+.row small { font-size: 12px; color: var(--text-muted); overflow-wrap: anywhere; }

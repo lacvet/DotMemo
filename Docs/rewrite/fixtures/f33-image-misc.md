@@ -1,0 +1,7 @@
+![상대](3f2b8c1e-6a4d-4e0f-9b7a-1c2d3e4f5a6b/paste.png)
+![](https://example.com/empty-alt.png)
+![파일URI](file:///C:/Users/user/Pictures/a%20b.png)
+![꺾쇠](<C:/Users/user/My Pictures/a b.png>)
+![타이틀](https://example.com/a.png "제목 텍스트")
+![데이터](data:image/png;base64,iVBORw0KGgo=)
+[![배지](https://example.com/badge.svg)](https://example.com)

@@ -1,0 +1,16 @@
+/* 새 그림, 크기, 저장을 묻는 창 */
+.form { display: grid; gap: 16px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.line { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+.anchor { display: grid; grid-template-columns: repeat(3, 32px); gap: 4px; }
+.anchor button { width: 32px; height: 26px; border-radius: var(--r-sm); background: var(--hover); transition: background var(--t-small) var(--ease); }
+.anchor button:hover { background: var(--active); }
+.anchor button[aria-checked='true'] { background: var(--accent-fill); }
+.note { white-space: pre-line; }
+.note + .line { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+.places { display: flex; flex-wrap: wrap; gap: 8px; }
+.hint { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-2); }
+.about { font-size: 13px; color: var(--text-2); }
+.weigh { display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-2); }
+.weigh b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+.weigh b[data-wait='true'] { font-weight: 400; color: var(--text-muted); }

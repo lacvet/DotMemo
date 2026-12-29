@@ -1,0 +1,10 @@
+/* 편집 창의 머리줄. 창을 끄는 자리이기도 하다 */
+.head {
+  display: flex; align-items: center; gap: 8px; height: 46px; flex: none; padding: 0 12px 0 16px; background: var(--titlebar);
+  border-bottom: 1px solid var(--border-soft);
+}
+/* 맥은 왼쪽에, 윈도우는 오른쪽에 창 단추가 겹친다 */
+.head[data-os='darwin'] { padding-left: 84px; }
+.head[data-os='win32'] { padding-right: 150px; }
+.brand { display: flex; align-items: center; gap: 8px; margin-right: 8px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.end { display: flex; align-items: center; gap: 4px; margin-left: auto; }

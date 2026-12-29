@@ -1,0 +1,91 @@
+/* 막대 창은 비치는 창이다. 창의 크기를 이 상자에 맞추므로 그림자 자리를 안쪽에 둔다 */
+.clear, .clear body, .clear body > div { background: transparent; }
+.clear body { overflow: hidden; }
+.dock { display: flex; flex-direction: column; align-items: center; gap: 10px; width: max-content; padding: 12px 24px 30px; }
+
+.count { display: flex; align-items: center; gap: 4px; padding: 0 12px; font: 500 13px/20px var(--font-ui); }
+.count b {
+  min-width: 24px; font: 600 28px/54px var(--font-ui); font-variant-numeric: tabular-nums; text-align: center;
+  color: var(--rec); animation: var(--in-pop);
+}
+.gems { display: flex; align-items: center; gap: 10px; padding: 0 14px 0 4px; }
+.gems i { width: 9px; height: 9px; border-radius: 2px; rotate: 45deg; background: var(--border); }
+.gems i[data-on] { background: var(--rec); }
+
+.now { display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+.now > i { width: 12px; height: 12px; border-radius: 2px; rotate: 45deg; background: var(--rec); }
+.now[data-paused] > i { background: var(--warning); }
+.now p { display: grid; min-width: 104px; }
+.now b { font: 600 20px/26px var(--font-ui); font-variant-numeric: tabular-nums; }
+.now p span { font: 400 12px/16px var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text-muted); }
+/* 소리의 크기. --level은 0에서 1 사이이고 칸이 왼쪽부터 켜진다 */
+.meter {
+  width: 70px; height: 12px; --on: calc(var(--level, 0) * 100%);
+  background: linear-gradient(90deg, var(--success) var(--on), var(--border) 0); mask: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 5px);
+}
+
+/* 폭은 창에서 재지 않는다. 창이 이 폭에 맞추므로, 재면 앞 단계의 좁은 폭에 묶인다 */
+.windows { width: 640px; }
+.windows header { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 6px 18px; }
+.windows h2, .notice h2, .about h2, .after h2 { font: 600 15px/24px var(--font-ui); }
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 10px;
+  min-height: 72px; max-height: 340px; padding: 2px 16px 16px; overflow-y: auto;
+}
+.grid > p { grid-column: 1 / -1; margin: auto; font: 400 13px/20px var(--font-ui); color: var(--text-muted); }
+.grid button { display: grid; gap: 8px; min-width: 0; padding: 8px; border-radius: var(--r); text-align: left; box-shadow: inset 0 0 0 1px var(--border-soft); }
+.grid button:hover { background: var(--hover); }
+.grid button > img { width: 100%; height: 100px; object-fit: contain; border-radius: var(--r-sm); background: var(--bg-sunken); }
+.grid span { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.grid span img { flex: none; width: 16px; height: 16px; }
+.grid b { overflow: hidden; font: 500 13px/20px var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
+
+.notice { display: grid; gap: 10px; width: 460px; padding: 18px 20px; font: 400 13px/20px var(--font-ui); }
+.notice ol { margin: 0; padding-left: 20px; }
+.notice p:empty { display: none; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.space { flex: 1; }
+.dim { font-size: 12px; line-height: 18px; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+
+.done { width: 560px; padding: 14px; font: 400 13px/20px var(--font-ui); animation: var(--in-rise); }
+.top { display: grid; grid-template-columns: auto 1fr; gap: 16px; }
+/* 창이 카드의 높이를 따라가므로 영상의 높이(--tall)는 창이 아니라 화면의 높이로 정한다 */
+.done[data-big] { width: 640px; }
+.done[data-big] .top { grid-template-columns: 1fr; }
+.after {
+  display: grid; grid-template-columns: auto 1fr; gap: 12px; width: 460px; padding: 18px 20px 20px 10px;
+  font: 400 13px/20px var(--font-ui); animation: var(--in-rise);
+}
+.after > div { display: grid; gap: 4px; min-width: 0; }
+.after p { overflow-wrap: anywhere; }
+.after .row { margin-top: 10px; }
+.blank { display: grid; place-items: center; width: 200px; height: 126px; border-radius: var(--r); color: var(--text-muted); background: var(--bg-sunken); }
+.about { position: relative; display: grid; align-content: start; justify-items: start; gap: 4px; min-width: 0; }
+.about > button:last-child { position: absolute; right: 0; bottom: 0; }
+.about > :first-child { padding-right: 28px; }
+.meta { font-variant-numeric: tabular-nums; color: var(--text-2); }
+.progress { width: 100%; height: 4px; margin: 6px 0 2px; overflow: hidden; border-radius: 2px; background: var(--border-soft); }
+.progress span { display: block; height: 100%; background: var(--accent-fill); transform-origin: left; }
+/* 붙이기 칸의 선이 카드 끝에서 끝까지 간다 */
+.ask { margin: 14px -14px -14px; }
+.foot { margin-top: 14px; }
+footer.foot { display: grid; gap: 8px; }
+
+.trim { display: grid; gap: 10px; }
+.trim video { width: 100%; object-fit: contain; border-radius: var(--r); background: var(--bg-sunken); }
+.track {
+  position: relative; height: 48px; margin: 0 8px; border-radius: var(--r-sm); background: var(--bg-sunken);
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+}
+.track canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: var(--r-sm); }
+/* 버릴 곳은 흐리게 덮는다 */
+.track > i { position: absolute; inset-block: 0; border-radius: var(--r-sm); background: var(--bg-elev); opacity: 0.72; }
+.track > span { position: absolute; inset-block: 0; border-radius: var(--r-sm); box-shadow: inset 0 0 0 2px var(--accent-fill); }
+.handle {
+  position: absolute; inset-block: -3px; width: 14px; margin-left: -7px; border-radius: 4px; background: var(--accent-fill);
+  cursor: ew-resize; touch-action: none;
+}
+.handle::after { content: ''; position: absolute; inset: 18px 6px; border-radius: 1px; background: var(--on-accent); }
+@media (forced-colors: active) {
+  .now > i, .gems i, .handle, .progress span { forced-color-adjust: none; }
+}

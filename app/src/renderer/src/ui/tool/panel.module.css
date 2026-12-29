@@ -1,0 +1,32 @@
+/* 옆 판과 접히는 묶음. 펼칠 때 높이는 바로 바뀌고 내용만 옅은 데서 나타난다 */
+.panel {
+  display: flex; flex-direction: column; min-height: 0; overflow: hidden; border-radius: var(--r-lg); background: var(--bg-elev);
+  box-shadow: var(--shadow-pop);
+}
+.head { flex: none; display: flex; align-items: center; gap: 2px; min-height: 36px; padding: 4px 6px 4px 12px; }
+.head h3 {
+  flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; margin: 0; font-size: 13px; line-height: 20px; font-weight: 600;
+  color: var(--text);
+}
+.head h3 svg { flex: none; color: var(--text-muted); }
+.toggle {
+  flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0; height: 28px; margin-left: -6px; padding: 0 6px; border-radius: var(--r-sm);
+  font: inherit; color: inherit; text-align: left;
+}
+.toggle:hover { background: var(--hover); }
+.toggle > svg:first-child { transition: rotate var(--m-small) var(--ease); }
+.toggle[data-state='open'] > svg:first-child { rotate: 90deg; }
+.content { display: flex; flex-direction: column; min-height: 0; }
+.content[data-state='open'][data-hand='true'] { animation: var(--in-fade); }
+.content[hidden] { display: none; }
+.body { min-height: 0; overflow: hidden auto; padding: 2px 12px 12px; }
+.body[data-flush='true'] { padding: 0 6px 6px; }
+.foot { flex: none; padding: 8px 12px; border-top: 1px solid var(--border); }
+
+.fold { min-width: 0; }
+.fold + .fold { border-top: 1px solid var(--border); }
+.fold > .head { padding-inline: 0; }
+.fold > .head h3 { font-size: 12px; color: var(--text-muted); }
+.fold .body { padding: 0 0 10px; overflow: visible; }
+/* 판의 첫 묶음은 제목 줄과 여백이 겹치지 않는다 */
+.body > .fold:first-child { margin-top: -4px; }

@@ -1,0 +1,33 @@
+/* 본문 위에 겹친다. 누르는 것은 여백의 시각뿐이고 나머지는 글로 지나간다 */
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.band { position: absolute; left: -10px; right: calc(8px - var(--gutter, 64px)); border-radius: 7px; transition: background-color var(--t-small) var(--ease); }
+.band[data-hover] { background: var(--hover); }
+.band[data-on] { background: var(--accent-soft); }
+.band[data-on]::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--accent); }
+
+.at {
+  position: absolute; z-index: 1; left: calc(100% + 2px); display: flex; align-items: center; gap: 4px; height: 24px; padding: 0 4px; border-radius: 6px; pointer-events: auto; cursor: pointer;
+  font: 500 12px/18px var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--faint); transition: color var(--t-small) var(--ease);
+}
+.at:disabled { cursor: default; pointer-events: none; }
+.at svg { display: none; flex: none; }
+/* 표시한 줄 */
+.at > i { display: none; flex: none; width: 7px; height: 7px; margin: 0 1px; border-radius: 1.5px; rotate: 45deg; background: var(--rec); }
+.at[data-flag] > i { display: block; }
+.at:not(:disabled):is(:hover, :focus-visible, [data-hover]), .at[data-on] { color: var(--link); }
+.at:not(:disabled):is(:hover, :focus-visible), .at[data-on] { font-weight: 600; }
+.at:not(:disabled):is(:hover, :focus-visible) svg, .at[data-on] svg { display: block; }
+.at:not(:disabled):is(:hover, :focus-visible) > i, .at[data-on] > i { display: none; }
+/* 1:02:03은 그림까지 붙으면 64px를 넘는다 */
+.at[data-long] { gap: 2px; padding: 0 2px; letter-spacing: -0.02em; }
+/* 지금 적는 줄 */
+.at[data-new] { color: var(--rec); }
+
+/* 여백이 48px로 줄면 1:02:03도 들어가게 글자를 줄이고, 그림과 표시는 시각의 앞이 아니라 위에 겹친다 */
+@container page (max-width: 640px) {
+  .at { left: calc(100% + 1px); gap: 2px; padding: 0 2px; font-size: 11px; letter-spacing: -0.02em; }
+  .at > i { position: absolute; top: -2px; right: 0; width: 6px; height: 6px; }
+  .at svg { display: none !important; }
+}
+@media print { .layer { display: none; } }
+@media (forced-colors: active) { .band[data-on] { outline: 1px solid Highlight; } }

@@ -1,0 +1,1 @@
+.slide { flex: none; width: clamp(170px, 100vw - 540px, 236px); padding-right: 4px; }

@@ -1,0 +1,15 @@
+/* 카드에서 정하는 단축키 */
+.key { grid-area: key; position: relative; display: flex; align-self: var(--key-at, center); }
+.chip {
+  height: 24px; padding: 0 8px; border-radius: var(--r-sm); font: 500 12px/1 var(--font-ui); white-space: nowrap; color: var(--sub);
+  background: color-mix(in srgb, var(--bg-elev) 82%, transparent); box-shadow: inset 0 0 0 1px var(--border);
+}
+.chip[data-none] { border: 1px dashed var(--control); box-shadow: none; }
+.chip[data-bad] { color: var(--danger-text); box-shadow: inset 0 0 0 1px var(--danger); }
+.chip:hover { color: var(--text); background: var(--hover); }
+.chip[data-on] { font-weight: 600; color: var(--on-soft); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--border-focus); }
+.note {
+  position: absolute; z-index: 2; right: 0; top: calc(100% + 8px); width: 236px; padding: 10px 12px; border-radius: var(--r);
+  font-size: 13px; line-height: 20px; color: var(--text-2); background: var(--bg-elev); box-shadow: var(--shadow-pop); animation: var(--in-fade);
+}
+.note[data-bad] { color: var(--danger-text); }

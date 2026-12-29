@@ -1,0 +1,5 @@
+# 원문 보존 시험 자료: 개행을 변환하지 않는다
+Docs/rewrite/fixtures/*.md -text
+# 받아쓰기 엔진: 시험이 해시를 견주므로 어느 컴퓨터에서도 바이트 그대로 받는다
+app/build/speech/*.js -text
+app/build/speech/*.wasm binary

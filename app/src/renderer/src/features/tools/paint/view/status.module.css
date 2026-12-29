@@ -1,0 +1,13 @@
+.bar {
+  display: flex; align-items: center; gap: 16px; flex: none; height: 32px; padding: 0 10px 0 16px; border-top: 1px solid var(--border-soft);
+  background: var(--titlebar); font-size: 12px; color: var(--text-muted); white-space: nowrap;
+}
+.bar b { font-weight: 500; color: var(--text); font-variant-numeric: tabular-nums; }
+.say { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.zoom { display: flex; align-items: center; gap: 4px; }
+.zoom .slide { width: 104px; }
+.zoom button:not([aria-label]) { min-width: 44px; height: 22px; border-radius: var(--r-sm); color: var(--text); font-variant-numeric: tabular-nums; }
+.zoom button:not([aria-label]):hover { background: var(--hover); }
+.safe { display: flex; align-items: center; gap: 4px; animation: var(--in-fade); }
+.safe svg { color: var(--success); }
+@media (max-width: 1000px) { .extra, .safe { display: none; } }

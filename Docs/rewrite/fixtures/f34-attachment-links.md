@@ -1,0 +1,7 @@
+[회의록.pdf](C:\Users\user\AppData\Roaming\SNotion\attachments\3f2b8c1e-6a4d-4e0f-9b7a-1c2d3e4f5a6b\회의록.pdf)
+[2026년 예산 (최종) v1.2.xlsx](C:\Users\user\AppData\Roaming\SNotion\attachments\3f2b8c1e-6a4d-4e0f-9b7a-1c2d3e4f5a6b\2026년 예산 (최종) v1.2.xlsx)
+[[공지] 안내.docx](C:\Users\user\AppData\Roaming\SNotion\attachments\3f2b8c1e-6a4d-4e0f-9b7a-1c2d3e4f5a6b\[공지] 안내.docx)
+[_draft.txt](C:\Users\user\AppData\Roaming\SNotion\attachments\3f2b8c1e-6a4d-4e0f-9b7a-1c2d3e4f5a6b\_draft.txt)
+[보고서(1).hwp](C:\Users\user\AppData\Roaming\SNotion\attachments\3f2b8c1e-6a4d-4e0f-9b7a-1c2d3e4f5a6b\보고서(1).hwp)
+[Makefile](C:\Users\user\AppData\Roaming\SNotion\attachments\3f2b8c1e-6a4d-4e0f-9b7a-1c2d3e4f5a6b\Makefile)
+[공유.zip](\\nas01\share\공유.zip)

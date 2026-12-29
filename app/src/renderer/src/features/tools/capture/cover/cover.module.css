@@ -1,0 +1,104 @@
+/* 얼린 화면 위에 그린다. 바탕이 어떤 색이든 보여야 해서 고르는 선과 덮개에는 테마 색을 쓰지 않는다 */
+.root { position: fixed; inset: 0; overflow: hidden; background: #000000; }
+.root[data-aim='true'] { cursor: crosshair; }
+.screen { position: absolute; inset: 0; width: 100%; height: 100%; outline: none; }
+/* 고르기 전에는 화면 전체를 덮는다. own이면 고르는 방식이 바깥만 덮는다 */
+.root::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgb(0 0 0 / 0.28); pointer-events: none; }
+.root[data-veil='own']::before { display: none; }
+.hole { position: absolute; z-index: 1; box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.45), 0 0 0 1px #ffffff, 0 0 0 2px #0090ff; pointer-events: none; }
+.edge { position: absolute; inset: 0; z-index: 1; box-shadow: inset 0 0 0 4px #0090ff, inset 0 0 0 5px #ffffff; pointer-events: none; }
+.board { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.board svg { display: block; width: 100%; height: 100%; }
+.trace, .traceEdge { fill: none; stroke: #0090ff; stroke-width: 2; stroke-linejoin: round; }
+.traceEdge { stroke: #ffffff; stroke-width: 4; }
+.hole[hidden], .edge[hidden], .board[hidden] { display: none; }
+.lens { position: absolute; left: 0; top: 0; z-index: 2; border-radius: 6px; outline: 2px solid #ffffff; box-shadow: 0 4px 16px rgb(0 0 0 / 0.5); pointer-events: none; }
+.label {
+  position: absolute; left: 0; top: 0; z-index: 2; min-width: 132px; padding: 2px 8px; border-radius: 4px; text-align: center;
+  font: 600 13px/18px var(--font-ui); font-variant-numeric: tabular-nums; color: #ffffff; background: rgb(0 0 0 / 0.82); pointer-events: none;
+}
+.said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* 떠 있는 것. 밝은 화면에서는 어두운 선이, 어두운 화면에서는 밝은 선이 끝을 드러낸다 */
+.bar, .menu, .card {
+  color: var(--text); background: var(--bg-elev); border-radius: var(--r-lg);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.3), 0 0 0 2px rgb(0 0 0 / 0.24), 0 12px 32px rgb(0 0 0 / 0.4);
+}
+.dock {
+  position: absolute; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 10px; width: max-content; max-width: calc(100% - 16px);
+  cursor: default;
+}
+/* 끄는 동안에는 비켜난다 */
+.root[data-busy='true'] .dock { visibility: hidden; }
+.help {
+  padding: 4px 12px; border-radius: 99px; font: 500 13px/20px var(--font-ui); text-align: center; color: #ffffff; background: rgb(0 0 0 / 0.78); pointer-events: none;
+}
+.help:empty { display: none; }
+.bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 2px; padding: 6px; }
+.modes { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+.bar > i { width: 1px; margin: 8px 4px; background: var(--border-soft); }
+.item {
+  position: relative; display: grid; justify-items: center; align-content: center; gap: 4px; min-width: 60px; height: 54px; padding: 0 8px;
+  border-radius: var(--r); font: 500 12px/16px var(--font-ui); color: var(--text-2); transition: background-color 120ms var(--ease), color 120ms var(--ease);
+}
+.item kbd { position: absolute; top: 3px; right: 6px; font: 500 12px/14px var(--font-ui); color: var(--faint); }
+.name { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.item:hover:enabled, .more:hover, .grip:hover { color: var(--text); background: var(--hover); }
+.item:active:enabled { background: var(--active); }
+/* 꽉 찬 강조색은 고른 방식 하나에만 쓴다. 켜 둔 것(커서)은 옅게 한다 */
+.item[aria-checked='true'], .item[aria-checked='true'] + .more { color: var(--on-accent); background: var(--accent-fill); }
+.item[aria-checked='true']:hover, .item[aria-checked='true'] + .more:hover { color: var(--on-accent); background: var(--accent-fill-hover); }
+.item[aria-checked='true'] kbd { color: inherit; opacity: 0.8; }
+.item[aria-pressed='true'], .item[aria-pressed='true']:hover { color: var(--text-accent); background: var(--accent-soft); }
+.item:disabled { opacity: 0.4; }
+.item :global(svg) { margin-top: 2px; }
+.item:last-child { min-width: 76px; }
+.split { display: flex; border-radius: var(--r); transition: background-color 120ms var(--ease); }
+.split:hover { background: var(--hover); }
+.split .item { border-radius: var(--r) 0 0 var(--r); padding-right: 4px; }
+.more { display: grid; place-items: center; width: 18px; border-radius: 0 var(--r) var(--r) 0; color: var(--faint); }
+.more[aria-expanded='true'] svg { rotate: 180deg; }
+.grip { display: grid; place-items: center; width: 20px; border-radius: var(--r); color: var(--faint); cursor: grab; touch-action: none; }
+.bar:active .grip { cursor: grabbing; }
+
+.menu { position: absolute; z-index: 4; min-width: 148px; padding: 6px; font: 400 13px/20px var(--font-ui); cursor: default; animation: pop 120ms var(--ease); }
+@keyframes pop { from { opacity: 0; translate: 0 6px; } }
+.menu [role='menuitemradio'] { display: flex; align-items: center; width: 100%; height: 30px; padding: 0 12px 0 28px; border-radius: var(--r-sm); font-variant-numeric: tabular-nums; }
+.menu [role='menuitemradio']:is(:hover, :focus-visible) { background: var(--hover); outline: none; }
+.menu [aria-checked='true'] { font-weight: 600; color: var(--text-accent); }
+.menu [aria-checked='true']::before { content: ''; width: 6px; height: 6px; margin: 0 11px 0 -17px; border-radius: 50%; background: currentColor; }
+.menu form { display: flex; align-items: center; gap: 6px; margin-top: 6px; padding: 8px 6px 4px; border-top: 1px solid var(--border-soft); }
+.menu input {
+  width: 68px; height: 28px; padding: 0 8px; border: 1px solid var(--control); border-radius: var(--r-sm); font: inherit; font-variant-numeric: tabular-nums;
+  color: var(--text); background: var(--bg); user-select: text;
+}
+.menu input::-webkit-inner-spin-button { display: none; }
+.menu form button { height: 28px; padding: 0 10px; border-radius: var(--r-sm); font-weight: 600; color: var(--on-accent); background: var(--accent-fill); }
+
+.card {
+  position: absolute; z-index: 2; left: 50%; top: 24px; translate: -50% 0; display: flex; flex-direction: column; width: min(880px, calc(100% - 32px));
+  max-height: calc(100% - 168px); cursor: default;
+}
+.card header { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 8px 20px; }
+.card h2 { font: 600 15px/24px var(--font-ui); }
+.plain { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--r-sm); font: 500 13px/20px var(--font-ui); color: var(--text-2); }
+.plain:hover { color: var(--text); background: var(--hover); }
+.windows { flex: 1; min-height: 72px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; padding: 4px 20px 20px; }
+.windows > p { grid-column: 1 / -1; margin: auto; color: var(--text-muted); font: 400 13px/20px var(--font-ui); }
+.windows button { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 8px; border-radius: var(--r); text-align: left; box-shadow: inset 0 0 0 1px var(--border-soft); }
+.windows button:hover { background: var(--hover); }
+.windows button > img { width: 100%; height: 104px; object-fit: contain; border-radius: var(--r-sm); background: var(--bg-sunken); }
+.windows span { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.windows span img { flex: none; width: 16px; height: 16px; }
+.windows b { font: 500 13px/20px var(--font-ui); }
+/* 작은 모니터에서도 한 줄에 놓는다 */
+@media (max-width: 760px) {
+  .item { min-width: 50px; padding: 0 4px; }
+  .item:last-child { min-width: 68px; }
+  .item kbd { right: 3px; }
+  .bar > i { margin: 8px 1px; }
+}
+@media (forced-colors: active) {
+  .bar, .menu, .card { border: 1px solid CanvasText; }
+  .item[aria-checked='true'], .item[aria-pressed='true'] { outline: 2px solid Highlight; outline-offset: -2px; }
+}

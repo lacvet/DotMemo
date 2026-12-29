@@ -1,0 +1,104 @@
+.root { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.main { display: flex; flex: 1; min-height: 0; gap: 12px; padding: 12px; background: var(--mat); --tool: var(--tool-steps); }
+.title {
+  flex: 0 1 auto; field-sizing: content; min-width: 120px; max-width: 420px; height: 30px; padding: 0 10px; border: 1px solid transparent;
+  border-radius: var(--r); background: transparent; font: 600 14px/20px var(--font-ui); text-overflow: ellipsis;
+}
+.title:hover { background: var(--hover); }
+.title:focus { outline: none; border-color: var(--border-focus); box-shadow: 0 0 0 2px var(--accent-soft); background: var(--bg); }
+.status { display: flex; align-items: center; gap: 8px; font: 400 12px/16px var(--font-ui); color: var(--text-muted); white-space: nowrap; }
+.bad { color: var(--danger-text); }
+.textLink { font: 400 12px/20px var(--font-ui); color: var(--link); white-space: nowrap; }
+.textLink:hover { text-decoration: underline; }
+.space { flex: 1; }
+.said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── 단계 목록 ── */
+.list { display: flex; flex-direction: column; flex: none; width: 288px; min-height: 0; background: var(--bg-elev); border-radius: var(--r-lg); box-shadow: var(--shadow-pop); }
+.listHead { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 6px 0 12px; flex: none; font: 600 13px/20px var(--font-ui); }
+.listHead > span:first-of-type { font-weight: 400; color: var(--text-muted); }
+.rows { flex: 1; min-height: 0; overflow-y: auto; padding: 0 6px 6px; }
+.slot { position: relative; margin-top: 2px; content-visibility: auto; contain-intrinsic-size: auto 60px; }
+/* 끄는 동안. 줄을 가두지 않아야 그림자가 보인다 */
+.rows[data-dragging] .slot { content-visibility: visible; transition: translate var(--m-view) var(--ease); }
+.rows[data-dragging] .slot[data-lift] { z-index: 2; transition: none; }
+.slot[data-lift] .row { scale: calc(1 + 0.02 * var(--move)); box-shadow: var(--shadow-pop); background: var(--bg-elev); transition: scale var(--m-view) var(--ease); }
+.row { position: relative; display: flex; align-items: center; height: 60px; padding: 0 6px 0 4px; border-radius: var(--r); cursor: default; user-select: none; touch-action: none; }
+.row:hover { background: var(--hover); }
+.row[data-on] { background: var(--accent-soft); }
+.row[data-on] .no { color: var(--on-soft); }
+.slot:has([data-on]) ~ .slot .row[data-here],
+.slot:has([data-here]):has(~ .slot [data-on]) .row[data-here] { box-shadow: inset 0 0 0 1px var(--border-focus); }
+.grip { display: grid; place-items: center; width: 14px; flex: none; color: var(--faint); opacity: 0; }
+.row:hover .grip, .row:focus-visible .grip { opacity: 1; }
+.no { flex: none; width: 22px; font: 600 13px/20px var(--font-ui); font-variant-numeric: tabular-nums; text-align: center; color: var(--text-2); }
+.thumb { position: relative; flex: none; display: grid; place-items: center; overflow: hidden; border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--border); background: var(--bg-sunken); color: var(--text-muted); }
+.thumb img { position: absolute; max-width: none; }
+.thumb i {
+  position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 4px; background: var(--text); color: var(--bg);
+  animation: covered var(--t-view) var(--ease) calc(var(--late, 0) * 18ms * var(--move)) backwards;
+}
+@keyframes covered { from { opacity: 0; scale: calc(1 - 0.5 * var(--move)); } }
+.line { flex: 1; min-width: 0; margin-left: 10px; font: 400 13px/18px var(--font-ui); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.line[data-empty] { color: var(--faint); }
+.more { opacity: 0; }
+.row:hover .more, .row[data-on] .more, .row:focus-within .more, .more[data-state='open'] { opacity: 1; }
+.anchor { position: absolute; right: 0; top: 50%; width: 0; height: 0; }
+.listFoot { display: flex; gap: 8px; flex: none; padding: 10px 12px; border-top: 1px solid var(--border); font: 400 12px/17px var(--font-ui); color: var(--text-muted); }
+.listFoot svg { flex: none; color: var(--warning); }
+
+.mergeBox { padding: 14px 12px; display: grid; gap: 10px; }
+.mergeBox b { font: 600 13px/20px var(--font-ui); }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-height: 340px; overflow-y: auto; }
+.choices button { display: grid; justify-items: center; gap: 4px; padding: 2px; border-radius: var(--r); }
+.choices button:hover, .choices button:focus-visible { background: var(--hover); }
+
+/* ── 가운데 판 ── */
+.stage { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; overflow: hidden; background: var(--bg-elev); border-radius: var(--r-lg); box-shadow: var(--shadow-pop); }
+.words { display: flex; align-items: flex-start; gap: 10px; flex: none; padding: 12px 12px 12px 16px; border-bottom: 1px solid var(--border-soft); }
+.badge { flex: none; width: 28px; height: 28px; margin-top: 4px; border-radius: var(--r); font: 600 14px/28px var(--font-ui); text-align: center; background: var(--accent-fill); color: var(--on-accent); }
+textarea.text { flex: 1; min-width: 0; min-height: 36px; max-height: 102px; padding: 6px 10px; field-sizing: content; resize: none; font: 400 15px/22px var(--font-ui); overflow-y: auto; }
+.turn { display: flex; align-items: center; flex: none; margin-top: 2px; }
+.turn span { min-width: 44px; text-align: center; font: 400 12px/28px var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.canvas { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; animation: var(--in-fade); }
+.canvas > div:first-child { flex: 1; min-height: 0; }
+.float { max-width: calc(100% - 24px); }
+/* 아래 띠가 주석 화면의 도움말 줄을 덮지 않게 올린다 */
+.canvas .float[data-place='bottom'] { bottom: 44px; }
+.textOnly { display: grid; place-content: center; justify-items: center; gap: 10px; flex: 1; color: var(--faint); }
+.textOnly p { font: 400 13px/20px var(--font-ui); color: var(--text-muted); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 48px; flex: none; padding: 6px 12px; border-top: 1px solid var(--border-soft); }
+.footName { font: 500 13px/20px var(--font-ui); color: var(--text-muted); }
+/* 알림은 아래 줄의 단추를 덮지 않는다 */
+:global(div:has(> [data-toast])) { right: 24px; bottom: 72px; }
+.row2 { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+
+/* ── 기록 만들기 ── */
+.make { display: grid; gap: 14px; }
+.places { display: grid; gap: 4px; border: 0; padding: 0; margin: 0; }
+.places label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--border); cursor: pointer; }
+.places label[data-on] { box-shadow: inset 0 0 0 2px var(--border-focus); background: var(--accent-soft); }
+.places input { margin: 0; accent-color: var(--accent-fill); }
+.places span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.places small { font-size: 12px; color: var(--text-muted); }
+.check { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 400 13px/20px var(--font-ui); }
+.check svg { color: var(--warning); }
+.notice { font: 400 12px/18px var(--font-ui); color: var(--text-muted); }
+.progress { display: grid; gap: 8px; font: 400 13px/20px var(--font-ui); animation: var(--in-wait); }
+.progress progress { width: 100%; height: 4px; appearance: none; border: 0; }
+.progress progress::-webkit-progress-bar { background: var(--border); border-radius: 2px; }
+.progress progress::-webkit-progress-value { background: var(--accent-fill); border-radius: 2px; }
+
+@media (max-width: 1000px) {
+  .main { gap: 8px; padding: 8px; }
+  .list { width: 84px; }
+  .listHead { padding: 0 4px 0 8px; }
+  .listFoot { justify-content: center; }
+  .row { justify-content: center; height: 52px; padding: 0; }
+  .slot { contain-intrinsic-size: auto 52px; }
+  .grip { display: none; }
+  .no { position: absolute; left: 4px; top: 2px; z-index: 1; width: 18px; height: 16px; border-radius: var(--r-sm); font: 600 11px/16px var(--font-ui); background: var(--bg-elev); color: var(--faint); }
+  .no[data-has='true'] { color: var(--text); }
+  .foot { gap: 6px 4px; }
+  .footName { display: none; }
+}

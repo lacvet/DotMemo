@@ -1,0 +1,14 @@
+/* 체크 상자 */
+.check { appearance: none; width: 16px; height: 16px; margin: 0; flex: none; border: 1.5px solid var(--control); border-radius: var(--r-sm); background: var(--bg) center / 12px no-repeat; display: inline-grid; place-items: center; transition: background-color var(--t-small) var(--ease), border-color var(--t-small) var(--ease); }
+.check:hover { border-color: var(--accent); }
+.check:checked, .check:indeterminate { background-color: var(--accent-fill); border-color: var(--accent-fill); }
+/* 누르는 영역은 24px로 넓힌다 */
+.check { position: relative; }
+.check::before { content: ''; position: absolute; inset: -6px; }
+/* 체크는 왼쪽 끝에서 그어진다: 돌린 뒤의 가로로 늘린다 */
+.check::after {
+  content: ''; width: 8px; height: 4px; margin-top: -2px; border-left: 1.8px solid var(--on-accent); border-bottom: 1.8px solid var(--on-accent); opacity: 0;
+  transform: rotate(-45deg) translateX(-4px) scaleX(0) translateX(4px); transition: transform var(--m-view) var(--ease), opacity var(--t-press) var(--ease);
+}
+.check:checked::after { opacity: 1; transform: rotate(-45deg) translateX(-4px) scaleX(1) translateX(4px); }
+.check:indeterminate::after { height: 1.8px; margin-top: 0; border: 0; background: var(--on-accent); opacity: 1; transform: none; transition: none; }

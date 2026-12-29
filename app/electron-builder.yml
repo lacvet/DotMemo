@@ -1,0 +1,72 @@
+# 구버전 Inno Setup 설치본과는 앱 ID, 설치 폴더, 실행 파일, 바로가기 이름이 모두 다르다.
+# 1.0.0부터 쓴다. 바꾸면 맥의 권한, 윈도우의 알림과 자동 실행이 끊긴다
+appId: io.github.lacvet.dotmemo
+productName: DotMemo
+copyright: © 2026 DotMemo contributors
+directories: { output: release, buildResources: build }
+# out/에는 렌더러와 메인이 모두 묶여 있어 node_modules가 필요 없다. ttf·woff는 woff2를 못 읽는 브라우저용이다
+# out/에는 화면 테스트용 빌드도 생기므로 넣을 폴더를 하나씩 적는다
+files: ['out/main/**', 'out/preload/**', 'out/renderer/**', 'package.json', '!node_modules/**', '!**/*.map', '!**/*.ts', '!**/KaTeX_*.{ttf,woff}']
+asar: true
+npmRebuild: false
+# 앱이 고르게 하는 다섯 언어(src/shared/i18n/langs.ts). Chromium이 그리는 날짜 달력과 입력 메뉴의 글이다
+electronLanguages: [ko, en-US, ja, zh-CN, vi]
+artifactName: DotMemo-${version}-${os}-${arch}.${ext}
+# 설치본을 Node 실행기로 쓰거나 asar를 바꿔 치기하지 못하게 한다
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  # 쿠키를 쓰지 않는다. 켜면 macOS 키체인에 접근한다
+  enableCookieEncryption: false
+win:
+  icon: build/icon.ico
+  # 시작 메뉴, 작업 표시줄, 점프 목록에 보일 도구마다의 아이콘
+  extraResources: [{ from: build/tools, to: tools, filter: ['*.ico'] }]
+  # portable: 설치하지 않는 단일 실행 파일 · zip: 임시 폴더에서 실행하는 것을 막는 PC를 위한 압축본
+  target: [{ target: nsis, arch: [x64] }, { target: portable, arch: [x64] }, { target: zip, arch: [x64] }]
+portable:
+  artifactName: DotMemo-${version}-${os}-${arch}-portable.${ext}
+  # 실행할 때마다 새 임시 폴더에 푼다. 고정 폴더를 쓰면 두 번째 실행이 켜져 있는 앱의 파일을 지운다
+  unpackDirName: true
+nsis:
+  # 윈도우가 설치된 앱을 알아보는 번호. 예전 앱 ID에서 나온 값이라 S-Notion과 DotMemo 5도 이 번호로 이어받는다. 바꾸면 앱이 두 개로 깔린다
+  guid: 97b3ffb3-51b9-577b-8787-ffe7665103c0
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  # 예전 이름(S-Notion 5)으로 설치한 것은 build/installer.nsh가 이어받는다
+  shortcutName: DotMemo
+  uninstallDisplayName: DotMemo
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  # 윈도우의 언어를 따른다. 맞는 것이 없으면 맨 앞의 영어로 묻는다
+  installerLanguages: [en_US, ko_KR, ja_JP, zh_CN, vi_VN]
+  language: '1042'
+  include: build/installer.nsh
+mac:
+  icon: build/icon.icns
+  category: public.app-category.productivity
+  # 기본 앱을 바꾸지 않고 '다음으로 열기' 목록에만 넣는다. Windows는 build/installer.nsh가 같은 일을 한다
+  # 도구가 받는 확장자를 등록 표에 더하면 여기에도 한 줄을 더한다. 빠뜨리면 tests/unit/tools/installer.test.ts가 알린다
+  fileAssociations:
+    - { ext: [md, markdown], name: Markdown, role: Viewer, rank: Alternate }
+    - { ext: [png, jpg, jpeg, webp, bmp], name: Image, role: Editor, rank: Alternate }
+    - { ext: [mp4, mov, webm, mkv], name: Video, role: Editor, rank: Alternate }
+  target: [{ target: dmg, arch: [arm64, x64] }]
+  # 인증서 없이 임시 서명만 한다. 배포 전에 Developer ID 서명과 공증이 필요하다
+  identity: '-'
+  hardenedRuntime: false
+  # macOS가 묻고 보여 주는 글을 언어마다 둔다. 여기에 글을 더하면 다섯 파일에 모두 더한다 (tests/unit/i18n/package.test.ts)
+  extraResources: [{ from: build/mac, to: . }]
+  extendInfo:
+    # 맥의 언어가 다섯 가운데 없으면 영어로 묻는다
+    CFBundleDevelopmentRegion: en
+    # 마이크와 컴퓨터 소리를 처음 쓸 때 macOS가 묻는 글
+    NSMicrophoneUsageDescription: DotMemo records the microphone you choose when you record a meeting or the screen. Recorded sound is never sent over the internet.
+    NSAudioCaptureUsageDescription: DotMemo adds the sound your computer plays to screen recordings. The sound is saved only on this computer.
+dmg:
+  title: DotMemo ${version}

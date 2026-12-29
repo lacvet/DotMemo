@@ -1,0 +1,17 @@
+.talk { display: flex; flex-direction: column; gap: 16px; }
+.turn { display: grid; gap: 12px; scroll-margin-top: 4px; }
+.asked { justify-self: end; max-width: 85%; padding: 8px 12px; border-radius: var(--r-lg); background: var(--accent-soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+.ask { display: grid; gap: 12px; }
+/* 대화가 길어도 묻는 칸은 늘 보인다. 본문의 아래 여백까지 덮는다 */
+.ask[data-stuck] { position: sticky; bottom: -20px; margin-bottom: -20px; padding: 8px 0 20px; background: var(--bg-elev); }
+.card { display: grid; gap: 8px; padding: 12px; border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--border); }
+.card strong { display: flex; align-items: center; gap: 8px; }
+.when { display: flex; flex-wrap: wrap; gap: 8px; }
+.hint { color: var(--text-muted); font-size: 13px; }
+.answer { display: flex; justify-content: flex-end; gap: 8px; }
+.made { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--text-muted); font-size: 13px; }
+.planned { display: grid; gap: 4px; }
+.from { padding-left: 8px; border-left: 2px solid var(--border); color: var(--text-muted); font-size: 13px; overflow-wrap: anywhere; }
+.told { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text-muted); font-size: 13px; }
+.told button { margin-left: auto; }
+.source { width: 100%; min-height: 96px; resize: vertical; }

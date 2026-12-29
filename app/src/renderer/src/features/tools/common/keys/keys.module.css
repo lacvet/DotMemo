@@ -1,0 +1,25 @@
+.sheet { display: flex; flex-direction: column; height: min(660px, calc(100vh - 80px)); }
+.sheet > header { display: flex; align-items: center; gap: 8px; padding: 14px 14px 10px 24px; }
+.sheet h2 { flex: 1; min-width: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.find {
+  display: flex; align-items: center; gap: 8px; flex: none; height: 36px; margin: 0 24px 8px; padding: 0 12px; border: 1px solid var(--control);
+  border-radius: var(--r); color: var(--text-muted);
+}
+.find:focus-within { border-color: var(--border-focus); box-shadow: 0 0 0 1px var(--border-focus); }
+.find input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); }
+.body { flex: 1; min-height: 0; overflow: auto; padding: 8px 24px 20px; container-type: inline-size; }
+
+.table { columns: 3; column-gap: 36px; }
+.table section { break-inside: avoid; padding-bottom: 16px; }
+.table h3 { font-size: 12px; line-height: 28px; font-weight: 600; color: var(--text-muted); }
+.table dl { margin: 0; }
+.table dl > div { display: flex; align-items: baseline; gap: 8px; padding: 4px 0; font-size: 13px; line-height: 20px; }
+.table dt { flex: 1; min-width: 0; text-wrap: pretty; }
+.table dt small { margin-left: 6px; font-size: 12px; color: var(--text-muted); }
+.table dd { display: flex; flex: none; gap: 4px; margin: 0; }
+.table kbd {
+  padding: 4px 6px; border-radius: var(--r-sm); font: 500 12px/1 var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text); background: var(--hover);
+}
+.none { padding: 48px 0; text-align: center; color: var(--text-muted); }
+@container (max-width: 760px) { .table { columns: 2; column-gap: 28px; } }
+@container (max-width: 480px) { .table { columns: 1; } }

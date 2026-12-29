@@ -1,0 +1,4 @@
+"Image" = "画像";
+"Video" = "動画";
+"NSMicrophoneUsageDescription" = "会議を録音したり画面を録画したりするときに、選んだマイクの音を記録します。記録した音をインターネットに送ることはありません。";
+"NSAudioCaptureUsageDescription" = "画面を録画するときに、パソコンから出る音を動画に入れます。音はこのパソコンにだけ保存します。";

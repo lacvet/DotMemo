@@ -1,0 +1,59 @@
+/* ── 표 가져오기 ── */
+.body { flex: 1; min-height: 0; display: flex; flex-direction: column; animation: var(--in-fade); }
+.file { display: flex; align-items: center; gap: 10px; padding: 4px 16px 12px 20px; border-bottom: 1px solid var(--border); flex: none; }
+.file > svg { box-sizing: content-box; padding: 8px; border-radius: var(--r); color: var(--success); background: color-mix(in srgb, var(--success) 14%, transparent); }
+.file div { flex: 1; min-width: 0; display: grid; }
+.file strong { font-size: 14px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file small { font-size: 12px; line-height: 18px; color: var(--text-muted); }
+
+/* 아래 여백은 마지막 줄 체크 상자의 누르는 영역(24px)이 넘쳐 스크롤이 생기지 않게 둔다 */
+.main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 20px 6px; overflow: auto; }
+.main[inert] { opacity: 0.5; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; flex: none; }
+.row label, .row .named { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.row .end { margin-left: auto; }
+
+/* 가로세로 스크롤은 표 안에서만 한다 */
+.sheet { flex: 1 0 150px; min-height: 150px; overflow: auto; border: 1px solid var(--border); border-radius: var(--r); scroll-padding: 40px 0 0 44px; }
+.sheet:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
+.sheet table { border-collapse: separate; border-spacing: 0; min-width: 100%; font-size: 13px; }
+.sheet th, .sheet td { padding: 5px 8px; border-bottom: 1px solid var(--border); text-align: left; font-weight: 400; max-width: 240px; min-width: 124px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet thead th, .sheet thead td { position: sticky; top: 0; z-index: 2; background: var(--bg-elev); padding: 5px 4px; }
+.sheet thead td, .sheet tbody th { position: sticky; left: 0; width: 44px; min-width: 44px; max-width: 44px; border-right: 1px solid var(--border); background: var(--bg-elev); }
+.sheet thead td { z-index: 3; }
+.sheet tbody th { z-index: 1; padding: 0; text-align: right; }
+.sheet tbody th button { width: 100%; min-height: 29px; padding: 0 8px; font-size: 12px; color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.sheet tbody th button:hover { background: var(--hover); color: var(--text); }
+.sheet td[data-right='true'] { text-align: right; font-variant-numeric: tabular-nums; }
+.sheet tr[data-above='true'] td, .sheet tr[data-hidden='true'] td { color: var(--text-muted); }
+/* 합친 칸에서 내려와 채워질 값 */
+.sheet td[data-filled='true'] { color: var(--text-muted); }
+.sheet td[data-skip='true'] { background: color-mix(in srgb, var(--bg-sunken) 60%, var(--bg-elev)); color: var(--text-muted); }
+.sheet tr[data-head='true'] td { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+.sheet tr[data-head='true'] th button { background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--bg-elev); color: var(--on-soft); font-weight: 600; }
+.sheet tr:not([data-head='true']) td[data-bad='true'] { background: color-mix(in srgb, var(--warning) 14%, transparent); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--warning) 75%, var(--text)); }
+.pick { display: flex; align-items: center; gap: 6px; width: 100%; height: 28px; padding: 0 8px; border: 1px solid var(--border); border-radius: var(--r); font-size: 13px; font-weight: 500; background: var(--bg); }
+.pick:hover { background: var(--hover); }
+.pick span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.pick[data-skip='true'] { border-style: dashed; color: var(--text-muted); }
+.blank { flex: 1 0 150px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: var(--r); }
+
+.notes { display: grid; gap: 4px; flex: none; font-size: 13px; line-height: 20px; }
+.notes p { display: flex; gap: 6px; }
+.notes svg { flex: none; margin-top: 3px; }
+.warn { color: color-mix(in srgb, var(--warning) 45%, var(--text)); }
+.check { composes: check from '../../ui/checkbox.module.css'; }
+.option { display: flex; align-items: center; gap: 8px; }
+.making { display: grid; gap: 6px; flex: none; padding: 10px 20px 0; animation: var(--in-fade); }
+.making p { font-size: 13px; color: var(--text-muted); }
+.foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 6px 20px 16px; flex: none; }
+.foot > :first-child:not(:only-child) { margin-right: auto; }
+
+.wait { flex: 1; display: grid; place-items: center; padding: 48px 20px; color: var(--text-muted); }
+.done { display: grid; justify-items: center; gap: 10px; padding: 24px 28px 36px; text-align: center; animation: var(--in-fade); }
+.done strong { font-size: 16px; }
+.done p { font-size: 14px; color: var(--text-2); max-width: 440px; overflow-wrap: anywhere; }
+.done div:last-child { display: flex; gap: 8px; margin-top: 10px; }
+
+.last { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; }
+.last span { flex: 1; min-width: 0; overflow-wrap: anywhere; }

@@ -1,0 +1,86 @@
+@import './motion.css';
+/* 화면 글꼴. 인터넷 없이 쓰도록 앱에 넣는다. 받은 파일 그대로다 (SIL OFL 1.1, public/licenses) */
+@font-face { font-family: 'IBM Plex Sans KR'; font-weight: 400; font-display: block; src: url('../assets/fonts/IBMPlexSansKR-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans KR'; font-weight: 500; font-display: block; src: url('../assets/fonts/IBMPlexSansKR-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans KR'; font-weight: 600; font-display: block; src: url('../assets/fonts/IBMPlexSansKR-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans KR'; font-weight: 700; font-display: block; src: url('../assets/fonts/IBMPlexSansKR-Bold.woff2') format('woff2'); }
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  /* 낱말 가운데에서 줄을 나누지 않는다. 띄어 쓰지 않는 언어는 아래에서 푼다 */
+  --breaks: keep-all;
+  --font-mono: 'SF Mono', 'Cascadia Code', Consolas, 'D2Coding', Menlo, monospace;
+  /* 모서리는 이 세 가지만 쓴다. 글자 크기는 28/20/16/15/14/13/12 */
+  --r-sm: 5px;
+  --r: 7px;
+  --r-lg: 10px;
+  --shadow-pop: 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent), 0 8px 24px rgb(0 0 0 / 0.18);
+  --shadow-modal: 0 0 0 1px color-mix(in srgb, var(--border) 60%, transparent), 0 24px 64px rgb(0 0 0 / 0.32);
+  --titlebar-h: 40px;
+  /* 사이드바와 본문의 경계. 색 차이가 뚜렷한 테마에서는 긋지 않는다 */
+  --frame-line: var(--border-soft);
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  /* 옅은 강조색 위의 글자. 테마에 따라 --link만으로는 4.5:1이 안 된다 */
+  --on-soft: color-mix(in srgb, var(--link) 70%, var(--text));
+  --hover: color-mix(in srgb, var(--text) 7%, transparent);
+  --active: color-mix(in srgb, var(--text) 12%, transparent);
+  /* 구버전 TextDisabled는 대비가 2.1~4.7:1이라 읽어야 하는 보조 글자에는 --text-muted를 쓴다 */
+  --text-muted: color-mix(in srgb, var(--text-2) 82%, var(--text));
+  /* 채운 자리 위에서도 4.5:1을 지키는 옅은 글 */
+  --muted: color-mix(in srgb, var(--text-2) 50%, var(--text));
+}
+/* 한자가 제 나라 모양으로 나오게 그 나라 글꼴을 먼저 둔다. 쓴 글에 한국어가 있을 수 있어 한국어 글꼴도 뒤에 남긴다 */
+:root:lang(ja) {
+  --breaks: auto-phrase;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', Meiryo, 'Noto Sans JP', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+:root:lang(zh) {
+  --breaks: normal;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+[data-theme^='diamond'] { --frame-line: transparent; }
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font: 400 14px/1.5 var(--font-ui);
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  word-break: var(--breaks);
+  overflow-wrap: anywhere;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: default; }
+a { color: var(--link); }
+h1, h2, h3, h4, p { margin: 0; }
+:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 1px; }
+/* 메뉴는 닫히면서 초점을 단추로 돌려준다. 마우스로 골랐을 때는 그 단추에 테두리를 남기지 않는다 */
+@media not (forced-colors: active) {
+  [data-pointer] :is(button, a, [role], [tabindex]):not(input, textarea, [contenteditable='true']):focus-visible { outline: none; }
+}
+::selection { background: color-mix(in srgb, var(--accent) 32%, transparent); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--scroll-hover); }
+::-webkit-scrollbar-corner { background: transparent; }
+.drag { -webkit-app-region: drag; }
+.no-drag { -webkit-app-region: no-drag; }
+.selectable { user-select: text; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 스크롤하는 상자에 단다. 내려가면 맨 위에 선과 옅은 그늘이 나타나 머리줄이 떠 보인다. 시간이 아니라 스크롤한 만큼 짙어진다 */
+.edge::before {
+  content: ''; position: sticky; top: 0; z-index: 4; display: block; height: 1px; margin-bottom: -1px; pointer-events: none; background: var(--border); opacity: 0;
+  /* 안쪽 여백까지 선을 잇는다. 그림자는 스크롤 폭을 늘리지 않는다 */
+  box-shadow: 64px 0 0 var(--border), -64px 0 0 var(--border), 0 2px 5px rgb(0 0 0 / 0.08), 64px 2px 5px rgb(0 0 0 / 0.08), -64px 2px 5px rgb(0 0 0 / 0.08);
+  animation: var(--edge); animation-timeline: scroll(nearest block); animation-range: 0 32px;
+}
+/* Windows 고대비: 배경색으로만 구분하던 선택·켜짐 상태를 시스템 색으로 그린다 */
+@media (forced-colors: active) {
+  [aria-selected='true'], [aria-pressed='true'], [aria-current], [data-active='true'], [data-on='true'], [data-highlighted], [data-hi='true'] { outline: 2px solid Highlight; outline-offset: -2px; }
+  [role='switch'], [role='checkbox'], input[type='checkbox'] { border: 1px solid ButtonText !important; }
+  [role='switch'][data-state='checked'], [aria-checked='true'], input[type='checkbox']:checked, input[type='checkbox']:indeterminate { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
+  [role='switch'] > span { forced-color-adjust: none; background: ButtonText; }
+  button, [role='dialog'], [role='menu'] { border-color: ButtonText; }
+  [role='dialog'], [role='menu'], [role='listbox'] { outline: 1px solid ButtonText; }
+}

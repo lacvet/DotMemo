@@ -1,0 +1,34 @@
+.locked { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); }
+.locked svg { flex: none; }
+.hosts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.hosts li {
+  display: flex; align-items: center; gap: 2px; max-width: 100%; min-height: 28px; padding: 0 4px 0 10px;
+  border-radius: var(--r); background: var(--bg-selected); font-size: 13px;
+}
+.hosts li > span:only-child { padding-right: 6px; }
+.hostInput { width: 240px; }
+.recent { max-height: 200px; overflow: auto; margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 20px; user-select: text; }
+.recent li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 2px 0; overflow-wrap: anywhere; }
+.recent time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.address {
+  max-height: 160px; overflow: auto; margin-top: 12px; padding: 10px 12px; border-radius: var(--r); background: var(--bg-sunken);
+  font: 13px/1.5 var(--font-mono); overflow-wrap: anywhere; user-select: text;
+}
+
+/* ── 보안 요약 ── */
+.report { display: grid; gap: 24px; user-select: text; }
+.report h3 { padding-bottom: 8px; font-size: 14px; font-weight: 600; }
+.report p { padding-top: 8px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.code {
+  margin: 8px 0 0; padding: 10px 12px; border-radius: var(--r); background: var(--bg-sunken);
+  font: 12px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+/* ── 오픈소스 라이선스 ── */
+.find { padding: 0 20px 12px; display: grid; gap: 8px; }
+.counts { font-size: 13px; color: var(--text-muted); }
+.itemName { display: flex; gap: 8px; min-width: 0; }
+.itemName small { flex: none; margin-left: auto; }
+.meta { padding-bottom: 12px; font-size: 13px; color: var(--text-muted); }
+.meta strong { display: block; font-size: 15px; font-weight: 600; color: var(--text); }
+.text { margin: 0; font: 12px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }

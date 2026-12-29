@@ -1,0 +1,332 @@
+{
+ "v": 1,
+ "name": "모든 칸이 든 1판",
+ "w": 1920,
+ "h": 1080,
+ "seq": 20,
+ "sources": [
+  {
+   "id": "s1",
+   "kind": "video",
+   "name": "녹화 1.mp4",
+   "long": 1800000,
+   "w": 1920,
+   "h": 1080,
+   "sound": true
+  },
+  {
+   "id": "s2",
+   "kind": "image",
+   "name": "그림.png",
+   "long": 0,
+   "w": 640,
+   "h": 480,
+   "sound": false
+  },
+  {
+   "id": "s3",
+   "kind": "sound",
+   "name": "배경음.mp3",
+   "long": 5400000,
+   "w": 0,
+   "h": 0,
+   "sound": true
+  }
+ ],
+ "tracks": [
+  {
+   "id": "caption",
+   "kind": "caption",
+   "name": "자막",
+   "clips": [
+    {
+     "id": "c1",
+     "at": 90000,
+     "long": 180000,
+     "kind": "caption",
+     "text": "비품 신청 화면을 엽니다."
+    }
+   ]
+  },
+  {
+   "id": "text",
+   "kind": "text",
+   "name": "글과 도형",
+   "clips": [
+    {
+     "id": "c2",
+     "at": 0,
+     "long": 270000,
+     "kind": "title",
+     "text": "비품 신청",
+     "note": "총무팀"
+    },
+    {
+     "id": "c3",
+     "at": 360000,
+     "long": 180000,
+     "kind": "arrow",
+     "text": "여기",
+     "x": 100,
+     "y": 200.5,
+     "tailX": -30,
+     "tailY": 400
+    },
+    {
+     "id": "c4",
+     "at": 720000,
+     "long": 180000,
+     "kind": "end",
+     "text": "감사합니다"
+    }
+   ]
+  },
+  {
+   "id": "mark",
+   "kind": "mark",
+   "name": "강조",
+   "clips": [
+    {
+     "id": "c5",
+     "at": 0,
+     "long": 90000,
+     "kind": "hide",
+     "x": 10,
+     "y": 20,
+     "w": 300,
+     "h": 200
+    },
+    {
+     "id": "c6",
+     "at": 90000,
+     "long": 90000,
+     "kind": "blur",
+     "x": 10,
+     "y": 20,
+     "w": 300,
+     "h": 200
+    },
+    {
+     "id": "c7",
+     "at": 180000,
+     "long": 90000,
+     "kind": "mosaic",
+     "x": 10,
+     "y": 20,
+     "w": 300,
+     "h": 200
+    },
+    {
+     "id": "c8",
+     "at": 270000,
+     "long": 90000,
+     "kind": "spot",
+     "x": 10,
+     "y": 20,
+     "w": 300,
+     "h": 200
+    },
+    {
+     "id": "c9",
+     "at": 450000,
+     "long": 270000,
+     "kind": "zoom",
+     "x": 960,
+     "y": 540,
+     "scale": 1.6
+    }
+   ]
+  },
+  {
+   "id": "over",
+   "kind": "over",
+   "name": "영상 2",
+   "off": true,
+   "clips": [
+    {
+     "id": "c10",
+     "at": 180000,
+     "long": 360000,
+     "kind": "media",
+     "source": "s2",
+     "from": 0,
+     "speed": 1,
+     "gain": 1,
+     "fadeIn": 0,
+     "fadeOut": 0,
+     "box": {
+      "x": 1200,
+      "y": 600,
+      "w": 640,
+      "h": 480
+     }
+    }
+   ]
+  },
+  {
+   "id": "main",
+   "kind": "main",
+   "name": "영상 1",
+   "clips": [
+    {
+     "id": "c11",
+     "at": 0,
+     "long": 180000,
+     "kind": "media",
+     "source": "s1",
+     "from": 0,
+     "speed": 1,
+     "gain": 1,
+     "fadeIn": 45000,
+     "fadeOut": 0
+    },
+    {
+     "id": "c12",
+     "at": 180000,
+     "long": 180000,
+     "kind": "media",
+     "source": "s1",
+     "from": 180000,
+     "speed": 1.5,
+     "gain": 0.5,
+     "fadeIn": 0,
+     "fadeOut": 9000,
+     "look": {
+      "light": 10,
+      "contrast": -20,
+      "color": 30
+     },
+     "enter": {
+      "kind": "fade",
+      "long": 45000
+     }
+    },
+    {
+     "id": "c13",
+     "at": 360000,
+     "long": 180000,
+     "kind": "media",
+     "source": "s1",
+     "from": 180000,
+     "speed": 1.5,
+     "gain": 0.5,
+     "fadeIn": 0,
+     "fadeOut": 9000,
+     "look": {
+      "light": 10,
+      "contrast": -20,
+      "color": 30
+     },
+     "enter": {
+      "kind": "black",
+      "long": 45000
+     }
+    },
+    {
+     "id": "c14",
+     "at": 540000,
+     "long": 180000,
+     "kind": "media",
+     "source": "s1",
+     "from": 180000,
+     "speed": 1.5,
+     "gain": 0.5,
+     "fadeIn": 0,
+     "fadeOut": 9000,
+     "look": {
+      "light": 10,
+      "contrast": -20,
+      "color": 30
+     },
+     "enter": {
+      "kind": "push",
+      "long": 45000
+     }
+    },
+    {
+     "id": "c15",
+     "at": 720000,
+     "long": 180000,
+     "kind": "media",
+     "source": "s1",
+     "from": 180000,
+     "speed": 1.5,
+     "gain": 0.5,
+     "fadeIn": 0,
+     "fadeOut": 9000,
+     "look": {
+      "light": 10,
+      "contrast": -20,
+      "color": 30
+     },
+     "enter": {
+      "kind": "wipe",
+      "long": 45000
+     }
+    },
+    {
+     "id": "c16",
+     "at": 900000,
+     "long": 180000,
+     "kind": "media",
+     "source": "s1",
+     "from": 180000,
+     "speed": 1.5,
+     "gain": 0.5,
+     "fadeIn": 0,
+     "fadeOut": 9000,
+     "look": {
+      "light": 10,
+      "contrast": -20,
+      "color": 30
+     },
+     "enter": {
+      "kind": "circle",
+      "long": 45000
+     }
+    },
+    {
+     "id": "c17",
+     "at": 1080000,
+     "long": 180000,
+     "kind": "media",
+     "source": "s1",
+     "from": 180000,
+     "speed": 1.5,
+     "gain": 0.5,
+     "fadeIn": 0,
+     "fadeOut": 9000,
+     "look": {
+      "light": 10,
+      "contrast": -20,
+      "color": 30
+     },
+     "enter": {
+      "kind": "zoom",
+      "long": 45000
+     }
+    }
+   ]
+  },
+  {
+   "id": "music",
+   "kind": "sound",
+   "name": "배경음",
+   "loose": true,
+   "clips": [
+    {
+     "id": "c18",
+     "at": 0,
+     "long": 1800000,
+     "kind": "media",
+     "source": "s3",
+     "from": 0,
+     "speed": 1,
+     "gain": 0.2,
+     "fadeIn": 90000,
+     "fadeOut": 90000
+    }
+   ]
+  }
+ ]
+}

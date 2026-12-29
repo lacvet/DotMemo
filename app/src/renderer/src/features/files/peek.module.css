@@ -1,0 +1,71 @@
+/* 찾은 파일 보기 창. 높이는 내용에 따라 바뀌지 않는다 */
+.peek { height: min(680px, calc(100vh - 80px)); }
+.body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.head { display: flex; align-items: center; gap: 12px; flex: none; padding: 14px 12px 12px 20px; border-bottom: 1px solid var(--border-soft); }
+.mini {
+  display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: var(--r-sm);
+  color: color-mix(in srgb, var(--c) 75%, var(--text)); background: color-mix(in srgb, var(--c) 10%, var(--bg));
+}
+.title { display: grid; flex: 1; min-width: 0; }
+.title strong { display: flex; font-size: 16px; line-height: 24px; font-weight: 600; min-width: 0; }
+.title small { font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.main { display: flex; flex: 1; min-height: 0; }
+.side { width: 232px; flex: none; overflow: auto; padding: 8px; border-right: 1px solid var(--border-soft); }
+@media (max-width: 760px) { .side { width: 188px; } }
+.side h4 { padding: 4px 8px 6px; font-size: 13px; line-height: 18px; font-weight: 700; }
+.side h4 small { margin-left: 4px; font-size: 12px; font-weight: 400; color: var(--text-muted); }
+.places { position: relative; isolation: isolate; }
+.side button { position: relative; display: grid; width: 100%; padding: 7px 8px 7px 10px; border-radius: var(--r); text-align: left; }
+.side button:hover { background: var(--hover); }
+/* 고른 바탕은 ::before로 그려 Glide가 앞 자리에서 데려온다 */
+.side button[aria-selected='true'] { background: none; }
+.side button[aria-selected='true']::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: var(--r); background: var(--accent-soft); }
+.side button > :is(b, span) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* 행 번호는 끝에 있다. 긴 시트 이름에서도 잘리지 않게 한 줄 더 준다 */
+.side button > b { font-size: 13px; line-height: 18px; font-weight: 500; -webkit-line-clamp: 3; }
+.side button > span { font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.side [aria-selected='true'] > span { color: color-mix(in srgb, var(--text-2) 40%, var(--text)); }
+.side mark { background: none; color: var(--link); font-weight: 700; }
+.side [aria-selected='true'] mark { color: var(--on-soft); }
+.pane { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
+.band { display: flex; align-items: center; gap: 10px; flex: none; min-height: 44px; padding: 6px 16px; border-bottom: 1px solid var(--border-soft); }
+.excerpt { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; color: color-mix(in srgb, var(--text-2) 40%, var(--text)); }
+.excerpt mark, .read mark { background: color-mix(in srgb, var(--warning) 24%, transparent); border-radius: 2px; color: inherit; font-weight: inherit; }
+.frame { flex: 1; width: 100%; border: 0; background: var(--bg); }
+.picture { display: grid; place-items: center; flex: 1; min-height: 0; padding: 16px; overflow: hidden; container-type: size; background: var(--bg-sunken); animation: var(--in-fade); }
+/* 크기를 알면 상자를 그림에 딱 맞춘다. 작은 그림은 늘리지 않는다. 테두리의 천분율이 이 상자를 따른다 */
+.fit { position: relative; min-width: 0; min-height: 0; }
+.fit img { display: block; max-width: 100cqw; max-height: 100cqh; }
+.fit[data-sized] { width: min(var(--w) * 1px, 100cqw, 100cqh * var(--w) / var(--h)); aspect-ratio: var(--w) / var(--h); }
+.fit[data-sized] img { width: 100%; height: 100%; max-width: none; max-height: none; }
+/* 줄보다 조금 크게 두른다. 그림은 테마를 따르지 않아 색을 고정하고, 어두운 그림에서도 보이게 흰 띠를 두른다. 움직임을 줄이면 바로 나온다 */
+.mark { position: absolute; margin: -4px; padding: 4px; box-sizing: content-box; border: 2px solid var(--on-picture); border-radius: 5px; box-shadow: 0 0 0 2px var(--on-picture-edge); pointer-events: none; animation: var(--in-ring); }
+.read { flex: 1; min-height: 0; overflow: auto; padding: 16px 24px 32px; background: var(--bg); font-size: 14px; line-height: 24px; user-select: text; animation: var(--in-fade); }
+.read p { position: relative; padding: 0 8px; min-height: 24px; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* 표는 창의 가장자리에 붙인다 */
+.read:has(> table) { padding: 0 0 32px; }
+.read table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 20px; }
+.read :is(th, td) { padding: 6px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.read th { position: sticky; left: 0; width: 1%; min-width: 52px; white-space: nowrap; text-align: right; font-weight: 400; color: var(--text-muted); background: var(--bg-side); }
+.read td { white-space: nowrap; }
+.read td[data-long] { white-space: normal; min-width: 240px; }
+/* 맞은 자리는 바탕과 왼쪽 띠로 알린다 */
+.read [data-here] { background: var(--accent-soft); }
+.read p[data-here]::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--link); transform-origin: top; animation: var(--in-column); }
+.read tr[data-here] th { box-shadow: inset 3px 0 0 var(--link); background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--bg); }
+.read .cut { display: flex; align-items: center; gap: 6px; margin-top: 12px; padding: 12px 0 0; border-top: 1px dashed var(--border); font-size: 12px; color: var(--text-muted); }
+.wait { display: grid; align-content: start; gap: 12px; flex: 1; padding: 24px; animation: var(--in-wait); }
+.wait i { height: 12px; border-radius: 6px; background: var(--hover); }
+.wait i:nth-child(2) { width: 80%; }
+.wait i:nth-child(3) { width: 60%; }
+.foot { display: flex; align-items: center; gap: 8px; flex: none; padding: 10px 16px 12px; border-top: 1px solid var(--border-soft); }
+.foot > span { margin-right: auto; font-size: 12px; color: var(--text-muted); }
+.foot kbd { font: 500 11px/1 var(--font-ui); }
+
+.times { margin: 0; padding: 0; list-style: none; }
+.times button { display: flex; gap: 12px; width: 100%; padding: 4px 8px; border: 0; border-radius: var(--r-md); background: none; font: inherit; color: var(--text-2); text-align: left; cursor: pointer; }
+.times button:disabled { cursor: default; }
+.times button:not(:disabled):hover { background: var(--hover); }
+.times time { flex: none; min-width: 48px; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.times li[data-here] button { background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--text); }
+.warn { flex: none; margin: 0; padding: 8px 20px; font-size: 12px; line-height: 18px; color: var(--text-2); background: color-mix(in srgb, var(--warning) 10%, transparent); }

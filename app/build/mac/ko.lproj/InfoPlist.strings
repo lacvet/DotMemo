@@ -1,0 +1,4 @@
+"Image" = "그림";
+"Video" = "영상";
+"NSMicrophoneUsageDescription" = "회의를 녹음하거나 화면을 녹화할 때 고른 마이크의 소리를 담습니다. 담은 소리는 인터넷으로 보내지 않습니다.";
+"NSAudioCaptureUsageDescription" = "화면을 녹화할 때 컴퓨터에서 나는 소리를 영상에 담습니다. 소리는 이 컴퓨터에만 저장합니다.";

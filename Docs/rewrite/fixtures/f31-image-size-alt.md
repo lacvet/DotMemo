@@ -1,0 +1,5 @@
+![설명|300](https://example.com/a.png)
+![설명|300x200](https://example.com/a.png)
+![설명|center|300](https://example.com/a.png)
+![설명|right](https://example.com/a.png)
+![|250](https://example.com/a.png)

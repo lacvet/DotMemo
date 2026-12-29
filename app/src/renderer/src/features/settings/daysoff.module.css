@@ -1,0 +1,43 @@
+/* 회사 쉬는 날. 한 해를 한눈에 보고, 누르거나 끌어서 정한다 */
+.box { display: grid; gap: 12px; container-type: inline-size; }
+.bar { display: flex; align-items: center; gap: 4px; min-height: 32px; margin-left: -6px; }
+.bar strong { min-width: 64px; text-align: center; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.total { margin-left: auto; font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.total b { color: var(--text); font-weight: 600; }
+/* 고치는 칸과 높이를 맞춰 달력이 밀리지 않는다 */
+.hint { display: flex; align-items: center; min-height: 52px; padding: 8px 16px; border-radius: var(--r-lg); background: color-mix(in srgb, var(--text) 4%, transparent); font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.year { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 20px; padding: 4px 0; touch-action: none; }
+.month { min-width: 0; }
+.month h4 { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 4px; font-size: 12px; line-height: 18px; font-weight: 600; }
+.month h4 span { font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); }
+.day { position: relative; display: grid; place-items: center; height: 20px; font-size: 11px; line-height: 1; font-variant-numeric: tabular-nums; isolation: isolate; outline: none; }
+.day::before { content: ''; position: absolute; z-index: -1; inset: 1px calc(50% - 10px); border-radius: 6px; transition: background var(--t-small) var(--ease); }
+.day:hover::before { background: var(--hover); }
+.day[data-rest] { color: var(--faint); }
+.day[data-off='holiday'] { color: var(--danger-text); font-weight: 600; }
+/* 회사가 정한 날은 채워서 공휴일과 모양부터 다르다. 색만으로 가르지 않는다 */
+.day[data-off='company'] { color: var(--on-accent); font-weight: 600; }
+.day[data-off='company']::before { inset: 1px 0; border-radius: 0; background: var(--accent-fill); }
+.day[data-off='work'] { text-decoration: underline dotted var(--danger-text); text-underline-offset: 3px; }
+.day[data-picked] { color: var(--text); }
+.day[data-picked]::before { inset: 1px 0; border-radius: 0; background: color-mix(in srgb, var(--accent) 30%, var(--bg-elev)); }
+.day[data-first]::before, .day[data-from]::before { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+.day[data-last]::before, .day[data-to]::before { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
+.day[data-today]::after, .day:focus-visible::after { content: ''; position: absolute; inset: 0 calc(50% - 11px); border: 1.5px solid var(--border-focus); border-radius: 7px; }
+.day:focus-visible::after { border-width: 2px; box-shadow: 0 0 0 2px var(--accent-soft); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--text-muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 5px; font: 600 11px/1 var(--font-ui); color: var(--text); }
+.legend [data-off='holiday'] { color: var(--danger-text); }
+.legend [data-off='company'] { background: var(--accent-fill); color: var(--on-accent); }
+.legend [data-off='work'] { text-decoration: underline dotted var(--danger-text); text-underline-offset: 2px; }
+.list { display: grid; margin: 0; padding: 0; list-style: none; }
+.list li { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--border-soft); animation: var(--in-fade); }
+.item { flex: 1; min-width: 0; display: grid; grid-template-columns: 148px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 40px; text-align: left; font-size: 14px; }
+.item:hover { color: var(--link); }
+.item > span:first-child { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.item small { margin-left: 8px; font-size: 12px; color: var(--text-muted); }
+@container (max-width: 480px) { .year { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (max-width: 380px) { .year { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (forced-colors: active) { .day[data-off='company'], .day[data-picked] { outline: 1px solid Highlight; outline-offset: -2px; } }

@@ -1,0 +1,31 @@
+/* 뒤의 화면을 누르지 못하게 덮는다 */
+.layer { position: fixed; inset: 0; z-index: 60; }
+.spot {
+  position: fixed; left: 0; top: 0; border-radius: 14px; pointer-events: none; box-shadow: 0 0 0 2px var(--border-focus), 0 0 0 9999px rgb(10 10 16 / 0.42);
+  animation: var(--in-fade); transition: translate var(--m-view) var(--ease), width var(--m-view) var(--ease), height var(--m-view) var(--ease);
+}
+.tip {
+  position: fixed; left: 0; top: 0; z-index: 61; width: 288px; max-width: calc(100vw - 24px); padding: 14px 14px 12px 16px; border-radius: 12px;
+  font-size: 13px; line-height: 20px;
+  color: var(--on-accent); background: var(--accent-fill); box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+  animation: var(--in-fade); transition: translate var(--m-view) var(--ease);
+}
+.tip::before { content: ''; position: absolute; width: 14px; height: 14px; margin: -7px; border-radius: 3px; rotate: 45deg; background: inherit; }
+.tip[data-side='bottom']::before { top: 1px; left: var(--point); }
+.tip[data-side='top']::before { bottom: 1px; left: var(--point); }
+.tip[data-side='right']::before { left: 1px; top: var(--point); }
+.tip[data-side='left']::before { right: 1px; top: var(--point); }
+.tip strong { display: block; margin-bottom: 4px; font-size: 15px; line-height: 22px; font-weight: 600; text-wrap: balance; }
+.tip p { text-wrap: pretty; }
+.tip .keys { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; }
+.keys span { display: inline-flex; align-items: center; gap: 6px; }
+.keys kbd { padding: 4px 6px; border-radius: var(--r-sm); color: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--on-accent) 55%, transparent); }
+.tip footer { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 12px; }
+.dots { display: flex; gap: 7px; margin-right: auto; }
+.dots i { width: 7px; height: 7px; border-radius: 1.5px; rotate: 45deg; box-shadow: inset 0 0 0 1px var(--on-accent); }
+.dots i[data-on] { background: var(--on-accent); }
+.tip button { height: 30px; padding: 0 11px; border-radius: var(--r); font-weight: 500; }
+.tip button:hover { background: color-mix(in srgb, var(--on-accent) 14%, transparent); }
+.tip button:focus-visible { outline: 2px solid var(--on-accent); outline-offset: 2px; }
+.tip button.main { font-weight: 600; color: var(--accent-fill); background: var(--on-accent); }
+.tip button.main:hover { background: color-mix(in srgb, var(--on-accent) 88%, var(--accent-fill)); }

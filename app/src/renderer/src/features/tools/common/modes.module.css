@@ -1,0 +1,13 @@
+.fix { display: flex; align-items: center; gap: 8px; }
+/* 앞의 단추보다 제 이름에 가깝게 붙는다 */
+.fix:not(:first-child) { margin-left: 8px; }
+.fix > span { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+.modes { display: inline-flex; gap: 2px; height: 32px; padding: 2px; border-radius: var(--r); background: var(--hover); }
+.modes button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0 10px 0 8px; border-radius: var(--r-sm);
+  font-size: 13px; font-weight: 500; white-space: nowrap; transition: background-color var(--t-small) var(--ease);
+}
+.modes button:hover { background: var(--active); }
+.modes button:disabled { opacity: 0.45; pointer-events: none; }
+.modes button[aria-pressed='true'] { font-weight: 600; background: var(--bg-elev); box-shadow: 0 1px 2px rgb(0 0 0 / 0.14); }
+.modes button[aria-pressed='true'] svg { color: var(--link); }

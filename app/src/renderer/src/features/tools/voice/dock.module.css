@@ -1,0 +1,14 @@
+/* 막대 창은 비치는 창이다. 창의 크기를 이 상자에 맞추므로 그림자 자리를 안쪽에 둔다 */
+.clear, .clear body, .clear body > div { background: transparent; }
+.clear body { overflow: hidden; }
+.dock { display: flex; flex-direction: column; align-items: center; gap: 10px; width: max-content; padding: 12px 24px 30px; }
+.now { display: flex; align-items: center; gap: 11px; padding: 0 12px; }
+.now > i { flex: none; width: 11px; height: 11px; border-radius: 2.5px; rotate: 45deg; background: var(--rec); animation: breathe 2.4s ease-in-out infinite; }
+.now[data-paused] > i { background: var(--warning); animation: none; }
+.now p { display: grid; min-width: 74px; }
+.now b { font: 600 20px/25px var(--font-ui); font-variant-numeric: tabular-nums; }
+.now small { max-width: 150px; font: 400 12px/16px var(--font-ui); color: var(--text-muted); }
+.now canvas { width: 92px; height: 34px; }
+@keyframes breathe { 50% { opacity: 0.42; } }
+:global([data-motion='off']) .now > i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .now > i { animation: none; } }

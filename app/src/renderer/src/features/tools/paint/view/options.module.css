@@ -1,0 +1,12 @@
+.bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 46px; padding: 6px 12px; border-bottom: 1px solid var(--border-soft);
+  background: var(--bg);
+}
+.now { display: flex; align-items: center; gap: 8px; min-width: 104px; font-size: 13px; font-weight: 600; }
+.now i {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r); background: var(--accent-soft); color: var(--on-soft);
+  animation: var(--in-pop);
+}
+.end { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.slide { --name: max-content; width: 196px; }
+@media (max-width: 1000px) { .slide { width: 178px; min-width: min-content; } }

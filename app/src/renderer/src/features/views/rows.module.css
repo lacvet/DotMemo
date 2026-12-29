@@ -1,0 +1,133 @@
+/* 홈·할 일·휴지통·파일·달력 상세의 한 줄 항목 */
+.row { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 4px 8px; margin: 0 -8px; width: calc(100% + 16px); border-radius: var(--r); text-align: left; outline: none; }
+.row:hover { background: var(--hover); }
+.row:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
+.row > .grow { flex: 1; min-width: 0; display: flex; }
+.row .end { display: flex; align-items: center; gap: 8px; flex: 0 1 auto; max-width: 60%; font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 0; white-space: nowrap; }
+.row .end > * { flex: none; }
+.row .end > .proj, .row .end > .source { flex: 0 1 auto; min-width: 0; }
+.link { gap: 6px; min-width: 0; flex: 1; text-align: left; display: flex; align-items: center; border-radius: var(--r-sm); min-height: 26px; }
+.source { color: var(--text-muted); font-size: 12px; max-width: 220px; min-width: 0; padding: 2px 4px; border-radius: var(--r-sm); }
+.source:hover { background: var(--hover); color: var(--text); }
+.late { color: var(--danger-text) !important; }
+.done { text-decoration: line-through; color: var(--text-muted); }
+/* 끝내면 이름 위로 줄이 왼쪽부터 그어진다 */
+.name { position: relative; transition: color var(--t-view) var(--ease); }
+.name::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% + 0.5px); height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--m-view) var(--ease); }
+.name[data-done='true'] { color: var(--text-muted); }
+.name[data-done='true']::after { transform: scaleX(1); }
+@media (forced-colors: active) { .name[data-done='true'] { text-decoration: line-through; } }
+.acts { display: inline-flex; gap: 4px; opacity: 0; }
+.row:hover .acts, .row:focus-within .acts { opacity: 1; }
+.none { color: var(--text-muted); font-size: 13px; padding: 6px 0; display: flex; align-items: center; gap: 8px; min-height: 34px; }
+.none code { font: 12px var(--font-mono); background: var(--bg-sunken); padding: 2px 6px; border-radius: var(--r-sm); color: var(--text); user-select: text; }
+.add { display: flex; align-items: center; gap: 12px; min-height: 40px; margin: 0 0 8px; padding: 0 8px 0 12px; border-radius: var(--r); background: var(--bg-sunken); color: var(--text-muted); }
+.add:focus-within { box-shadow: inset 0 0 0 1px var(--border-focus); }
+.add input { flex: 1; min-width: 0; height: 32px; border: 0; outline: none; background: none; color: var(--text); user-select: text; }
+.add input::placeholder { color: var(--faint); }
+.add > span {
+  display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: var(--r-sm); background: var(--accent-soft);
+  font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--on-soft);
+}
+/* 알약의 읽은 값 하나씩. 사이에 가운뎃점을 둔다 */
+.add > span b { display: inline-flex; align-items: center; gap: 6px; font-weight: inherit; }
+.add > span b + b::before { content: '·'; }
+.add .toName { max-width: 180px; overflow: hidden; text-overflow: ellipsis; font-style: normal; }
+.add .unsure { font-weight: 400; }
+.add svg { flex: none; }
+/* 좁은 칸(오늘 화면, 달력)에서 프로젝트를 정하면 읽은 값을 둘째 줄에 둔다. 친 글이 가려지지 않는다 */
+.add { container: add / inline-size; }
+.add[data-wide='true'] { flex-wrap: wrap; row-gap: 0; }
+@container add (max-width: 720px) { .add .toName { max-width: 120px; } }
+@container add (max-width: 560px) {
+  .add[data-wide='true'] .toName { max-width: 180px; }
+  .add[data-wide='true'] input { flex-basis: calc(100% - 40px); }
+  .add[data-wide='true'] > span { max-width: calc(100% - 28px); margin: 0 0 8px 28px; }
+}
+/* 좁게 쌓는 줄은 점만으로 무엇인지 알 수 없어, 줄에 적은 프로젝트의 이름을 함께 보인다 */
+.task[data-stack='true'] .lineProj { flex: 0 1 auto; min-width: 0; max-width: 50%; color: var(--text); }
+.mid { max-width: 960px; margin: 0 auto; width: 100%; }
+/* 머리글과 본문의 왼쪽 끝을 맞춘다: 스크롤 막대(10px)의 자리를 양쪽에 두고 그만큼 여백을 줄인다 */
+.midHead { max-width: 1024px; margin: 0 auto; width: 100%; }
+.midScroll.midScroll { scrollbar-gutter: stable both-edges; padding-inline: 22px; }
+@container (max-width: 640px) { .midScroll.midScroll { padding-inline: 6px; } }
+.proj { display: inline-flex; align-items: center; gap: 6px; max-width: 180px; }
+.fold { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--text-2); height: 28px; border-radius: var(--r-sm); padding: 0 6px 0 0; }
+.fold:hover { color: var(--text); }
+.fold svg { transition: transform var(--m-small) var(--ease); }
+.fold[aria-expanded='true'] svg { transform: rotate(90deg); }
+
+/* 할 일 줄. 이름 바로 옆에 출처를 두고, 프로젝트와 날짜는 세로로 줄을 맞춘다 */
+.task { min-height: 40px; gap: 12px; }
+.task .link { flex: 0 1 auto; }
+.task .link svg { flex: none; color: var(--text-muted); }
+.task .source { flex: 1 1 0; max-width: none; text-align: left; font-size: 13px; padding: 2px 0; }
+.task .source:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
+.task .proj { flex: none; width: 150px; font-size: 13px; color: var(--text-muted); }
+.whenCol { flex: none; width: 108px; display: flex; justify-content: flex-end; }
+.when { position: relative; flex: none; padding: 2px 6px; margin-right: -6px; border-radius: var(--r-sm); font-size: 13px; line-height: 20px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.when:hover, .when[data-state='open'] { background: var(--hover); color: var(--text); }
+.when.late, .sub .when { font-weight: 600; }
+.sub .when { margin: 0; padding: 0 4px; font-size: 12px; line-height: 18px; }
+.sub .when::before { content: ''; position: absolute; inset: -4px 0; }
+.dateButton { opacity: 0; }
+.task:hover .dateButton, .task:focus-within .dateButton, .dateButton[data-state='open'] { opacity: 1; }
+.task[draggable='true'] { cursor: grab; }
+.task[data-stack='true'] { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 12px; padding-block: 7px; }
+.task[data-stack='true'] .link { grid-column: 2; min-height: 22px; }
+.task[data-stack='true'] .sub { grid-column: 2; grid-row: 2; display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; color: var(--text-muted); }
+.task[data-stack='true'] .source { flex: 0 1 auto; font-size: 12px; padding: 0; }
+.task[data-stack='true'] .dateButton { grid-column: 3; grid-row: 1; }
+/* 여러 개 고르기와 순서 바꾸기 */
+.task { position: relative; }
+.task[data-on='true'] { background: var(--bg-selected); }
+.task[data-on='true'] .link { font-weight: 600; }
+.task[data-drop]::after { content: ''; position: absolute; left: 0; right: 0; height: 2px; border-radius: 1px; background: var(--accent-fill); pointer-events: none; }
+.task[data-drop='before']::after { top: -1px; }
+.task[data-drop='after']::after { bottom: -1px; }
+.grip { position: absolute; left: -16px; top: 50%; width: 20px; height: 28px; margin-top: -14px; display: grid; place-items: center; border-radius: var(--r-sm); color: var(--text-muted); opacity: 0; cursor: grab; }
+.grip:hover { color: var(--text); }
+.task:hover .grip, .grip:focus-visible, .task[data-on='true'] .grip, [data-picking='true'] .grip { opacity: 1; }
+.who {
+  flex: none; padding: 0 6px; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--on-soft); font-size: 12px; font-weight: 600;
+  line-height: 20px;
+}
+.other { flex: none; padding: 0 6px; border-radius: var(--r-sm); background: var(--bg-selected); color: var(--text-muted); font-size: 12px; line-height: 20px; }
+/* 줄 사이의 가는 금. 이름과 멀리 떨어진 날짜를 눈으로 잇는다 */
+.task:not([data-stack='true'])::before { content: ''; position: absolute; left: 36px; right: 8px; bottom: 0; border-bottom: 1px solid var(--border); pointer-events: none; }
+.task:not([data-stack='true']):last-child::before { content: none; }
+.bucketHead { display: flex; align-items: center; gap: 8px; min-height: 36px; border-bottom: 1px solid var(--border-soft); margin-bottom: 4px; }
+.bucketHead .fold { font-size: 15px; font-weight: 700; color: var(--text); }
+[data-bucket='overdue'] .bucketHead .fold { color: var(--danger-text); }
+[data-bucket='today'] .bucketHead .fold { color: var(--link); }
+[data-bucket='today'] .bucketHead { border-bottom-color: color-mix(in srgb, var(--link) 45%, var(--bg)); }
+.mid:has(> .tabs) { --above: 112px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px; isolation: isolate; }
+.tabs button { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: var(--r); color: var(--text-2); font-size: 14px; }
+.tabs button:hover { background: var(--hover); }
+.tabs button[aria-selected='true'] { background: none; color: var(--text); font-weight: 600; }
+.tabs button[aria-selected='true']::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--active); }
+.tabs span { font-size: 12px; font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.bulk { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: var(--r-lg); background: var(--bg-elev); box-shadow: var(--shadow-pop); white-space: nowrap; }
+.bulk strong { padding: 0 8px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+@container (max-width: 560px) { .bulk button span { display: none; } }
+@container (max-width: 640px) { .task:not([data-stack='true']) .proj { display: none; } .whenCol { width: auto; } }
+/* 정한 것 */
+.day { font-size: 13px; font-weight: 600; color: var(--text-2); }
+.decision { display: grid; grid-template-columns: 8px minmax(0, 1fr) minmax(0, 260px); gap: 0 12px; align-items: baseline; width: calc(100% + 16px); margin: 0 -8px; padding: 8px; border-radius: var(--r); text-align: left; }
+.decision:hover { background: var(--hover); }
+.decision i { width: 8px; height: 8px; background: var(--success); transform: rotate(45deg); }
+.said { display: grid; gap: 2px; min-width: 0; }
+.said strong { font-weight: 600; overflow-wrap: anywhere; }
+.said span { font-size: 13px; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.from { display: grid; justify-items: end; gap: 2px; min-width: 0; font-size: 13px; color: var(--text-muted); }
+.from > * { max-width: 100%; }
+@container (max-width: 640px) {
+  .decision { grid-template-columns: 8px minmax(0, 1fr); }
+  .from { grid-column: 2; display: flex; gap: 12px; }
+}
+/* 휴지통. 제목만으로는 무엇인지 모르는 것이 많아 첫 글을 함께 보인다 */
+.trash { height: 52px; }
+.gone { display: grid; gap: 1px; flex: 1; min-width: 0; padding: 4px 0; text-align: left; border-radius: var(--r-sm); font-weight: 600; }
+.gone small { padding-left: 22px; font-size: 12px; line-height: 18px; font-weight: 400; color: var(--text-muted); }
+@container (max-width: 640px) { .trash .proj { display: none; } }

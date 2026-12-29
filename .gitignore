@@ -1,0 +1,21 @@
+Agent Compare/
+
+# Build outputs
+bin/
+obj/
+publish/
+installer/Output
+
+# IDE
+.vs/
+*.user
+*.suo
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Secrets
+*.env
+credentials.json

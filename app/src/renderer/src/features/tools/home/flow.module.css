@@ -1,0 +1,83 @@
+/* 찍기, 고치기, 남기기를 한 카드에 차례로 놓는다. --a, --b: 찍는 도구와 고치는 도구의 색 */
+/* --sub: 색을 깐 자리의 작은 글자. --text-2로는 테마 셋에서 4.5:1에 못 미친다 */
+.flow {
+  --sub: color-mix(in srgb, var(--text-2) 58%, var(--text));
+  container-type: inline-size; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px color-mix(in srgb, color-mix(in srgb, var(--a), var(--b)) 24%, var(--border));
+  background:
+    radial-gradient(120% 140% at 0 0, color-mix(in srgb, var(--a) 15%, transparent), transparent 46%),
+    radial-gradient(120% 140% at 62% 0, color-mix(in srgb, var(--b) 13%, transparent), transparent 52%), var(--bg-elev);
+}
+.flow ol { display: grid; column-gap: 14px; margin: 0; padding: 18px 20px 16px; list-style: none; }
+.flow ol[data-n='3'] { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1.18fr) 20px minmax(0, 0.92fr); }
+.flow ol[data-n='2'] { grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr); }
+.step {
+  min-width: 0; display: grid; grid-template: 'icon small key' 16px 'icon name key' 24px 'body body body' 1fr / auto minmax(0, 1fr) auto;
+  gap: 0 12px; align-items: center;
+}
+.step > small { grid-area: small; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--sub); }
+.step > h2 { grid-area: name; font-size: 17px; line-height: 24px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.step > h2 button { font: inherit; letter-spacing: inherit; }
+.step > h2 button:hover { color: color-mix(in srgb, var(--c) 60%, var(--text)); }
+.icon, .last { grid-area: icon; width: 44px; height: 44px; margin: -2px 0; }
+.icon img { display: block; transition: scale var(--m-small) var(--ease); }
+.step:has(h2 button:hover) .icon img { scale: calc(1 + 0.05 * var(--move)); }
+.last { display: grid; place-items: center; border-radius: 11px; color: var(--link); background: var(--accent-soft); }
+.body { grid-area: body; align-self: start; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; min-width: 0; }
+.body p { flex-basis: 100%; margin-bottom: 4px; font-size: 13px; line-height: 20px; color: var(--sub); text-wrap: pretty; }
+
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ways > button { color: var(--sub); background: color-mix(in srgb, var(--c) 14%, var(--bg-elev)); transition: background-color var(--t-small) var(--ease); }
+.ways > button:not([aria-haspopup]) { height: 28px; padding: 0 11px; border-radius: 999px; font-size: 13px; }
+.ways > button[aria-haspopup] { width: 28px; height: 28px; border-radius: 50%; }
+.ways > button:hover, .ways > button[data-state='open'] { color: var(--text); background: color-mix(in srgb, var(--c) 24%, var(--bg-elev)); }
+.mode {
+  display: grid; grid-template-columns: auto 44px minmax(0, 1fr) auto; align-items: center; gap: 0 8px; width: 100%; min-height: 34px; padding: 6px 10px; border-radius: var(--r);
+  font-size: 13px; line-height: 20px; text-align: left; background: color-mix(in srgb, var(--c) 9%, var(--bg-elev)); transition: background-color var(--t-small) var(--ease);
+}
+.mode:lang(vi) { grid-template-columns: auto minmax(74px, max-content) minmax(0, 1fr) auto; }
+.mode:lang(ja) { grid-template-columns: auto minmax(82px, max-content) minmax(0, 1fr) auto; }
+.mode:hover { background: color-mix(in srgb, var(--c) 18%, var(--bg-elev)); }
+.mode b { font-weight: 600; white-space: nowrap; }
+.mode span { color: var(--sub); }
+.mode > svg { color: color-mix(in srgb, var(--c) 70%, var(--text)); }
+.mode > svg:last-child { color: var(--text-3); transition: translate var(--m-small) var(--ease); }
+.mode:hover > svg:last-child { color: var(--text-2); translate: calc(2px * var(--move)) 0; }
+.folder {
+  display: inline-flex; align-items: center; gap: 8px; height: 32px; max-width: 100%; padding: 0 12px 0 10px; border-radius: var(--r);
+  font-size: 13px; font-weight: 500; white-space: nowrap; background: var(--hover);
+}
+.folder:hover, .folder[data-state='open'] { background: var(--active); }
+.folder svg { flex: none; color: var(--text-2); }
+.join { display: grid; place-items: center; height: 40px; }
+.join i { width: 9px; height: 9px; border-radius: 2px; rotate: 45deg; background: var(--c); }
+
+.jobs {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 2px; padding: 8px 12px 8px 20px;
+  border-top: 1px solid color-mix(in srgb, color-mix(in srgb, var(--a), var(--b)) 16%, var(--border-soft)); background: color-mix(in srgb, var(--bg-elev) 55%, transparent);
+}
+.jobs > b { margin-right: 6px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.jobs > button {
+  display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 10px; border-radius: var(--r); font-size: 13px; font-weight: 500; white-space: nowrap;
+  transition: background-color var(--t-small) var(--ease);
+}
+.jobs > button:hover, .jobs > button[data-state='open'] { background: color-mix(in srgb, var(--c) 14%, var(--bg-elev)); }
+.jobs > button > svg:first-child { color: color-mix(in srgb, var(--c) 78%, var(--text)); }
+.jobs > button > svg + svg { margin-left: -2px; color: var(--text-muted); }
+
+/* 다른 언어는 도구의 이름이 길어, 나란히 놓을 때 단축키를 이름 위의 줄로 올린다 */
+@container (min-width: 860.02px) {
+  .flow:not(:lang(ko)) .step { --key-at: end; grid-template: 'icon small key' 16px 'icon name name' 24px 'body body body' 1fr / auto minmax(0, 1fr) auto; }
+  .flow:not(:lang(ko)) .ways { gap: 4px; }
+  .flow:not(:lang(ko)) .ways > button:not([aria-haspopup]) { padding: 0 8px; }
+}
+/* 셋을 나란히 놓으면 이름과 단축키가 부딪히는 폭부터 위에서 아래로 놓는다 */
+@container (max-width: 860px) {
+  .flow ol[data-n] { grid-template-columns: minmax(0, 1fr); padding: 14px 16px 12px; }
+  .step { grid-template: 'icon small key' 16px 'icon name key' 24px '. body body' auto / auto minmax(0, 1fr) auto; }
+  .body { margin-top: 10px; }
+  .join { width: 44px; height: 26px; }
+  .step[data-step='keep'] { grid-template: 'icon small body' 16px 'icon name body' 24px / auto minmax(0, 1fr) auto; }
+  .step[data-step='keep'] .body { align-self: center; margin: 0; }
+  .step[data-step='keep'] p { display: none; }
+  .jobs { padding-left: 16px; }
+}

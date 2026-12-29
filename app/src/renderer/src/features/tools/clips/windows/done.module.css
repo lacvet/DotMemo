@@ -1,0 +1,10 @@
+.clear, .clear body { margin: 0; overflow: hidden; background: transparent; }
+.place { display: grid; place-items: center; height: 100vh; background: transparent; }
+.place p {
+  display: flex; align-items: center; gap: 8px; margin: 0; padding: 7px 16px 7px 10px; border-radius: 99px; font: 500 14px/20px var(--font-ui); color: #fff;
+  background: rgb(0 0 0 / 0.8); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18), 0 6px 20px rgb(0 0 0 / 0.3); animation: var(--in-rise);
+}
+.place p::before {
+  content: '✓'; display: grid; flex: none; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-weight: 700; color: #0d2a17;
+  background: #7ee2a0;
+}

@@ -1,0 +1,16 @@
+/* 네 면의 밝기가 다른 마름모. 돌린 네모라 모서리가 둥글고 어느 배율에서도 또렷하다 */
+.gem { --g: var(--link); --w: 60px; position: relative; display: grid; place-items: center; flex: none; width: 108px; height: 88px; color: var(--g); }
+.gem[data-size='sm'] { --w: 24px; width: 36px; height: 36px; }
+.gem[data-tone='good'] { --g: var(--success); }
+.gem[data-tone='bad'] { --g: var(--danger-text); }
+.gem::before {
+  content: ''; position: absolute; inset: 0; margin: auto; width: var(--w); height: var(--w); border-radius: 16%; rotate: 45deg;
+  background: conic-gradient(from 45deg,
+    color-mix(in srgb, var(--g) 34%, var(--bg)) 90deg, color-mix(in srgb, var(--g) 24%, var(--bg)) 0 180deg,
+    color-mix(in srgb, var(--g) 10%, var(--bg)) 0 270deg, color-mix(in srgb, var(--g) 17%, var(--bg)) 0);
+}
+.gem > svg { position: relative; color: var(--g); }
+/* 곁에 떨어져 있는 작은 마름모 둘 */
+.gem i { position: absolute; right: 8px; top: 12px; width: 10px; height: 10px; border-radius: 2px; rotate: 45deg; background: color-mix(in srgb, var(--g) 55%, var(--bg)); }
+.gem i + i { right: auto; left: 10px; top: auto; bottom: 16px; width: 7px; height: 7px; background: color-mix(in srgb, var(--g) 26%, var(--bg)); }
+.gem[data-size='sm'] i { display: none; }

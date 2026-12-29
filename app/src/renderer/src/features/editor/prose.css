@@ -1,0 +1,224 @@
+/* 본문의 모양. ProseMirror가 만드는 요소라 클래스 이름을 바꾸지 않는 일반 CSS로 둔다 */
+.prose > * { margin-block: 0; }
+.prose > * + *, .prose .body > * + *, .prose .main > div > * + *, .prose blockquote > * + * { margin-top: 0.55em; }
+.prose > :first-child { margin-top: 0; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 { font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+.prose > h1 { font-size: 1.7em; margin-top: 1.3em; }
+.prose > h2 { font-size: 1.38em; margin-top: 1.25em; }
+.prose > h3 { font-size: 1.17em; margin-top: 1.1em; }
+.prose > h4 { font-size: 1.05em; margin-top: 1em; }
+.prose > h5, .prose > h6 { font-size: 1em; margin-top: 1em; }
+.prose h6 { color: var(--text-muted); }
+.prose > h1:first-child, .prose > h2:first-child, .prose > h3:first-child, .prose > h4:first-child { margin-top: 0; }
+.prose :is(.body, blockquote, .main) :is(h1, h2, h3) { font-size: 1.15em; }
+.prose a { color: var(--link); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; cursor: pointer; }
+.prose strong { font-weight: 700; }
+.prose mark:not([style]) { background: color-mix(in srgb, var(--warning) 32%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.prose mark[style] { color: inherit; border-radius: 3px; padding: 0 1px; }
+.prose :not(pre) > code { font: 0.88em/1.4 var(--font-mono); background: var(--hover); border-radius: var(--r-sm); padding: 0.15em 0.36em; color: color-mix(in srgb, var(--danger) 72%, var(--text)); }
+.prose hr { border: 0; height: 17px; margin-block: 0.4em; background: linear-gradient(var(--border-soft), var(--border-soft)) center / 100% 1px no-repeat; }
+[data-theme='dark'] .prose hr { background-image: linear-gradient(var(--border), var(--border)); }
+.prose hr.ProseMirror-selectednode { background-image: linear-gradient(var(--accent-2), var(--accent-2)); background-size: 100% 3px; }
+.prose blockquote { position: relative; margin-inline: 0; padding: 0.1em 0 0.1em 1.1em; color: var(--text-2); }
+.prose blockquote::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 2px;
+  background: color-mix(in srgb, var(--link) 55%, var(--bg));
+}
+
+/* 목록 */
+:where(.prose) :where(ul, ol) { margin: 0; }
+.prose ul, .prose ol { padding-left: 1.6em; }
+.prose li { position: relative; }
+.prose li + li, .prose li .body > :is(ul, ol) { margin-top: 0.18em; }
+.prose li::marker { color: var(--text-muted); }
+.prose li[data-task] { list-style: none; }
+.prose li > input { appearance: none; position: absolute; left: -1.55em; top: 0.28em; width: 1.1em; height: 1.1em; margin: 0; border: 1.5px solid var(--control); border-radius: var(--r-sm); background: transparent; cursor: pointer; transition: background var(--t-small) var(--ease), border-color var(--t-small) var(--ease); }
+.prose li > input:hover { border-color: var(--accent-2); background: var(--accent-soft); }
+.prose li > input:checked { border-color: var(--accent-fill); background: var(--accent-fill); }
+.prose li > input::after { content: ''; position: absolute; left: 32%; top: 10%; width: 24%; height: 54%; border: solid var(--on-accent); border-width: 0 2px 2px 0; opacity: 0; transform: rotate(43deg) scale(0.3); transition: transform var(--m-view) var(--ease), opacity var(--t-press) var(--ease); }
+.prose li > input:checked::after { opacity: 1; transform: rotate(43deg) scale(1); }
+.prose li[data-done] > .body > p:first-child { color: var(--text-muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
+
+/* 코드 */
+.prose .code, .prose .raw { position: relative; border-radius: var(--r); background: color-mix(in srgb, var(--text) 4.5%, var(--bg)); }
+.prose .code pre, .prose .raw pre { margin: 0; padding: 14px 16px; font: 0.88em/1.6 var(--font-mono); white-space: pre; overflow-x: auto; word-break: normal; overflow-wrap: normal; }
+.prose .code code { display: block; min-width: fit-content; }
+.prose .codeBar { position: absolute; z-index: 1; top: 6px; right: 6px; display: flex; align-items: center; gap: 2px; font: 12px/1 var(--font-ui); color: var(--text-muted); user-select: none; }
+.prose .codeBar .lang { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--text) 4.5%, var(--bg)); }
+.prose .codeBar .tool { display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-sm); opacity: 0; background: color-mix(in srgb, var(--text) 4.5%, var(--bg)); transition: opacity var(--t-small) var(--ease); }
+.prose :is(.code, .raw):hover .tool, .prose .tool:focus-visible, .prose [data-source] .tool { opacity: 1; }
+.prose .codeBar button:hover { background: var(--active); color: var(--text); }
+.prose .diagram { display: none; padding: 34px 16px 16px; text-align: center; overflow-x: auto; }
+.prose .diagram svg { max-width: 100%; height: auto; }
+.prose .diagram[data-error] { padding: 14px 16px; padding-right: 150px; text-align: left; color: var(--danger-text); font-size: 0.9em; }
+.prose .code[data-preview]:not([data-preview='']) .diagram { display: block; }
+.prose .code[data-preview]:not([data-preview='']):not([data-source]) pre { display: none; }
+.prose .code[data-preview]:not([data-preview=''])[data-source] pre { border-top: 1px solid var(--border); }
+.prose .code[data-preview=''] .codeBar .tool:nth-child(2) { display: none; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-section, .hljs-doctag, .hljs-name { color: var(--syn-keyword); }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-symbol, .hljs-template-variable { color: var(--syn-string); }
+.hljs-comment, .hljs-quote, .hljs-meta { color: var(--syn-comment); }
+.hljs-number, .hljs-attr, .hljs-variable, .hljs-selector-attr { color: var(--syn-number); }
+.hljs-type, .hljs-built_in, .hljs-class, .hljs-selector-class { color: var(--syn-type); }
+.hljs-title, .hljs-function, .hljs-link, .hljs-selector-id, .hljs-attribute { color: var(--syn-function); }
+.hljs-deletion { color: var(--danger-text); }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }
+
+/* 원문 블록 */
+.prose .raw { background: none; box-shadow: inset 0 0 0 1px var(--border); }
+.prose .raw .codeBar .lang { background: var(--bg); color: var(--text-muted); }
+.prose .raw .html { display: none; padding: 10px 14px; padding-right: 96px; min-height: 36px; }
+.prose .raw .none { color: var(--text-muted); font-size: 0.9em; }
+.prose .raw[data-kind='html'] .html { display: block; }
+.prose .raw[data-kind='html']:not([data-source]) pre { display: none; }
+.prose .raw[data-kind='html'][data-source] pre { border-top: 1px solid var(--border); }
+.prose .raw .html table { border-collapse: collapse; }
+.prose .raw .html :is(td, th) { border: 1px solid var(--border-soft); padding: 4px 8px; }
+
+/* 수식 */
+.prose .mathBlock { padding: 10px 12px; border-radius: var(--r); text-align: center; overflow-x: auto; overflow-y: hidden; }
+.prose .math { padding: 0 2px; border-radius: var(--r-sm); white-space: nowrap; }
+.prose .math[data-display] { display: inline-block; }
+.ProseMirror[contenteditable='true'] :is(.mathBlock, .math, .rawInline):hover { background: var(--hover); cursor: pointer; }
+.prose :is(.mathBlock, .math)[data-empty='true'] { color: var(--text-muted); font-size: 0.92em; background: var(--hover); }
+
+/* 콜아웃 · 토글 · 각주 */
+.prose .callout { --c: var(--info); display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r); background: color-mix(in srgb, var(--c) 10%, var(--bg)); }
+.prose .callout:is([data-kind='TIP'], [data-kind='SUCCESS']) { --c: var(--success); }
+.prose .callout[data-kind='WARNING'] { --c: var(--warning); }
+.prose .callout:is([data-kind='CAUTION'], [data-kind='DANGER']) { --c: var(--danger); }
+.prose .callout[data-kind='IMPORTANT'] { --c: var(--accent-2); }
+.prose .callout .mark { flex: none; width: 1.7em; height: 1.65em; margin: 0 -2px; border-radius: var(--r-sm); font-size: 1em; line-height: 1; }
+.ProseMirror[contenteditable='true'] .callout .mark:hover { background: var(--active); }
+.prose .callout > .main { flex: 1; min-width: 0; }
+.prose .callout .title { font-weight: 650; color: color-mix(in srgb, var(--c) 74%, var(--text)); user-select: none; }
+.prose .callout .body { margin-top: 2px; }
+/* 정한 것: 첫 줄이 결정, 나머지는 설명 */
+.prose .callout[data-decision] { background: var(--bg-sunken); }
+.prose .callout[data-decision] .mark::before { content: ''; display: block; width: 8px; height: 8px; margin: auto; background: var(--success); transform: rotate(45deg); }
+.prose .callout[data-decision] .title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.prose .callout[data-decision] .body { margin-top: 0; }
+.prose .callout[data-decision] .body > * { color: var(--text-muted); }
+.prose .callout[data-decision] .body > :first-child { color: var(--text); font-weight: 600; }
+.prose .callout[data-decision] .detail { color: var(--text-muted); font-weight: 400; }
+.prose .toggle { position: relative; display: flex; gap: 2px; margin-left: -4px; }
+/* 펼친 내용이 어디까지인지 보이는 세로줄 */
+.prose .toggle[data-open]::before { content: ''; position: absolute; left: 10.5px; top: 1.75em; bottom: 2px; width: 1px; background: var(--border); }
+.prose .toggle > .fold { flex: none; display: grid; place-items: center; width: 22px; height: 1.65em; border-radius: var(--r-sm); color: var(--text-muted); transition: transform var(--m-small) var(--ease); }
+.prose .toggle > .fold:hover { color: var(--text); background: var(--hover); }
+.prose .toggle[data-open] > .fold { transform: rotate(90deg); }
+.prose .toggle > .main { flex: 1; min-width: 0; }
+.prose .toggle summary { display: block; font-weight: 600; cursor: text; }
+.prose .toggle:not([data-open]) > .main > :not(summary) { display: none; }
+.prose .toggle [data-type='detailsContent'] { padding: 4px 0 2px; }
+.prose .footnote { display: flex; gap: 8px; font-size: 0.92em; color: var(--text-muted); }
+.prose .footnote .label { flex: none; min-width: 1.7em; text-align: right; font-variant-numeric: tabular-nums; color: var(--link); user-select: none; }
+.prose .footnote .body { flex: 1; min-width: 0; }
+.prose .noteRef { color: var(--link); cursor: pointer; padding: 0 2px; line-height: 0; }
+
+/* 표 */
+.prose .table { overflow-x: auto; padding-bottom: 2px; }
+/* 금액과 개수를 세로로 견줄 수 있게 숫자의 폭을 맞춘다 */
+.prose .table table {
+  --line: var(--border-soft); border-collapse: separate; border-spacing: 0; min-width: 50%; border: 1px solid var(--line); border-radius: var(--r);
+  font-variant-numeric: tabular-nums;
+}
+[data-theme='dark'] .prose .table table { --line: var(--scroll); }
+.prose :is(th, td) { position: relative; padding: 7px 12px; min-width: 72px; max-width: 420px; vertical-align: top; text-align: left; }
+.prose .table :is(th, td) { border: 0 solid var(--line); border-width: 0 1px 1px 0; }
+.prose .table tr > :last-child { border-right-width: 0; }
+.prose .table tr:last-child > * { border-bottom-width: 0; }
+.prose .table tr:first-child > :first-child { border-top-left-radius: calc(var(--r) - 1px); }
+.prose .table tr:first-child > :last-child { border-top-right-radius: calc(var(--r) - 1px); }
+.prose th { background: color-mix(in srgb, var(--text) 5%, var(--bg)); font-weight: 650; }
+.prose :is(th, td)[data-align='center'] { text-align: center; }
+.prose :is(th, td)[data-align='right'] { text-align: right; }
+.prose .selectedCell::after { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--accent) 18%, transparent); pointer-events: none; }
+
+/* 글 안의 조각 */
+.prose .wiki, .prose .blockRef { color: var(--link); cursor: pointer; border-radius: 3px; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
+.prose .wiki::before { content: ''; display: inline-block; width: 0.8em; height: 0.95em; margin-right: 0.2em; vertical-align: -0.12em; background: currentColor; opacity: 0.75; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='3 1 18 22' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5zM14 2v6h6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.prose :is(.wiki, .blockRef):hover { background: var(--accent-soft); }
+.prose .wiki[data-missing] { color: var(--text-muted); text-decoration-style: dashed; }
+.prose .blockRef { color: inherit; background: var(--accent-soft); padding: 0.05em 0.3em; text-decoration: none; }
+.prose .blockRef[data-missing] { color: var(--text-muted); background: var(--hover); }
+.prose .rawInline { font: 0.85em var(--font-mono); color: var(--text-muted); background: var(--hover); border-radius: var(--r-sm); padding: 0.1em 0.3em; }
+.prose .file { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 2px 9px 2px 7px; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--border-soft); cursor: pointer; vertical-align: baseline; line-height: 1.45; }
+.prose .file svg { flex: none; color: var(--text-muted); }
+.prose .file:hover { background: var(--hover); }
+.prose .file[data-missing] { color: var(--text-muted); text-decoration: line-through; }
+.prose .tag { color: var(--on-soft); background: var(--accent-soft); border-radius: var(--r-sm); padding: 0.05em 0.25em; }
+/* 줄에 적은 프로젝트. 태그는 강조색 바탕에 #, 프로젝트는 색 네모와 이름이다. 글자는 늘 --text라 프로젝트 색이 무엇이어도 읽힌다 */
+.prose .project { color: var(--text); background: color-mix(in srgb, var(--c) 13%, var(--bg)); border-radius: var(--r-sm); padding: 0.05em 0.3em; cursor: pointer; }
+.prose .project::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 2px; vertical-align: 0.08em; background: var(--c); }
+.prose:not(.ProseMirror-focused) .project, .prose .project:not(.here *) { padding: 0; font-size: 0; background: none; white-space: nowrap; }
+:is(.prose:not(.ProseMirror-focused) .project, .prose .project:not(.here *))::before { position: relative; z-index: 1; margin: 0 -14px 0 6px; vertical-align: calc(var(--prose-size) * 0.08); }
+:is(.prose:not(.ProseMirror-focused) .project, .prose .project:not(.here *))::after {
+  content: attr(data-text); display: inline-block; max-width: min(100%, 22em); overflow: clip; text-overflow: ellipsis; white-space: nowrap; padding: 0.1em 0.45em 0.1em 19px; border-radius: var(--r-sm); background: color-mix(in srgb, var(--c) 13%, var(--bg));
+  font-size: calc(var(--prose-size) * 0.9); line-height: 1.35; font-weight: 500; vertical-align: baseline;
+}
+.prose :is(h1, h2, h3, h4, h5, h6) .project { font-weight: 500; letter-spacing: 0; }
+.prose :is(h1, h2, h3, h4, h5, h6) .project::after { font-size: 14px; }
+.prose .project:hover, :is(.prose:not(.ProseMirror-focused) .project, .prose .project:not(.here *)):hover::after { background: color-mix(in srgb, var(--c) 22%, var(--bg)); }
+/* 이름이 같은 프로젝트가 여럿이라 잇지 못한 표시 */
+.prose .tag.many { color: var(--text); background: none; outline: 1px dashed var(--control); outline-offset: -1px; cursor: pointer; }
+.prose .due { color: color-mix(in srgb, var(--warning) 70%, var(--text)); background: color-mix(in srgb, var(--warning) 14%, transparent); border-radius: var(--r-sm); padding: 0.05em 0.25em; }
+.prose .repeat { color: var(--text-muted); }
+.prose .person { padding: 0.1em 0.4em; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--on-soft); font-size: 0.9em; font-weight: 600; }
+.prose .due[data-label]::after { content: ' · ' attr(data-label); }
+/* 고치지 않는 줄에서는 날짜를 읽기 쉬운 말로 바꿔 보인다. 글자는 그대로 두고 크기만 0으로 줄인다 */
+@property --prose-size { syntax: '<length>'; inherits: true; initial-value: 15px; }
+.prose { --prose-size: 1em; }
+.prose:not(.ProseMirror-focused) .due, .prose .due:not(.here *) { font-size: 0; padding: 0; background: none; }
+:is(.prose:not(.ProseMirror-focused) .due, .prose .due:not(.here *))::before { content: attr(data-text); display: inline-block; line-height: 1.35; font-size: calc(var(--prose-size) * 0.9); padding: 0.1em 0.4em; border-radius: var(--r-sm); background: color-mix(in srgb, var(--warning) 14%, transparent); }
+:is(.prose:not(.ProseMirror-focused) .due, .prose .due:not(.here *))[data-late]::before { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+:is(.prose:not(.ProseMirror-focused) .due, .prose .due:not(.here *))::after { content: none; }
+/* '@박_과장'의 이음줄도 고치는 줄에서만 보인다 */
+:is(.prose:not(.ProseMirror-focused) .person, .prose .person:not(.here *))[data-text] { font-size: 0; padding: 0; background: none; }
+:is(.prose:not(.ProseMirror-focused) .person, .prose .person:not(.here *))[data-text]::before { content: attr(data-text); display: inline-block; line-height: 1.35; font-size: calc(var(--prose-size) * 0.9); padding: 0.1em 0.4em; border-radius: var(--r-sm); background: var(--accent-soft); }
+/* 다른 앱이 적은 날짜 */
+.prose .due.other, :is(.prose:not(.ProseMirror-focused) .due, .prose .due:not(.here *)).other::before { color: var(--text-muted); background: var(--hover); }
+.prose .due.other { background: none; }
+/* 끝낸 일의 날짜는 지난 일이라 조용히 둔다 */
+:is(.prose:not(.ProseMirror-focused) li[data-done] .due, .prose li[data-done] .due:not(.here *))::before { color: var(--text-muted); background: none; padding-inline: 0; }
+/* 마감일에 끝낸 줄은 끝낸 날만 보인다 */
+:is(.prose:not(.ProseMirror-focused) .due, .prose .due:not(.here *))[data-same]::before { content: none; }
+/* 끝낸 날은 있는 줄 알 만큼만 옅게 보인다. 고치는 줄에서는 적힌 그대로 보인다 */
+.prose .finished { color: var(--text-muted); font-size: 0.85em; filter: grayscale(1); }
+/* 다른 언어의 화면에서 옮겨 보이는 반복 규칙. 쓰고 있는 줄에서는 적힌 그대로 보인다 */
+:is(.prose:not(.ProseMirror-focused) .repeat, .prose .repeat:not(.here *))[data-text] { font-size: 0; }
+:is(.prose:not(.ProseMirror-focused) .repeat, .prose .repeat:not(.here *))[data-text]::before { content: attr(data-text); font-size: var(--prose-size); }
+:is(.prose:not(.ProseMirror-focused) .finished, .prose .finished:not(.here *))[data-text] { font-size: 0; }
+:is(.prose:not(.ProseMirror-focused) .finished, .prose .finished:not(.here *))[data-text]::before { content: attr(data-text); display: inline-block; font-size: calc(var(--prose-size) * 0.8); }
+.prose .due[data-late] { color: var(--danger-text); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+.prose .image { position: relative; display: inline-block; max-width: 100%; vertical-align: top; line-height: 0; }
+.prose .image img { max-width: 100%; border-radius: var(--r); cursor: default; }
+/* 색을 뒤집기로 정한 그림. 밝은 테마와 인쇄에서는 원래 색 그대로다 */
+.prose .image[data-invert] img { filter: var(--picture-invert); }
+.prose .image[data-align='center'] { display: block; width: fit-content; margin-inline: auto; }
+.prose .image[data-align='right'] { display: block; width: fit-content; margin-left: auto; }
+.prose .image .missing, .prose .image .size, .prose .image .grip { display: none; }
+.prose .image[data-missing] img, .prose .image[data-missing] .grip { display: none; }
+.prose .image[data-missing] .missing { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: var(--r); font-size: 0.92em; line-height: 1.5; color: var(--text-muted); background: var(--hover); white-space: normal; }
+.prose .image[data-missing='remote'] .missing { cursor: pointer; }
+.ProseMirror[contenteditable='true'] .image:hover .grip, .ProseMirror[contenteditable='true'] .image.ProseMirror-selectednode .grip { display: block; }
+.prose .image .grip { position: absolute; right: 4px; top: 50%; width: 6px; height: min(48px, 60%); translate: 0 -50%; border-radius: var(--r-sm); background: var(--bg); box-shadow: 0 0 0 1px var(--border-soft), 0 1px 4px rgb(0 0 0 / 0.25); cursor: ew-resize; }
+.prose .image[data-align='right'] .grip { right: auto; left: 4px; }
+.prose .image[data-resizing] .size { display: block; position: absolute; right: 16px; bottom: 8px; padding: 2px 8px; border-radius: var(--r-sm); font-size: 12px; line-height: 1.5; background: var(--bg-elev); color: var(--text); box-shadow: var(--shadow-pop); }
+
+/* 선택 · 안내 · 찾기 */
+.prose .ProseMirror-selectednode:not(hr) { outline: 2px solid var(--accent-2); outline-offset: 2px; border-radius: var(--r); }
+.prose :is(.wiki, .blockRef, .math, .rawInline, .noteRef).ProseMirror-selectednode { outline-offset: 0; border-radius: 3px; }
+.prose li.ProseMirror-selectednode { outline-offset: 1px; }
+.ProseMirror-hideselection *::selection { background: transparent; }
+/* 줄에서 알아들은 날짜. '>'를 눌러 고르기 전에는 본문을 바꾸지 않는다 */
+.prose.ProseMirror-focused .here[data-read]::after { content: attr(data-read); margin-left: 12px; color: var(--faint); font-size: 0.9em; pointer-events: none; }
+.prose .hint::before { content: attr(data-hint); float: left; height: 0; color: var(--faint); pointer-events: none; font-weight: 400; }
+.prose:not(.ProseMirror-focused) > .hint:not(:only-child)::before { content: none; }
+.prose .ProseMirror-separator { display: inline !important; border: 0 !important; margin: 0 !important; width: 0 !important; height: 0 !important; }
+.prose .ProseMirror-gapcursor { display: none; position: absolute; pointer-events: none; }
+.prose .ProseMirror-gapcursor::after { content: ''; display: block; position: absolute; top: -2px; width: 20px; border-top: 2px solid var(--accent-2); }
+.prose.ProseMirror-focused .ProseMirror-gapcursor { display: block; }
+.prose .found { background: color-mix(in srgb, var(--warning) 34%, transparent); border-radius: 2px; }
+.prose .foundNow { background: color-mix(in srgb, var(--warning) 75%, transparent); outline: 1px solid var(--warning); }

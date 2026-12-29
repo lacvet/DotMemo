@@ -1,0 +1,19 @@
+/* 숫자 칸 */
+.box {
+  display: inline-flex; align-items: center; gap: 4px; min-width: 0; height: 28px; padding: 0 8px; border: 1px solid var(--border);
+  border-radius: var(--r); background: var(--bg); font-size: 13px;
+  transition: border-color var(--t-small) var(--ease), background var(--t-small) var(--ease);
+}
+.box:hover { border-color: var(--control); }
+.box:focus-within { border-color: var(--border-focus); box-shadow: 0 0 0 2px var(--accent-soft); }
+.prefix { flex: none; color: var(--text-muted); }
+.input {
+  flex: 1; width: 100%; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: none; color: var(--text); font: inherit;
+  font-variant-numeric: tabular-nums; text-align: right; cursor: ew-resize; user-select: none; touch-action: none;
+}
+.input:focus { cursor: text; user-select: text; }
+.box[data-disabled] { opacity: 0.4; pointer-events: none; }
+/* 막대 옆에서는 올리기 전까지 글자로만 보인다 */
+.box[data-quiet='true'] { width: 100%; height: 24px; padding: 0 5px; border-color: transparent; background: none; }
+.box[data-quiet='true']:hover { background: var(--hover); }
+.box[data-quiet='true']:focus-within { border-color: var(--border-focus); background: var(--bg); }

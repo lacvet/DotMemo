@@ -1,0 +1,7 @@
+.picture { background: #0c0c18; aspect-ratio: 16 / 9; }
+.long {
+  position: absolute; right: 6px; bottom: 6px; padding: 1px 7px; border-radius: 4px; font-size: 11px; line-height: 17px; font-variant-numeric: tabular-nums;
+  color: #ffffff; background: rgb(12 12 24 / 0.75);
+}
+.lost { display: flex; align-items: center; gap: 4px; color: var(--danger-text); }
+.more { margin-top: 12px; }

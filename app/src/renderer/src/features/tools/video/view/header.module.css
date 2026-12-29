@@ -1,0 +1,24 @@
+.title {
+  display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 320px; height: 30px; padding: 0 8px; border-radius: var(--r); font-size: 14px; font-weight: 600;
+  color: var(--text);
+}
+.title:hover { background: var(--hover); }
+.title svg { flex: none; color: var(--text-muted); }
+.name {
+  width: 280px; height: 30px; padding: 0 8px; border: 1px solid var(--border-focus); border-radius: var(--r); outline: none; font: 600 14px/20px var(--font-ui);
+  color: var(--text); background: var(--bg-elev); user-select: text;
+}
+.saved { display: flex; align-items: center; gap: 5px; font-size: 13px; line-height: 20px; white-space: nowrap; color: var(--text-muted); }
+.saved svg { color: var(--success); animation: var(--in-pop); }
+.saved[data-state='failed'] { color: var(--danger-text); }
+.saved[data-state='failed'] svg { color: inherit; }
+.out { margin-left: 4px; font-variant-numeric: tabular-nums; }
+.pop { padding: 0; }
+@media (max-width: 1000px) {
+  .title { max-width: 200px; }
+  .saved:not([data-state='failed']) span { display: none; }
+}
+/* 도구 아이콘 바로 뒤. 이름이 길어지거나 창이 좁아져도 자리가 바뀌지 않는다 */
+.mode { flex: none; margin-right: 4px; }
+/* 머리줄의 바탕에서는 흐린 글자가 묻히는 테마가 있다 */
+.mode [aria-checked='false']:not(:hover) { color: color-mix(in srgb, var(--text-2) 70%, var(--text)); }

@@ -1,0 +1,10 @@
+/* 고른 날을 고치는 칸 */
+.edit { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 52px; padding: 8px 8px 8px 16px; border-radius: var(--r-lg); background: var(--accent-soft); }
+.edit > * { animation: var(--in-fade); }
+.hint { flex: 1; min-width: 0; font-size: 13px; color: var(--text-muted); }
+.when { flex: none; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.when small { margin-left: 6px; font-size: 12px; font-weight: 400; color: var(--text-muted); }
+.name { flex: 1 1 140px; min-width: 0; width: auto; }
+/* 크로미움이 이 화살표의 display를 요소에 직접 적어서 !important가 아니면 숨겨지지 않는다 */
+.name::-webkit-calendar-picker-indicator { display: none !important; }
+.yearly { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; }

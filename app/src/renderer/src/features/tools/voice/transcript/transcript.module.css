@@ -1,0 +1,166 @@
+/* 받아쓴 글의 판. 설계 시안(design-5.27)의 값 그대로다. 대비를 맞춘 섞는 비율은 줄이지 않는다 */
+/* ── 판 ── */
+.panel {
+  --pad: 14px; position: relative; flex: none; display: flex; flex-direction: column; min-height: 0; overflow: hidden; margin: 0 14px 8px; height: clamp(264px, 50vh, 480px); border-radius: 12px;
+  background: var(--bg-elev); box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); font: 400 14px/22px var(--font-ui); container: t / inline-size; animation: var(--in-drop);
+}
+/* 테두리는 맨 위에 그린다. 안내와 묶음 이름의 바탕이 덮지 않는다 */
+.panel::after { content: ''; position: absolute; inset: 0; z-index: 4; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--border); pointer-events: none; }
+/* 넓으면 본문 옆에 선다. 띠와 알림 줄의 바로 아래에서 화면 끝까지다. .page에 position: relative가 있어야 한다 */
+@container page (min-width: 920px) {
+  .panel { position: absolute; right: 14px; bottom: 14px; top: calc(anchor(--voice-end bottom) + 8px); width: 372px; height: auto; margin: 0; animation: var(--in-right); }
+  .panel ~ * { margin-right: 392px; }
+}
+.panel:focus { outline: none; }
+/* 줄이 아직 없고 하고 있지도 않을 때는 내용만큼만 */
+.panel[data-bare] { height: auto; bottom: auto; }
+.panel[data-bare] :is(.box, .job) { border: 0; }
+.panel[data-bare] .box { display: none; }
+.panel[data-bare] .find { opacity: 0.6; }
+
+/* 맨 위는 이름이 아니라 찾는 칸이다 */
+.head { flex: none; display: flex; align-items: center; gap: 2px; padding: 8px 6px 8px 8px; }
+.find { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 34px; margin-right: 4px; padding: 0 4px 0 10px; border-radius: 8px; background: var(--hover); transition: background-color var(--t-small) var(--ease), box-shadow var(--t-small) var(--ease); }
+.find:focus-within { background: var(--bg); box-shadow: 0 0 0 2px var(--border-focus); }
+.find > svg { flex: none; color: var(--text-2); }
+.find input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: none; font: 400 14px/20px var(--font-ui); user-select: text; }
+.find input::placeholder { color: var(--text-muted); opacity: 1; text-overflow: ellipsis; }
+.find output { flex: none; font: 500 12px/18px var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text-muted); white-space: nowrap; }
+.step { flex: none; display: flex; }
+.ib { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; color: var(--text-2); transition: background-color var(--t-small) var(--ease), color var(--t-small) var(--ease), scale var(--m-press) var(--ease); }
+.ib:hover, .ib[aria-expanded='true'] { background: var(--hover); color: var(--text); }
+.ib:active { scale: calc(1 - 0.08 * var(--move)); }
+.ib:disabled { opacity: 0.35; pointer-events: none; }
+.step .ib { width: 24px; height: 26px; }
+
+/* 늘 보이는 말. 닫는 단추가 없고, 스크롤하는 상자 밖에 있다 */
+.warn { flex: none; display: flex; gap: 8px; margin: 0; padding: 7px var(--pad, 14px) 8px; font: 400 12px/18px var(--font-ui); color: color-mix(in srgb, var(--warning) 26%, var(--text)); background: color-mix(in srgb, var(--warning) 10%, transparent); }
+.warn svg { flex: none; margin-top: 2px; color: color-mix(in srgb, var(--warning) 70%, var(--text)); }
+
+/* ── 맡겨 둔 일 ── */
+.job { flex: none; display: grid; gap: 10px; padding: 12px var(--pad) 12px; border-bottom: 1px solid var(--border); animation: var(--in-fade); }
+.job header { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.job header b { flex: 1; min-width: 0; font: 600 14px/20px var(--font-ui); }
+.job header em { flex: none; font: 600 19px/22px var(--font-ui); font-style: normal; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+/* 마름모 스물넷. 하나가 4%쯤이다 */
+.gems { display: flex; justify-content: space-between; align-items: center; height: 12px; padding: 0 2px; }
+.gems i { position: relative; flex: none; width: 8px; height: 8px; border-radius: 1.5px; rotate: 45deg; background: color-mix(in srgb, var(--control) 30%, transparent); }
+.gems i::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--accent); scale: 0; transition: scale var(--m-long) var(--ease); }
+.gems i[data-full]::after { scale: 1; }
+.gems i[data-now]::after { scale: 1; opacity: 0.55; }
+[data-say='run'] .gems i[data-now]::after { animation: t-now 2.4s ease-in-out infinite; }
+[data-say='wait'] .gems i[data-now]::after { background: var(--warning); opacity: 1; }
+[data-say='stop'] .gems i::after { background: var(--control); }
+@keyframes t-now { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.25; } }
+.facts { display: flex; justify-content: space-between; gap: 12px; margin: -4px 0 0; font: 400 12px/18px var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.facts span:last-child:not(:first-child) { text-align: right; }
+.why { display: flex; gap: 8px; margin: 0; font: 400 13px/19px var(--font-ui); color: var(--muted); }
+.why svg { flex: none; margin-top: 2px; color: color-mix(in srgb, var(--success) 70%, var(--text)); }
+.why[data-why='wait'] { color: var(--text); }
+.why[data-why='wait'] svg { color: color-mix(in srgb, var(--warning) 70%, var(--text)); }
+.why[data-why='bad'] svg { color: var(--danger-text); }
+.acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 28px; padding: 3px 10px; border-radius: 7px; font: 500 13px/20px var(--font-ui); background: var(--hover); transition: background-color var(--t-small) var(--ease), scale var(--m-press) var(--ease); }
+.btn:hover { background: var(--active); }
+.btn:active { scale: calc(1 - 0.03 * var(--move)); }
+.btn[aria-pressed='true'] { color: var(--on-soft); background: var(--accent-soft); }
+.btn[data-main] { color: var(--on-accent); background: var(--accent-fill); }
+.btn[data-main]:hover { background: var(--accent-fill-hover); }
+.btn[data-quiet] { background: none; color: var(--muted); }
+.btn[data-quiet]:hover { background: var(--hover); color: var(--text); }
+.acts > [data-quiet]:last-child { margin-left: auto; }
+/* 띠 아래에 놓일 때는 옆으로 넓다. 높이를 아낀다 */
+@container t (min-width: 560px) {
+  .job { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; }
+  .job > :is(header, .gems, .facts) { grid-column: 1 / -1; }
+  .job > .whys { grid-column: 1; }
+  .job > .acts { grid-column: 2; align-self: end; flex-wrap: nowrap; }
+}
+.whys { display: grid; gap: 3px; }
+
+/* ── 줄 ── */
+.box { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.list { flex: 1; min-height: 0; overflow: hidden auto; margin: 0; padding: 6px 6px 20px; list-style: none; scroll-padding: 40px 0; }
+.line { position: relative; display: grid; grid-template-columns: var(--time-w, 46px) minmax(0, 1fr); gap: 0 6px; padding: 4px 8px 4px 4px; border-radius: 7px; cursor: pointer; transition: background-color var(--t-small) var(--ease); }
+.line:hover { background: var(--hover); }
+.at { position: relative; display: block; height: 22px; padding-right: 2px; border-radius: 5px; text-align: right; font: 500 12px/22px var(--font-ui); font-variant-numeric: tabular-nums; color: var(--text-muted); transition: color var(--t-small) var(--ease); cursor: pointer; }
+.at svg { position: absolute; right: 2px; top: 6px; opacity: 0; fill: currentColor; }
+.line:hover .at { color: var(--text); }
+.line[data-on] .at { color: var(--on-soft); }
+/* 올리면 시각 자리에 듣기 그림이 온다. 자리는 움직이지 않는다 */
+.line:not([data-on]):hover .at span { opacity: 0; }
+.line:not([data-on]):hover .at svg { opacity: 1; }
+/* 본문보다 옅다. 사람이 적은 글이 아니다 */
+.text { margin: 0; color: var(--muted); user-select: text; cursor: inherit; overflow-wrap: anywhere; }
+.line:is(:hover, [data-on]) .text { color: var(--text); }
+/* 숫자는 자주 틀린다. 늘 점선을 긋는다. 확신을 잰 것이 아니다 */
+.text u { text-decoration: underline dotted 1.5px; text-decoration-color: var(--control); text-underline-offset: 4px; }
+.line[data-on] { background: var(--accent-soft); }
+.line[data-on]::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: color-mix(in srgb, var(--accent) 28%, transparent); }
+/* 이 줄을 얼마나 들었는지 */
+.line[data-on]::after { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px; border-radius: 2px; background: var(--accent); transform-origin: top; scale: 1 var(--p, 0); transition: scale 100ms linear; }
+:global(:is([data-motion='less'], [data-motion='off'])) .line[data-on]::after { scale: 1 1; transition: none; }
+.line[data-new] { animation: var(--in-rise); }
+.panel[data-mute] .line { cursor: default; }
+.panel[data-mute] .line:hover { background: none; }
+.panel[data-mute] .at { cursor: default; color: var(--text-muted) !important; }
+.panel[data-mute] .line:hover .at span { opacity: 1; }
+.panel[data-mute] .at svg { display: none; }
+/* 조용한 구간과 못 받아쓴 구간. 글이 아니므로 줄과 다르게 생겼다 */
+.gap { display: flex; align-items: center; gap: 10px; margin: 0 8px 0 0; padding: 10px 0 10px calc(var(--time-w, 46px) + 10px); font: 400 12px/18px var(--font-ui); color: var(--text-muted); }
+.gap::after { content: ''; flex: 1; height: 3px; background: radial-gradient(circle, var(--control) 1px, transparent 1.4px) left / 7px 3px repeat-x; opacity: 0.6; }
+.line[data-kind='missed'] { background: color-mix(in srgb, var(--warning) 9%, transparent); }
+.line[data-kind='missed']:hover { background: color-mix(in srgb, var(--warning) 15%, transparent); }
+.line[data-kind='missed'] .text { font-size: 13px; line-height: 20px; color: color-mix(in srgb, var(--warning) 26%, var(--text)); user-select: none; }
+.line[data-kind='missed'] small { display: block; font-size: 12px; line-height: 18px; }
+.tail { display: flex; align-items: center; gap: 10px; padding: 12px 8px 4px calc(var(--time-w, 46px) - 4px); font: 400 12px/18px var(--font-ui); color: var(--text-muted); }
+.tail i { flex: none; width: 7px; height: 7px; border-radius: 1.5px; rotate: 45deg; background: var(--accent); }
+[data-say='run'] .tail i { animation: t-breathe 2.4s ease-in-out infinite; }
+[data-say='wait'] .tail i { background: var(--warning); }
+[data-say='stop'] .tail i { background: var(--control); }
+.soon { display: grid; gap: 14px; padding: 18px 14px; }
+.soon p { margin: 0; font-size: 13px; line-height: 20px; color: var(--text-muted); }
+.soon i { display: block; height: 10px; border-radius: 5px; background: var(--hover); }
+
+/* 듣는 줄이 보이지 않을 때 */
+.jump { position: absolute; inset-inline: 0; bottom: 14px; width: fit-content; margin-inline: auto; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px 0 11px; border-radius: 16px; font: 500 13px/20px var(--font-ui); white-space: nowrap; color: var(--bg); background: var(--text); box-shadow: 0 6px 18px rgb(0 0 0 / 0.22); animation: var(--in-rise); }
+.jump:hover { background: color-mix(in srgb, var(--text) 88%, var(--bg)); }
+.jump span { font-variant-numeric: tabular-nums; opacity: 0.78; }
+
+/* ── 찾기 ── */
+.sect { position: sticky; top: -6px; z-index: 2; display: flex; align-items: baseline; gap: 8px; margin: 0 -6px; padding: 9px 14px 5px; font: 600 12px/18px var(--font-ui); background: var(--bg-elev); }
+.sect b { font-weight: 600; white-space: nowrap; }
+.sect em { font-style: normal; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.sect small { flex: 1; min-width: 0; font: 400 12px/18px var(--font-ui); color: var(--text-muted); }
+.sect:not([data-first]) { border-top: 1px solid var(--border); }
+.line mark { padding: 0 1px; border-radius: 3px; color: var(--text); background: color-mix(in srgb, var(--warning) 20%, transparent); box-shadow: inset 0 -2px color-mix(in srgb, var(--warning) 75%, transparent); }
+/* 적은 그대로가 아니면 채우지 않고 두르기만 한다 */
+.line mark[data-near] { background: none; box-shadow: none; outline: 1.5px dashed color-mix(in srgb, var(--warning) 75%, var(--text)); outline-offset: -0.5px; padding: 0 2px; margin: 0 -1px; }
+.line[data-pick] { background: var(--hover); box-shadow: inset 0 0 0 1px var(--border); }
+.line[data-pick][data-on] { background: var(--accent-soft); }
+.line[data-pick] .text { color: var(--text); }
+/* 고른 줄은 앞뒤 한 줄을 함께 보인다 */
+.near { grid-column: 2; margin: 0; font-size: 13px; line-height: 20px; color: var(--muted); animation: var(--in-fade); }
+.more { grid-column: 2; justify-self: start; margin: 4px 0 2px -7px; padding: 1px 7px; border-radius: 5px; font: 500 12px/20px var(--font-ui); color: color-mix(in srgb, var(--link) 65%, var(--text)); }
+.line[data-on] .more { color: var(--on-soft); }
+.more:hover { background: var(--hover); }
+.none { display: grid; justify-items: center; gap: 6px; padding: 26px 22px 20px; text-align: center; animation: var(--in-fade); }
+.none b { margin-top: 2px; font: 600 15px/22px var(--font-ui); }
+.none p { margin: 0; font-size: 13px; line-height: 20px; color: var(--muted); }
+.none ul { display: grid; gap: 6px; margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; list-style: none; text-align: left; font-size: 12px; line-height: 18px; color: var(--muted); background: var(--hover); }
+.none li { display: flex; gap: 8px; }
+.none li::before { content: ''; flex: none; width: 5px; height: 5px; margin-top: 7px; border-radius: 1px; rotate: 45deg; background: var(--control); }
+.hint { display: flex; gap: 8px; margin: 10px 8px 4px; padding: 8px 10px; border-radius: 8px; font: 400 12px/18px var(--font-ui); color: var(--muted); background: var(--hover); }
+.hint svg { flex: none; margin-top: 2px; }
+
+@keyframes t-breathe { 50% { opacity: 0.45; } }
+@media print { .panel { display: none; } }
+@media (forced-colors: active) {
+  .line[data-on], .line[data-pick] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .gems i { border: 1px solid ButtonText; }
+  .gems i[data-full]::after, .gems i[data-now]::after { forced-color-adjust: none; background: Highlight; }
+}
+:global(:is([data-motion='less'], [data-motion='off'])) .tail i { animation: none !important; }
+:global(:is([data-motion='less'], [data-motion='off'])) .gems i::after { animation: none !important; transition: none; }
+.spacer { list-style: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

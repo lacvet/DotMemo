@@ -1,0 +1,13 @@
+.clear, .clear body { background: transparent; }
+/* 창은 고른 자리보다 5점씩 크다. 밝은 줄 1점, 파란 줄 3점을 긋고 1점을 띄운다 */
+.edge { position: fixed; inset: 0; }
+.edge::before, .edge::after { content: ''; position: absolute; inset: 0; border: 0 solid #ffffff; }
+.edge::after { inset: 0; border-color: #2f6bff; }
+.edge[data-top='1']::before { border-top-width: 1px; }
+.edge[data-right='1']::before { border-right-width: 1px; }
+.edge[data-bottom='1']::before { border-bottom-width: 1px; }
+.edge[data-left='1']::before { border-left-width: 1px; }
+.edge[data-top='1']::after { top: 1px; border-top-width: 3px; }
+.edge[data-right='1']::after { right: 1px; border-right-width: 3px; }
+.edge[data-bottom='1']::after { bottom: 1px; border-bottom-width: 3px; }
+.edge[data-left='1']::after { left: 1px; border-left-width: 3px; }

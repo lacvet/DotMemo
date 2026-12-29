@@ -1,0 +1,40 @@
+.open { font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* 좁으면 새 기록 단추가 다음 줄로 밀리지 않게 그림만 둔다 */
+@container (max-width: 860px) { .open { width: 32px; padding: 0; justify-content: center; } .open span { display: none; } }
+.panel { display: flex; flex-direction: column; gap: 8px; padding: 8px; outline: none; }
+.panel header { display: flex; align-items: center; gap: 4px; }
+.panel header strong { flex: 1; text-align: center; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 12px 4px; border-radius: var(--r-lg); background: color-mix(in srgb, var(--success) 12%, var(--bg-elev)); text-align: center; }
+.sums dt { font-size: 12px; color: var(--text-muted); }
+.sums dd { margin: 0; font-size: 17px; font-weight: 650; line-height: 24px; font-variant-numeric: tabular-nums; }
+.sums [data-over='true'] dd { color: var(--danger-text); }
+/* 받은 것 가운데 쓴 것은 진하게, 쓰기로 한 것은 옅게 */
+.meter { display: flex; height: 6px; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--text) 8%, var(--bg-elev)); }
+.meter i { flex: none; width: var(--used); background: var(--success); }
+.meter i + i { width: var(--planned); background: color-mix(in srgb, var(--success) 40%, var(--bg-elev)); }
+.line { display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 13px; }
+.line > span { flex: 1; color: var(--text-2); white-space: nowrap; }
+.line > button { flex: none; width: 84px; min-width: 0; }
+.given { width: 96px; flex: none; text-align: right; }
+.many { align-self: flex-start; }
+.span { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: 6px; }
+.span input { min-width: 0; padding-inline: 6px; font-size: 12px; }
+.span small { grid-column: 1 / -1; font-size: 12px; color: var(--text-muted); }
+.span small[role='alert'] { color: var(--danger-text); }
+.list { max-height: 224px; overflow: hidden auto; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.list li { display: flex; align-items: center; border-radius: var(--r-sm); }
+.list li:hover { background: var(--hover); }
+.list li > button:first-child { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; font-size: 13px; text-align: left; }
+.list time { flex: none; min-width: 84px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.hint { margin: 0; font-size: 12px; color: var(--text-muted); }
+/* 주 보기의 띠. 달 보기(schedule.module.css의 .ev)와 같은 모양이다 */
+.bar { --fill: 20%; display: flex; align-items: center; gap: 5px; flex: none; min-width: 0; height: 24px; padding: 0 6px; border-radius: var(--r-sm); font-size: 12px; font-weight: 500; cursor: default; color: color-mix(in srgb, var(--success) 30%, var(--text)); background: color-mix(in srgb, var(--success) var(--fill), var(--bg)); }
+.bar svg { flex: none; }
+.bar small { font-size: inherit; font-weight: 400; color: var(--text-2); }
+.bar[data-past='true'] { --fill: 16%; color: var(--text-muted); }
+.bar[data-part='am'], .bar[data-part='pm'], .bar[data-part='quarter'] { --at: 50%; --dir: to right; background: linear-gradient(var(--dir), color-mix(in srgb, var(--success) var(--fill), var(--bg)) var(--at), transparent 0); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--success) 30%, var(--bg)); }
+.bar[data-part='pm'] { --dir: to left; }
+.bar[data-part='quarter'] { --at: 25%; }
+.bar[data-prev='true'] { margin-left: -4px; padding-left: 10px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.bar[data-next='true'] { margin-right: -4px; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.bar[data-quiet='true'] > * { visibility: hidden; }

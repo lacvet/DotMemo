@@ -1,0 +1,65 @@
+/* 분기, 반기, 연간 정리 */
+.paper { padding-block: 20px 16px; transition: opacity var(--t-view) var(--ease); }
+.paper[aria-busy='true'] { opacity: 0.6; }
+.strip { display: flex; align-items: flex-end; gap: 4px; min-width: 0; height: 104px; margin: 0; padding: 0; border: 0; }
+.strip legend { padding: 0; font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.col { flex: 1 1 0; min-width: 0; display: grid; grid-template-rows: 1fr 20px; justify-items: center; height: 84px; border-radius: var(--r-sm); color: var(--text-muted); font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.col:hover:not(:disabled) { background: var(--hover); }
+.col:disabled { cursor: default; color: var(--faint); }
+.bar { align-self: end; display: grid; justify-items: center; width: min(32px, 70%); }
+.bar b { font-weight: 600; line-height: 18px; color: var(--text); }
+/* 가장 많은 달이 44px. 있으면 적어도 2px은 보인다 */
+.bar i { width: 100%; height: max(2px, calc(var(--h) * 44px)); border-radius: 4px 4px 0 0; background: color-mix(in srgb, var(--accent) 60%, var(--bg)); transform-origin: bottom; animation: var(--in-column); transition: background var(--t-small) var(--ease); }
+.col:disabled .bar i { height: 2px; border-radius: 0; background: var(--active); }
+.strip[data-pick] .col:not([aria-pressed='true'], :disabled) .bar i { background: color-mix(in srgb, var(--accent) 24%, var(--bg)); }
+.col[aria-pressed='true'] { font-weight: 600; color: var(--text); }
+.strip .col[aria-pressed='true'] .bar i { background: var(--accent); }
+.sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin: 16px 0 8px; font-size: 14px; color: var(--text-muted); }
+.sum b { font-size: 18px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.every { margin-left: auto; padding: 2px 8px; border-radius: var(--r-sm); font-size: 13px; color: var(--link); }
+.every:hover { background: var(--hover); }
+
+.proj { border-top: 1px solid var(--border-soft); }
+.proj > button { display: grid; grid-template-columns: 16px auto minmax(0, 1fr) auto 16px; align-items: center; gap: 12px; width: calc(100% + 16px); min-height: 52px; margin: 0 -8px; padding: 0 8px; border-radius: var(--r); text-align: left; }
+.proj > button:hover { background: var(--hover); }
+.proj h2 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.gem { width: 9px; height: 9px; margin-left: 3px; border-radius: 2px; rotate: 45deg; background: var(--c); }
+.dots { display: flex; gap: 3px; min-width: 0; overflow: hidden; }
+.dots i { flex: none; width: 7px; height: 7px; border-radius: 2px; background: color-mix(in srgb, var(--c) var(--n), var(--active)); }
+.nums { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chev { color: var(--text-2); transition: rotate var(--m-small) var(--ease); }
+[aria-expanded='true'] > .chev { rotate: 90deg; }
+.fold > div { padding-bottom: 8px; }
+.fold[data-open='false'] > div { padding: 0; }
+.fold[data-open='true'] { animation: var(--in-drop); }
+
+.group { padding: 0 0 12px 28px; }
+.group h3 { margin: 4px 0; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text-muted); }
+.group ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: baseline; margin: 0 -8px 0 -28px; padding: 2px 8px 2px 4px; border-radius: var(--r-sm); font-size: 14px; line-height: 22px; animation: var(--in-fade); }
+.row:hover { background: var(--hover); }
+.row[data-pick] { font-weight: 600; }
+.text { min-width: 0; text-align: left; overflow-wrap: anywhere; border-radius: var(--r-sm); }
+.text:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--faint); }
+/* 꼽은 것은 앱의 다이아몬드로 표시한다. 꼽지 않은 줄에서는 손을 올렸을 때만 보인다 */
+.star { align-self: start; display: grid; place-items: center; width: 24px; height: 22px; border-radius: var(--r-sm); color: var(--text-muted); opacity: 0; }
+.star::before { content: ''; width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 2px; rotate: 45deg; transition: scale var(--m-small) var(--ease), background var(--t-small) var(--ease); }
+.star:hover::before { scale: 1.2; }
+.row:hover .star, .star:focus-visible, .star[aria-pressed='true'] { opacity: 1; }
+.star[aria-pressed='true'] { color: var(--link); }
+.star[aria-pressed='true']::before { background: currentColor; }
+.times { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: 999px; background: var(--accent-soft); color: var(--on-soft); font-size: 12px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.date { padding-left: 12px; font-size: 12px; font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.more { margin-left: -8px; color: var(--link); }
+.more svg { transition: rotate var(--m-small) var(--ease); }
+.more[data-open] svg { rotate: 180deg; }
+.over { margin: 4px 0; font-size: 12px; color: var(--text-muted); }
+.blank { margin: 2px 0 6px; padding: 6px 12px; border: 1px dashed var(--border); border-radius: var(--r); font-size: 13px; color: var(--text-muted); }
+.sizes { clear: both; justify-self: start; margin: 4px 0 8px; }
+.sizes + p { margin-left: 0 !important; }
+@container (max-width: 640px) {
+  .proj > button { grid-template-columns: 16px minmax(0, 1fr) 16px; gap: 0 12px; padding-block: 8px; }
+  .dots { display: none; }
+  .nums { grid-column: 2; grid-row: 2; }
+  .chev { grid-column: 3; grid-row: 1 / 3; }
+}

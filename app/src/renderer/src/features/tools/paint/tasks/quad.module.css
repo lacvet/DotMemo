@@ -1,0 +1,21 @@
+.points { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.point {
+  position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #ffffff;
+  background: var(--accent); cursor: move; touch-action: none;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.45); transition: scale var(--t-small) var(--ease);
+}
+/* 작은 동그라미도 집기 쉽게 누르는 자리를 넓힌다 */
+.point::after { content: ''; position: absolute; inset: -14px; border-radius: 50%; }
+.point:hover, .point:focus-visible { scale: 1.25; }
+.point:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* 맞추는 동안에는 모서리가 보이게 속을 비운다 */
+.point[data-held='true'] { background: transparent; scale: 1; border-width: 2px; }
+.loupe {
+  position: absolute; left: 0; top: 0; z-index: 2; width: 138px; height: 138px; border-radius: 50%; overflow: hidden; pointer-events: none;
+  background: var(--bg-elev);
+  box-shadow: 0 0 0 3px #ffffff, var(--shadow-pop);
+}
+.loupe::before, .loupe::after { content: ''; position: absolute; background: rgb(255 255 255 / 0.9); box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.55); }
+.loupe::before { left: 50%; top: 30%; bottom: 30%; width: 1px; }
+.loupe::after { top: 50%; left: 30%; right: 30%; height: 1px; }
+.loupe canvas { display: block; }
