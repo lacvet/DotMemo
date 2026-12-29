@@ -5,6 +5,7 @@ import {
   PageBreak, Paragraph, type ParagraphChild, ShadingType, Table, TableCell, TableRow, TextRun, WidthType
 } from 'docx'
 import { readFileLink } from '../../../shared/file-link'
+import { columnWidths } from './docx-widths'
 import { FACES } from './faces'
 import { classes, type HEl, type HNode, type HRoot, isEl, textOf } from './hast'
 import { imageSize } from './image-size'
@@ -222,11 +223,9 @@ export class DocxParts {
     visit(n, false)
     const span = (c: HEl, k: string): number => Math.min(50, Math.max(1, Number(c.properties[k]) || 1))
     const cols = Math.max(1, ...rows.map((r) => r.cells.reduce((s, c) => s + span(c, 'colSpan'), 0)))
-    // 글자 수에 비례해 열 폭을 나누되 한 열이 너무 좁거나 넓지 않게 한다
-    const weight = Array.from({ length: cols }, (_, i) => Math.min(40, Math.max(6, ...rows.map((r) => (r.cells[i] ? [...textOf(r.cells[i])].reduce((s, ch) => s + (ch > '\u1100' ? 2 : 1), 0) : 0)))))
-    const sum = weight.reduce((a, w) => a + w, 0)
+    const long = (c: HEl | undefined): number => (c ? [...textOf(c)].reduce((s, ch) => s + (ch > '\u1100' ? 2 : 1), 0) : 0)
     const total = this.width - indent
-    const widths = weight.map((w) => Math.floor((total * w) / sum))
+    const widths = columnWidths(Array.from({ length: cols }, (_, i) => Math.max(0, ...rows.map((r) => long(r.cells[i])))), total)
     const line = { style: BorderStyle.SINGLE, size: 4, color: 'CBD5E1' }
     const out: TableRow[] = []
     for (const r of rows.length ? rows : [{ cells: [], head: false }]) {

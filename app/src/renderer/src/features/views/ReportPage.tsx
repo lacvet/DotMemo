@@ -58,6 +58,8 @@ function Draft({ kind }: { kind: DraftKind }): ReactElement {
   const off = new Set(pick[kind])
   const { links } = pick
   const sections = sectionsOf(kind)
+  // 프로젝트가 없으면 현황표도 없다
+  const shown = projects.length ? sections : sections.filter((x) => x.id !== 'status')
   const options: ReportOptions = {
     sections: sections.filter((x) => !off.has(x.id)).map((x) => x.id),
     ...(chosen && { projects: chosen }),
@@ -95,8 +97,8 @@ function Draft({ kind }: { kind: DraftKind }): ReactElement {
             <button type="button" className={cx(r.fold, s.fold)} aria-expanded={picking} onClick={() => setPicking(!picking)}><ChevronRight size={14} />{tr('넣을 내용 고르기')}</button>
             <fieldset>
               <legend>{tr('넣을 내용')}</legend>
-              <span className={s.count}>{sections.filter((x) => !off.has(x.id)).length}/{sections.length}</span>
-              {sections.map((x) => (
+              <span className={s.count}>{shown.filter((x) => !off.has(x.id)).length}/{shown.length}</span>
+              {shown.map((x) => (
                 <Fragment key={x.id}>
                   <Check on={!off.has(x.id)} onChange={(on) => savePick({ ...pick, [kind]: [...flip(off, [x.id], !on)] })}>{x.label}</Check>
                   {x.id === 'done' && <TextPicks pick={pick} kind={kind} off={off.has('done')} />}

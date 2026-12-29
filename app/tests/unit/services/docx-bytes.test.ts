@@ -48,7 +48,7 @@ describe('Word 본문의 바이트', () => {
     expect(got).toMatchInlineSnapshot(`
       {
         "all": {
-          "document": "588ca8108fc10c4d",
+          "document": "583efdee48480623",
           "footnotes": "e509a1cf0a46d849",
           "numbering": "3091ea075404ecff",
           "styles": "5103b3d4c6d04585",
@@ -78,7 +78,7 @@ describe('Word 본문의 바이트', () => {
           "styles": "5103b3d4c6d04585",
         },
         "table": {
-          "document": "0f10a0714023e694",
+          "document": "515773488d4286d6",
           "footnotes": "774ce254f01cde10",
           "numbering": "805a1aa1e744da8e",
           "styles": "5103b3d4c6d04585",

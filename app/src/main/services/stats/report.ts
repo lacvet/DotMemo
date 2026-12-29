@@ -7,7 +7,7 @@ import { type ProjectMarks, stripMarks } from '../../../shared/project-line'
 import { personLabel, taskParts, withPerson, withTime } from '../../../shared/task-time'
 import { addDays, localDate } from '../../../shared/text'
 import { SAVED_REPORT } from '../../../shared/review'
-import { REPORT_SECTIONS, type ReportOptions, type ReportSection } from '../../../shared/types'
+import { type Project, REPORT_SECTIONS, type ReportOptions, type ReportSection } from '../../../shared/types'
 import type { Sqlite } from '../../db/sqlite'
 import { readDone } from '../../../shared/task-done'
 import { eachLine, plainLine, scanTasks } from '../../../shared/task-scan'
@@ -19,6 +19,7 @@ import { clean, splitWhen } from './clean'
 import { decisionsOf } from './decisions'
 import { issuesOf } from './issues'
 import { bodyLines, gist, type NoteFiles, noteBody, type Piece } from './note-body'
+import { leftTasks, statusRows, statusTable } from './project-status'
 
 const cell = (s: string): string => s.replace(/\|/g, '\\|').replace(/\s+/g, ' ')
 const dayOf = (date: string): number => new Date(`${date}T12:00:00`).getDay()
@@ -81,7 +82,8 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
   const want = new Set<ReportSection>(o.sections ?? REPORT_SECTIONS)
   const picked = o.projects && new Set(o.projects)
   const inScope = (pid: string | null): boolean => !picked || picked.has(pid)
-  const { marks, known, name, order, lines: linesOf } = lineMarks(db)
+  const read = lineMarks(db)
+  const { marks, known, name, order, lines: linesOf } = read
   const label = (pid: string | null): string => name(pid) ?? tr('미분류')
   /** `- 내용 (프로젝트, 덧붙임)` */
   const line = (text: string, project: string | null, ...more: (string | null | undefined)[]): string => `- ${text}${notes(name(project), ...more)}`
@@ -192,6 +194,12 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
 
   /** 고르지 않은 항목은 통째로 뺀다 */
   const part = (id: ReportSection, title: string, lines: () => string[], empty: string): string[] => (want.has(id) ? section(title, lines(), empty) : [])
+  // 프로젝트를 만들지 않았으면 미분류 한 줄뿐이라 넣지 않는다
+  const statusPart = order.length < 2 ? [] : part('status', tr('프로젝트 현황'), () => {
+    const counts = new Map([...Map.groupBy(uniq(weekly ? done.map(noTime) : done, key), (t) => t.project)].map(([pid, list]) => [pid, list.length]))
+    const statuses = new Map(db.all<{ id: string; status: Project['status'] }>('SELECT id, status FROM projects').map((x) => [x.id, x.status]))
+    return statusTable(statusRows(order, counts, leftTasks(db, read, to, hide).filter((t) => inScope(t.pid)), now), label, statuses)
+  }, tr('끝낸 일도 남은 일도 없습니다.'))
   const decisionPart = part('decisions', tr('정한 것'), () => decided, tr('정한 것이 없습니다.'))
   const issuePart = part('issues', tr('이슈'), () => issues, tr('적어 둔 이슈가 없습니다.'))
 
@@ -204,6 +212,7 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
     const top = [...byDate].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1))[0]
     return `${[
       `# ${tr('주간 보고서')} -- ${from} ~ ${to}${Number.isInteger(o.week) ? ` (${tr('{n}주차', { n: o.week! })})` : ''}`,
+      ...statusPart,
       ...part('done', tr('금주 실적'), () => finished([...done.map(noTime), ...titles]), tr('완료한 일이 없습니다.')),
       ...decisionPart,
       ...part('open', tr('진행 중@@보고서'), () => uniq(open, key).map((t) => line(t.text, t.project, t.person, t.due && tr('기한 {m}', { m: inlineDay(t.due) }), ...t.when) + src(t.from)), tr('진행 중인 일이 없습니다.')),
@@ -221,7 +230,7 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
   const stats = want.has('stats')
   const out = [`# ${tr('월간 보고서')} -- ${yearMonth(from)}`]
   if (stats) out.push('', `## ${tr('요약@@보고서')}`, ...counts, `- ${tr('활동 일수: **{n}**일 / {days}일', { n: byDate.size, days: Number(to.slice(8)) })}`, `- ${tr('일 평균 단어 수: **{n}**', { n: num(byDate.size ? Math.floor(words(items) / byDate.size) : 0) })}`)
-  out.push(...part('done', tr('완료한 일'), () => finished(o.journal || o.notes ? [...done, ...titles] : done), tr('완료한 일이 없습니다.')), ...decisionPart, ...issuePart)
+  out.push(...statusPart, ...part('done', tr('완료한 일'), () => finished(o.journal || o.notes ? [...done, ...titles] : done), tr('완료한 일이 없습니다.')), ...decisionPart, ...issuePart)
   if (stats) {
     out.push('', `## ${tr('주차별 통계')}`, `| ${tr('주차')} | ${tr('기록 수')} | ${tr('단어 수')} |`, '|---|---|---|')
     for (let start = from, n = 1; start <= to; start = addDays(start, 7), n++) {

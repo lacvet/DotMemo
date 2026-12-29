@@ -39,12 +39,14 @@ export function reviewPeriod(kind: ReviewKind, offset: number, today = localDate
   return { from: localDate(first), to: localDate(new Date(y, m + size, 0)), label, title: `${tr(REVIEW_TITLE[kind])} ${label}` }
 }
 
-const LABEL: Record<ReportSection, Msg> = { done: trLater('금주 실적'), decisions: trLater('정한 것'), open: trLater('진행 중@@보고서'), next: trLater('차주 계획'), issues: trLater('이슈'), stats: trLater('기록 수와 단어 수') }
+const LABEL: Record<ReportSection, Msg> = {
+  status: trLater('프로젝트 현황'), done: trLater('금주 실적'), decisions: trLater('정한 것'), open: trLater('진행 중@@보고서'), next: trLater('차주 계획'), issues: trLater('이슈'), stats: trLater('기록 수와 단어 수')
+}
 /** 보고서에 나오는 순서대로. 월간에는 다음 달 계획이 없다 */
 export const sectionsOf = (kind: DraftKind): { id: ReportSection; label: string }[] =>
   named<{ id: ReportSection; label: Msg }>(kind === 'weekly'
     ? REPORT_SECTIONS.map((id) => ({ id, label: LABEL[id] }))
-    : [{ id: 'done', label: trLater('완료한 일') }, { id: 'decisions', label: LABEL.decisions }, { id: 'issues', label: LABEL.issues }, { id: 'open', label: trLater('할 일') }, { id: 'stats', label: LABEL.stats }])
+    : [{ id: 'status', label: LABEL.status }, { id: 'done', label: trLater('완료한 일') }, { id: 'decisions', label: LABEL.decisions }, { id: 'issues', label: LABEL.issues }, { id: 'open', label: trLater('할 일') }, { id: 'stats', label: LABEL.stats }])
 
 /** 5.5까지는 고른 것을 이 컴퓨터의 설정에만 적었다. 5.6에서 처음 바꾸기 전까지 이어서 쓴다 */
 export const pickFromSettings = (s: Record<string, string>): ReportPick => {

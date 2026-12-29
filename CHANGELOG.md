@@ -11,6 +11,16 @@ A released version is never changed. If one has to be withdrawn, it stays in thi
 
 ## [Unreleased]
 
+## [1.9.0]
+
+### Added
+
+- “Project status” in weekly and monthly reports: a table of each project’s status, tasks finished in the period, open tasks, overdue tasks and next due date. A report for a past period counts what was open on its last day. It is on at first when you have projects.
+
+### Fixed
+
+- Short text in narrow table columns broke one character at a time in Word files.
+
 ## [1.8.0]
 
 ### Added
@@ -130,6 +140,11 @@ The first public release. Before this, the app was called S-Notion and used the 
 ---
 
 ## 한국어
+
+### 1.9.0
+
+- **더한 것:** 주간·월간 보고서의 ‘프로젝트 현황’. 프로젝트마다 상태, 이 기간에 끝낸 일, 남은 일, 지난 일, 다음 마감을 표로 보입니다. 지난 기간의 보고서는 그 기간이 끝난 날에 남아 있던 일을 셉니다. 프로젝트가 있으면 처음부터 켜져 있습니다.
+- **고친 것:** Word로 저장한 표에서 좁은 칸의 짧은 글이 한 글자씩 꺾이던 것.
 
 ### 1.8.0
 

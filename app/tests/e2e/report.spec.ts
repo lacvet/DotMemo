@@ -331,3 +331,30 @@ test('키보드로 보고서 종류를 옮겨도 초점이 고른 칸에 남는�
     await expect(kind(name)).toBeFocused()
   }
 })
+
+test('프로젝트 현황을 표로 보이고, 할 일과 상태가 바뀌면 다시 세며, 뺄 수 있다', async () => {
+  const s = screen('보고서')
+  const row = (name: string): Locator => s.getByRole('article').getByRole('row').filter({ has: page.getByRole('cell', { name, exact: true }) }).filter({ hasText: /진행|보류|-/ }).first()
+  const box = s.getByRole('checkbox', { name: '프로젝트 현황', exact: true })
+  await add('일지', '- [ ] 프로젝트 없는 일')
+  await side().getByRole('button', { name: '보고서' }).click()
+  await expect(heading('금주 실적')).toBeVisible()
+  // 프로젝트가 없으면 고르는 칸에도 없다
+  await expect(box).toHaveCount(0)
+  const A = await project('설비 교체')
+  const soon = addDays(today, 1)
+  const entry = await add('점검', `- [x] 도면 확인\n- [ ] 견적 받기 @김대리 >${soon}\n- [ ] 늦은 일 >${addDays(today, -1)}`, A)
+  await expect(heading('프로젝트 현황')).toBeVisible()
+  await expect(row('설비 교체').getByRole('cell')).toHaveText(['설비 교체', '진행', '1', '2', '1', /견적 받기 \(김대리\)$/])
+  await expect(row('미분류').getByRole('cell')).toHaveText(['미분류', '-', '0', '1', '0', '-'])
+
+  await page.evaluate(([id, a]) => window.snotion.projects.update(a!, { status: 'hold' }).then(() => window.snotion.entries.update(id!, { content: '- [x] 도면 확인\n- [x] 견적 받기' })), [entry, A])
+  await expect(row('설비 교체').getByRole('cell')).toHaveText(['설비 교체', '보류', '2', '0', '0', '-'])
+
+  await s.getByRole('radio', { name: '월간' }).click()
+  await expect(heading('프로젝트 현황')).toBeVisible()
+  await box.click()
+  await expect(heading('프로젝트 현황')).toHaveCount(0)
+  await s.getByRole('radio', { name: '주간' }).click()
+  await expect(heading('프로젝트 현황')).toBeVisible()
+})

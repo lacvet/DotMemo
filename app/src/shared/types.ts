@@ -402,7 +402,7 @@ export interface Decision {
   /** 본문의 줄 번호(0부터) */
   line: number
 }
-export const REPORT_SECTIONS = ['done', 'decisions', 'open', 'next', 'issues', 'stats'] as const
+export const REPORT_SECTIONS = ['status', 'done', 'decisions', 'open', 'next', 'issues', 'stats'] as const
 export type ReportSection = (typeof REPORT_SECTIONS)[number]
 export interface ReportOptions {
   /** 빼면 모두 넣는다 */

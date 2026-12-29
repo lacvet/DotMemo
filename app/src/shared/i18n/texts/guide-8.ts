@@ -2,6 +2,42 @@ import type { TextTable } from '.'
 
 /** 5.34.0부터 1.0.0까지의 가이드와 새로운 기능 */
 export default {
+  '보고서의 프로젝트 현황': {
+    en: 'Project status in reports',
+    ja: 'レポートのプロジェクトの状況',
+    'zh-Hans': '报告中的项目概况',
+    vi: 'Tình hình dự án trong báo cáo'
+  },
+  '보고서 맨 위의 표에 프로젝트마다 상태, 이 기간에 끝낸 일, 남은 일, 지난 일, 다음 마감이 나옵니다. 끝낸 일도 남은 일도 없는 프로젝트는 나오지 않고, 하위 프로젝트는 상위에 더하지 않고 따로 셉니다. 지난 기간의 보고서에서는 그 기간이 끝난 날에 남아 있던 일을 셉니다. 상태는 지금의 것이고, 끝낸 날이 없는 할 일은 그 전에 끝낸 것으로 봅니다. 필요 없으면 ‘넣을 내용’에서 ‘프로젝트 현황’을 끕니다.': {
+    en: 'The table at the top of a report shows each project’s status, tasks finished in the period, tasks still to do, overdue tasks and next due date. Projects with no finished or open tasks are left out, and subprojects are counted on their own, not added to the parent. A report for a past period counts the tasks that were still open on its last day. The status is the current one, and a finished task without a finish date counts as finished before then. If you don’t need the table, turn off “Project status” under “What to include”.',
+    ja: 'レポートのいちばん上の表に、プロジェクトごとの状態、この期間に完了したタスク、残っているタスク、期限切れのタスク、次の期限が出ます。完了したタスクも残っているタスクもないプロジェクトは出ません。サブプロジェクトは上位に足さず、別に数えます。過去の期間のレポートでは、その期間の最終日に残っていたタスクを数えます。状態は現在のもので、終えた日のない完了タスクはそれより前に終えたものとして扱います。不要な場合は「入れる内容」で「プロジェクトの状況」をオフにします。',
+    'zh-Hans': '报告最上方的表格列出每个项目的状态、本期完成的待办、未完成的待办、已逾期的待办和下个截止日期。既没有已完成也没有未完成待办的项目不会列出；子项目单独计算，不计入上级项目。以往时段的报告按该时段最后一天尚未完成的待办计算。状态为当前状态，没有完成日期的已完成待办视为在此之前完成。不需要时，在“要加入的内容”中关闭“项目概况”。',
+    vi: 'Bảng ở đầu báo cáo cho biết trạng thái, việc đã xong trong kỳ, việc còn lại, việc quá hạn và hạn sắp tới của từng dự án. Dự án không có việc đã xong hay còn lại sẽ không hiện, và dự án con được tính riêng, không cộng vào dự án cha. Báo cáo của kỳ đã qua tính những việc còn lại vào ngày cuối kỳ đó. Trạng thái là trạng thái hiện tại, còn việc đã xong mà không có ngày hoàn thành được coi là xong trước đó. Nếu không cần, hãy tắt “Tình hình dự án” ở “Nội dung đưa vào”.'
+  },
+  '보고서에 프로젝트 현황표': {
+    en: 'A project status table in reports',
+    ja: 'レポートにプロジェクトの状況の表',
+    'zh-Hans': '报告中新增项目概况表',
+    vi: 'Bảng tình hình dự án trong báo cáo'
+  },
+  '주간·월간 보고서 맨 위에 프로젝트마다 상태, 이 기간에 끝낸 일, 남은 일, 지난 일, 다음 마감을 보여 주는 표가 들어갑니다. 필요 없으면 ‘넣을 내용’에서 ‘프로젝트 현황’을 끄세요.': {
+    en: 'Weekly and monthly reports now start with a table of each project’s status, tasks finished in the period, tasks still to do, overdue tasks and next due date. If you don’t need it, turn off “Project status” under “What to include”.',
+    ja: '週間・月間レポートのいちばん上に、プロジェクトごとの状態、この期間に完了したタスク、残っているタスク、期限切れのタスク、次の期限をまとめた表が入ります。不要な場合は「入れる内容」で「プロジェクトの状況」をオフにしてください。',
+    'zh-Hans': '周报和月报的最上方会加入一张表，列出每个项目的状态、本期完成的待办、未完成的待办、已逾期的待办和下个截止日期。不需要时，请在“要加入的内容”中关闭“项目概况”。',
+    vi: 'Đầu báo cáo tuần và báo cáo tháng có bảng cho biết trạng thái, việc đã xong trong kỳ, việc còn lại, việc quá hạn và hạn sắp tới của từng dự án. Nếu không cần, hãy tắt “Tình hình dự án” ở “Nội dung đưa vào”.'
+  },
+  'Word 표의 좁은 칸': {
+    en: 'Narrow columns in Word tables',
+    ja: 'Wordの表の狭い列',
+    'zh-Hans': 'Word 表格中的窄列',
+    vi: 'Cột hẹp trong bảng Word'
+  },
+  '기록이나 보고서를 Word로 저장할 때 표의 짧은 글이 한 글자씩 꺾이지 않도록 칸 너비를 맞춥니다.': {
+    en: 'When you save a note or report as Word, table columns are sized so that short text no longer breaks one character at a time.',
+    ja: 'ノートやレポートをWordとして保存するとき、表の短い文字が1文字ずつ折り返されないように列の幅を合わせます。',
+    'zh-Hans': '将笔记或报告保存为 Word 时，会调整表格列宽，短文字不再逐字换行。',
+    vi: 'Khi lưu ghi chú hoặc báo cáo thành Word, độ rộng cột được chỉnh để chữ ngắn không còn bị ngắt từng ký tự.'
+  },
   '보고서에 문단과 그림이 그대로': {
     en: 'Paragraphs and pictures stay whole in reports',
     ja: 'レポートに段落と画像がそのまま',
@@ -121,42 +157,6 @@ export default {
     ja: 'キャプチャ画面の表示が遅いPCでは、画面を前もって準備しておき、最初のキャプチャもすぐに表示します。準備している間、モニター1台につき約50MBのメモリを使います。設定の「ツール」で常にオン、またはオフにできます。',
     'zh-Hans': '在截图窗口打开较慢的电脑上，应用会预先准备窗口，首次截图也能立即显示。准备期间每台显示器约占用 50 MB 内存。可在设置的“工具”中选择始终开启或关闭。',
     vi: 'Trên máy mở cửa sổ chụp chậm, ứng dụng chuẩn bị sẵn cửa sổ để lần chụp đầu tiên cũng hiện ngay. Khi chuẩn bị sẵn, mỗi màn hình dùng khoảng 50 MB bộ nhớ. Chọn luôn bật hoặc tắt trong mục “Công cụ” của Cài đặt.'
-  },
-  'AI에게 말로 넣는 것이 늘었습니다': {
-    en: 'Ask an AI tool to add more',
-    ja: 'AIに頼んで入れられるものが増えました',
-    'zh-Hans': '可以让 AI 工具添加更多内容',
-    vi: 'Nhờ công cụ AI thêm được nhiều hơn'
-  },
-  'Claude Code와 Codex에 “내일 2시 회의 넣어 줘”, “다음 주 월요일 연차 넣어 줘”, “오늘 일지에 점검 결과 적어 줘”라고 하면 일정, 할 일, 일지, 연차, 알림까지 넣습니다. 앱에 뜨는 알림에서 바로 되돌립니다. 할 수 있는 말은 설정의 ‘AI’에 있습니다.': {
-    en: 'Tell Claude Code or Codex “Add a meeting tomorrow at 2”, “Add a day off next Monday” or “Put the inspection result in today’s journal”, and it adds events, tasks, journal lines, days off and reminders. Undo it right from the message in the app. “AI” in Settings lists what you can say.',
-    ja: 'Claude CodeやCodexに「明日2時の会議を入れて」「来週の月曜に休暇を入れて」「今日の日誌に点検結果を書いて」と頼むと、予定、タスク、日誌、休暇、通知まで入れます。アプリの通知からすぐ元に戻せます。頼める言葉は設定の「AI」にあります。',
-    'zh-Hans': '对 Claude Code 或 Codex 说“添加明天 2 点的会议”“下周一添加年假”“把检查结果写进今天的日志”，即可添加日程、待办、日志、年假和提醒。可在应用的提示中立即撤销。能说什么请看设置的“AI”。',
-    vi: 'Nói với Claude Code hoặc Codex “Thêm cuộc họp 2 giờ ngày mai”, “Thêm ngày phép thứ Hai tuần sau” hay “Ghi kết quả kiểm tra vào nhật ký hôm nay” để thêm lịch, việc, nhật ký, ngày phép và nhắc nhở. Hoàn tác ngay trong thông báo của ứng dụng. Xem những câu có thể nói trong “AI” của Cài đặt.'
-  },
-  '구성도가 든 보고서': {
-    en: 'Reports with diagrams',
-    ja: '構成図入りの報告書',
-    'zh-Hans': '带结构图的报告',
-    vi: 'Báo cáo có sơ đồ'
-  },
-  '“구성도를 그려서 보고서로 정리해 줘”라고 하면 AI가 결론부터 읽기 좋게 쓰고, 구성도와 흐름도를 본문에 그림으로 넣습니다. 그림은 앱이 인터넷 없이 그리고, 나중에 고칠 수 있습니다.': {
-    en: 'Say “Write a report with a system diagram” and the AI puts the conclusion first, keeps it easy to read, and adds diagrams and flowcharts to the note. The app draws them without the internet, and you can edit them later.',
-    ja: '「構成図を描いて報告書にまとめて」と頼むと、AIが結論から読みやすく書き、構成図やフロー図を本文に図として入れます。図はアプリがインターネットなしで描き、あとから直せます。',
-    'zh-Hans': '说“画出结构图并整理成报告”，AI 会先写结论，行文清晰，并把结构图和流程图放入正文。图由应用离线绘制，之后也可以修改。',
-    vi: 'Nói “Vẽ sơ đồ hệ thống và viết thành báo cáo”, AI sẽ nêu kết luận trước, viết dễ đọc và đưa sơ đồ, lưu đồ vào ghi chú. Ứng dụng tự vẽ không cần mạng và bạn có thể sửa sau.'
-  },
-  '새 스킬 이름 dotmemo': {
-    en: 'The skill is now called dotmemo',
-    ja: 'スキルの名前がdotmemoになりました',
-    'zh-Hans': '技能名称改为 dotmemo',
-    vi: 'Skill nay có tên dotmemo'
-  },
-  '예전에 넣은 안내(snotion-record)가 있으면 이 버전을 처음 켤 때 dotmemo로 바꾸고 알려 줍니다. 직접 고쳐 쓴 안내는 그대로 두며, 설정의 ‘AI’에서 ‘다시 넣기’를 누르면 바꿉니다.': {
-    en: 'If you added the guide before (snotion-record), it is changed to dotmemo the first time you open this version, and the app tells you. A guide you edited yourself is left alone. Click “Add again” under “AI” in Settings to change it.',
-    ja: '以前入れた案内（snotion-record）があれば、このバージョンを初めて開いたときにdotmemoへ変えてお知らせします。自分で書き直した案内はそのまま残し、設定の「AI」で「入れ直す」を押すと変わります。',
-    'zh-Hans': '如果以前添加过说明（snotion-record），首次打开此版本时会改为 dotmemo 并提示您。您自己修改过的说明保持不变，在设置的“AI”中点击“重新添加”即可更换。',
-    vi: 'Nếu trước đây bạn đã thêm hướng dẫn (snotion-record), nó sẽ được đổi thành dotmemo khi mở phiên bản này lần đầu và ứng dụng báo cho bạn. Hướng dẫn bạn đã tự sửa được giữ nguyên. Bấm “Thêm lại” trong “AI” của Cài đặt để đổi.'
   },
   '말이나 그림으로 일정 등록': {
     en: 'Events from a sentence or a picture',

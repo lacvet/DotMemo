@@ -20,6 +20,8 @@
   content: ''; display: inline-block; width: 8px; height: 8px; margin: 0 9px 0 2px; border-radius: 2px; vertical-align: 1px; rotate: 45deg;
   background: var(--c);
 }
+/* 현황표의 좁은 칸에서 ‘Overdue’ 같은 머리글이 낱말 가운데서 꺾이지 않게 한다 */
+.paper :global(.prose th) { overflow-wrap: break-word; }
 .side { position: sticky; top: 0; display: grid; padding: 4px 16px; border-radius: var(--r-lg); background: var(--bg-side); }
 .side fieldset { position: relative; display: grid; gap: 0; min-width: 0; margin: 0; padding: 12px 0; border: 0; }
 .side fieldset + fieldset { border-top: 1px solid var(--border-soft); }

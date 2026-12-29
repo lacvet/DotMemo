@@ -185,6 +185,11 @@ export default {
   '공휴일 없음': { en: 'No public holidays', ja: '祝日なし', 'zh-Hans': '不使用公共假日', vi: 'Không có ngày lễ' },
   '대체공휴일({name})': { en: 'Substitute holiday ({name})', ja: '振替休日({name})', 'zh-Hans': '补休({name})', vi: 'Nghỉ bù ({name})' },
   '{name} 연휴': { en: '{name} holiday', ja: '{name}の連休', 'zh-Hans': '{name}假期', vi: 'Kỳ nghỉ {name}' },
+  '프로젝트 현황': { en: 'Project status', ja: 'プロジェクトの状況', 'zh-Hans': '项目概况', vi: 'Tình hình dự án' },
+  '지난 일': { en: 'Overdue', ja: '期限切れ', 'zh-Hans': '已逾期', vi: 'Quá hạn' },
+  '끝낸 일도 남은 일도 없습니다.': {
+    en: 'No finished or open tasks.', ja: '完了したタスクも残っているタスクもありません。', 'zh-Hans': '没有已完成或未完成的待办。', vi: 'Không có việc đã xong hay còn lại.'
+  },
   '분기 정리': { en: 'Quarterly review', ja: '四半期のまとめ', 'zh-Hans': '季度总结', vi: 'Tổng kết quý' },
   '반기 정리': { en: 'Half-year review', ja: '半期のまとめ', 'zh-Hans': '半年总结', vi: 'Tổng kết nửa năm' },
   '연간 정리': { en: 'Annual review', ja: '年間のまとめ', 'zh-Hans': '年度总结', vi: 'Tổng kết năm' },
