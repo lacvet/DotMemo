@@ -1,7 +1,9 @@
 /** 태그 입력. Enter·쉼표·Tab으로 추가하고 '부모/'까지 치면 하위 태그를 보여 준다. */
+import { useQuery } from '@tanstack/react-query'
 import { Plus, X } from 'lucide-react'
 import { useMemo, useRef, useState, type ReactElement } from 'react'
 import type { Tag } from '../../../../shared/types'
+import { api } from '../../lib/api'
 import { reallyMoved } from '../../lib/hover'
 import { useTags } from '../../lib/queries'
 import { Chip, Popover } from '../../ui'
@@ -9,7 +11,8 @@ import { cleanTag, suggestTags } from './input'
 import s from './page.module.css'
 import { tr } from '../../../../shared/i18n'
 
-export function TagEditor({ tags, onChange, disabled }: { tags: readonly Tag[]; onChange: (names: string[]) => void; disabled?: boolean }): ReactElement {
+interface Props { entryId: string; tags: readonly Tag[]; onChange: (names: string[]) => void }
+export function TagEditor({ entryId, tags, onChange, disabled }: Props & { disabled?: boolean }): ReactElement {
   const [open, setOpen] = useState(false)
   if (disabled) return <>{tags.map((t) => <Chip key={t.id} color={t.color}>{t.name}</Chip>)}</>
   return (
@@ -23,21 +26,28 @@ export function TagEditor({ tags, onChange, disabled }: { tags: readonly Tag[]; 
         </button>
       }
     >
-      {open && <TagPanel tags={tags} onChange={onChange} />}
+      {open && <TagPanel entryId={entryId} tags={tags} onChange={onChange} />}
     </Popover>
   )
 }
-function TagPanel({ tags, onChange }: { tags: readonly Tag[]; onChange: (names: string[]) => void }): ReactElement {
+function TagPanel({ entryId, tags, onChange }: Props): ReactElement {
   const { data: all = [] } = useTags()
+  // 열 때마다 지금 본문으로 다시 고른다
+  const { data: guessed = [] } = useQuery({ queryKey: ['tagGuess', entryId], queryFn: () => api.tags.guess(entryId), gcTime: 0, staleTime: 0 })
   const [query, setQuery] = useState('')
   const [at, setAt] = useState(0)
   // 저장 결과가 돌아오기 전에 연달아 추가해도 앞의 태그가 빠지지 않게 직접 들고 있는다
   const [names, setNames] = useState(() => tags.map((t) => t.name))
   const input = useRef<HTMLInputElement>(null)
+  const fitting = query.trim() ? [] : guessed.filter((n) => !names.includes(n))
   const suggestions = useMemo(() => suggestTags(all, query, names), [all, query, names])
   const typed = cleanTag(query)
   const creatable = !!typed && !names.includes(typed) && !all.some((t) => t.name === typed)
-  const options = [...suggestions.map((t) => ({ name: t.name, color: t.color as string | undefined, create: false })), ...(creatable ? [{ name: typed, color: undefined, create: true }] : [])]
+  const options = [
+    ...fitting.map((name) => ({ name, color: all.find((t) => t.name === name)?.color, create: false })),
+    ...suggestions.filter((t) => !fitting.includes(t.name)).map((t) => ({ name: t.name, color: t.color as string | undefined, create: false })),
+    ...(creatable ? [{ name: typed, color: undefined, create: true }] : [])
+  ]
   const cur = Math.min(at, options.length - 1)
   const commit = (next: string[]): void => { setNames(next); onChange(next) }
   const add = (name: string): void => {
@@ -91,6 +101,7 @@ function TagPanel({ tags, onChange }: { tags: readonly Tag[]; onChange: (names: 
           <button key={o.name} type="button" role="option" aria-selected={i === cur} tabIndex={-1} onMouseMove={(e) => { if (reallyMoved(e)) setAt(i) }} onClick={() => add(o.name)}>
             {o.create ? <><Plus size={13} /><span>{tr('만들기')}</span></> : null}
             <Chip color={o.color}>{o.name}</Chip>
+            {i < fitting.length && <span className={s.fits}>{tr('이 글에 맞음')}</span>}
           </button>
         ))}
         {!options.length && <p className={s.quiet}>{tr('이름을 입력하고 Enter를 누르세요.')}</p>}

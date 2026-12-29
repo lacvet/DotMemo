@@ -8,6 +8,7 @@ import { num } from '../../../../shared/i18n/dates'
 import { LANGS } from '../../../../shared/i18n/langs'
 import { alertKinds, PRIVACY_KINDS } from '../../../../shared/privacy-kinds'
 import { DEFAULT_SETTINGS, defaultOf, THEMES, type SettingKey } from '../../../../shared/settings'
+import { CAPTURE_READY, CAPTURE_SLOW } from '../../../../shared/tools/capture'
 import { CLIPS_KEY } from '../../../../shared/tools/clips'
 import { dirKey, isOff, TOOL_TABLE, TOOLS } from '../../../../shared/tools/registry'
 import { api, isMac } from '../../lib/api'
@@ -147,6 +148,7 @@ function useSections(): Section[] {
   const info = usePlatformInfo()
   const lock = useLock()
   const company = useCompany()
+  const [slowPc] = useSetting(CAPTURE_SLOW)
   const globalKeys = useGlobalKeys()
   const { data: templates } = useTemplates()
   const { data: dirs } = useQuery({ queryKey: ['toolDirs'], queryFn: () => api.works.dirs() })
@@ -238,6 +240,11 @@ function useSections(): Section[] {
           label: tr('메뉴 막대에 아이콘 두기'), desc: tr('기록 창을 열지 않고 화면 위쪽의 메뉴 막대에서 도구를 바로 켭니다.'), words: trLater('트레이 상단 메뉴바'), control: <Toggle k="v5_menubar" label={tr('메뉴 막대에 아이콘 두기')} />
         }] : []),
         ...(isOff(TOOL_TABLE.capture, company?.off) ? [] : [{
+          label: tr('캡처 창 미리 준비해 두기'), desc: tr('첫 캡처도 누르자마자 뜨게 합니다. 준비해 두는 동안 모니터 한 대에 메모리를 약 50MB 씁니다. ‘자동’은 캡처 창이 0.5초 넘게 걸려 뜬 적이 있는 PC에서만 켭니다.'),
+          words: trLater('느림 지연 빠르게 보안 프로그램 메모리'), control: <Pick k={CAPTURE_READY} label={tr('캡처 창 미리 준비해 두기')} options={[
+            { value: 'auto', label: slowPc === 'true' ? tr('자동 (이 PC에서 켜짐)') : tr('자동 (이 PC에서 꺼짐)') }, { value: 'on', label: tr('늘 켜기') }, { value: 'off', label: tr('끄기') }
+          ]} />
+        }, {
           label: tr('캡처 속도 재기'), desc: tr('화면을 몇 번 읽어 걸린 시간을 잽니다. 그림은 저장하거나 보이지 않고 버립니다.'), words: trLater('느림 지연 성능 측정 진단'),
           block: <Suspense fallback={<div className={s.wait} data-wait />}><CaptureSpeed /></Suspense>
         }]),

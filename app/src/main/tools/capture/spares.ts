@@ -1,6 +1,7 @@
 /**
  * 덮는 창을 미리 만들어 숨겨 둔다. 창을 만들고 화면 코드를 읽는 시간을 누르기 전에 치른다.
  * 창 하나가 48MB쯤 쓰므로 찍은 뒤 KEEP 동안만 둔다. 이어서 찍을 때는 바로 뜨고, 안 쓰는 동안은 메모리를 돌려준다.
+ * 창마다 프로세스가 하나씩 새로 떠서, 실행 파일을 검사하는 PC에서는 첫 캡처가 느리다. 그런 PC에서는 늘 둔다(always).
  * 여기에 있는 창은 보인 적도 그림을 받은 적도 없다. 한 번 쓴 창은 돌려받지 않고 새로 만든다.
  */
 import { type BrowserWindow, screen, type WebContents } from 'electron'
@@ -11,6 +12,8 @@ export interface SpareHost {
   monitors(): Monitor[]
   /** 만들어 둔 창을 남겨도 되는지. 단축키를 껐거나, 회사가 막았거나, 잠겼거나, 끝내는 중이면 아니다 */
   allowed(): boolean
+  /** 찍지 않아도 늘 만들어 둔다 */
+  always(): boolean
   /** 찍는 중에는 새로 만들지 않는다 */
   busy(): boolean
 }
@@ -50,12 +53,12 @@ export class Spares {
   used(after = 0): void {
     this.until = Date.now() + KEEP
     clearTimeout(this.end)
-    this.end = setTimeout(() => this.drop(), KEEP)
+    this.end = setTimeout(() => this.sync(), KEEP)
     this.end.unref?.()
     this.sync(after)
   }
   private wanted(): boolean {
-    return Date.now() < this.until && this.host.allowed()
+    return (this.host.always() || Date.now() < this.until) && this.host.allowed()
   }
   /** 지금에 맞춘다. 남으면 안 되는 것은 바로 없애고, 모자란 것은 after 뒤에 만든다 */
   sync(after = 0): void {

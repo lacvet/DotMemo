@@ -2,6 +2,54 @@ import type { TextTable } from '.'
 
 /** 5.33.0의 가이드와 새로운 기능 */
 export default {
+  'AI가 넣는 기록의 프로젝트, 태그, 연관된 기록': {
+    en: 'Project, tags and related notes for what AI adds',
+    ja: 'AIが入れるノートのプロジェクト、タグ、関連ノート',
+    'zh-Hans': 'AI 添加笔记时的项目、标签和相关笔记',
+    vi: 'Dự án, thẻ và ghi chú liên quan khi AI thêm'
+  },
+  '프로젝트와 태그는 띄어쓰기나 글자가 조금 달라도 이미 있는 것에 넣습니다. 맞는 프로젝트가 없으면 넣지 않고 AI에게 알려 다시 고르게 하고, “새 프로젝트로 만들어 줘”라고 할 때만 만듭니다. AI가 태그를 적지 않으면 이미 쓰는 태그에서 고릅니다. 비슷한 기록은 세 건까지 끝에 링크로 이으며, 설정 → AI의 ‘연관된 기록 잇기’에서 끕니다. 알림의 ‘실행 취소’로 모두 되돌립니다.': {
+    en: 'Projects and tags go to the ones you already have even if the spacing or a letter differs. If no project fits, nothing is added and the AI is told to choose again; a new one is made only when you ask for it. If the AI gives no tags, the app picks from tags you already use. Up to three similar notes are linked at the end; turn this off with “Link related notes” in Settings → AI. “Undo” in the notice takes all of it back.',
+    ja: 'プロジェクトとタグは、空白や文字が少し違っても既存のものに入れます。合うプロジェクトがなければ入れずにAIに知らせて選び直させ、「新しいプロジェクトにして」と言ったときだけ作ります。AIがタグを書かなければ、使っているタグから選びます。似たノートは3件まで末尾にリンクし、設定 → AIの「関連するノートをリンク」でオフにできます。通知の「元に戻す」ですべて戻ります。',
+    'zh-Hans': '项目和标签即使空格或个别字不同，也会归入已有的项目和标签。没有合适的项目时不会添加，而是告知 AI 重新选择；只有您要求新建时才会创建。AI 没写标签时，会从常用标签中选择。最多将三条相似笔记链接到末尾，可在设置 → AI 的“链接相关笔记”中关闭。点通知中的“撤销”即可全部还原。',
+    vi: 'Dự án và thẻ được đưa vào cái đã có dù khác khoảng trắng hay một chữ. Nếu không có dự án phù hợp, ứng dụng không thêm mà báo AI chọn lại; chỉ tạo mới khi bạn yêu cầu. Nếu AI không ghi thẻ, ứng dụng chọn từ các thẻ bạn đang dùng. Tối đa ba ghi chú tương tự được liên kết ở cuối; tắt ở “Liên kết ghi chú liên quan” trong Cài đặt → AI. Nhấn “Hoàn tác” trong thông báo để trả lại tất cả.'
+  },
+  'AI가 쓰는 글의 말투': {
+    en: 'The tone AI writes in',
+    ja: 'AIが書く文の文体',
+    'zh-Hans': 'AI 写作的语气',
+    vi: 'Giọng văn khi AI viết'
+  },
+  '설정 → AI의 ‘AI가 쓰는 말투’에서 고릅니다. 이미 쓴 글은 기록의 ‘AI로 정리’에서 ‘글 다듬기’를 누르면 그 말투로 바뀌고, 바뀐 곳을 보고 넣습니다. 넣어 둔 Claude Code와 Codex의 안내에도 바로 적히니 새 대화부터 그 말투로 씁니다. 말투가 다른 문장이 남으면 몇 개인지 알려 줍니다.': {
+    en: 'Choose it under “Tone for AI writing” in Settings → AI. To change text you already have, open “Tidy with AI” in the note and pick “Polish the writing”; you see what changed before it goes in. The guides added to Claude Code and Codex are updated at once, so new conversations use the same tone. If some sentences still differ, the app tells you how many.',
+    ja: '設定 → AIの「AIの文体」で選びます。すでに書いた文は、ノートの「AIで整理」で「文章を整える」を押すとその文体に変わり、変わった所を見てから入れます。Claude CodeとCodexに入れた案内にもすぐ書かれるので、新しい会話から同じ文体になります。文体の違う文が残ると、いくつあるか知らせます。',
+    'zh-Hans': '在设置 → AI 的“AI 写作语气”中选择。已写好的文字，在笔记的“用 AI 整理”中点“润色文字”即可改为该语气，查看改动后再放入。已添加到 Claude Code 和 Codex 的指南也会立即更新，从新对话开始使用同一语气。如果仍有语气不同的句子，应用会告知数量。',
+    vi: 'Chọn ở mục “Giọng văn của AI” trong Cài đặt → AI. Với văn bản đã có, mở “Sắp xếp bằng AI” trong ghi chú rồi chọn “Trau chuốt câu chữ”; bạn xem chỗ thay đổi trước khi đưa vào. Hướng dẫn đã thêm vào Claude Code và Codex được cập nhật ngay nên cuộc trò chuyện mới dùng cùng giọng. Nếu còn câu khác giọng, ứng dụng báo số câu.'
+  },
+  'Claude Code와 Codex로 있는 기록 고치기': {
+    en: 'Change existing notes with Claude Code and Codex',
+    ja: 'Claude CodeとCodexで既存のノートを直す',
+    'zh-Hans': '用 Claude Code 和 Codex 修改已有笔记',
+    vi: 'Sửa ghi chú đã có bằng Claude Code và Codex'
+  },
+  '“어제 회의 기록에 결정한 것 덧붙여 줘”나 “제목이 점검 보고인 글을 표로 고쳐 줘”처럼 제목이나 날짜를 말하면 AI가 그 기록을 찾아 읽고 고칩니다. 맞는 것이 여럿이면 제목과 날짜만 보고 어느 것인지 묻습니다. 처음 시킬 때 앱이 한 번 묻고, 설정의 ‘AI’에서 켜고 끕니다. 읽거나 고칠 때마다 앱이 알리고, 고친 것은 알림의 ‘실행 취소’로 되돌립니다. 고치기 전의 글은 버전 기록에도 남습니다. 그사이 내가 고친 글은 덮어쓰지 않습니다. 읽은 글은 그 AI의 서버로 갈 수 있으니, 보내면 안 되는 기록에는 ‘보내지 않을 태그’를 붙이세요. 편집을 막은 기록은 고치지 못하고, 지우기는 하지 못합니다.': {
+    en: 'Name a title or date, such as “Add the decisions to yesterday’s meeting note” or “Turn the note titled Inspection report into a table”, and the AI finds, reads and changes that note. If several match, it sees only titles and dates and asks you which one. The app asks once the first time, and you turn this on or off under “AI” in Settings. The app tells you every time something is read or changed, and “Undo” in the message takes a change back. The earlier text also stays in the version history. Text you edited in the meantime is never overwritten. What it reads may go to that AI’s server, so add one of your “Tags never sent” to notes that must not be sent. Notes locked for editing can’t be changed, and nothing can be deleted.',
+    ja: '「昨日の会議ノートに決定事項を追記して」「タイトルが点検報告のノートを表に直して」のようにタイトルや日付を伝えると、AIがそのノートを探して読み、変更します。該当するものが複数あるときは、タイトルと日付だけを見てどれかを尋ねます。初回にアプリが一度確認し、設定の「AI」でオンとオフを切り替えます。読んだり変更したりするたびにアプリが知らせ、変更は通知の「元に戻す」で取り消せます。変更前の内容は版の履歴にも残ります。その間に自分で直した内容は上書きしません。読んだ内容はそのAIのサーバーに送られることがあるので、送ってはいけないノートには「送らないタグ」を付けてください。編集をロックしたノートは変更できず、削除はできません。',
+    'zh-Hans': '说出标题或日期，例如“在昨天的会议笔记中补充决定事项”或“把标题为检查报告的笔记改成表格”，AI 就会找到、读取并修改该笔记。如有多条符合，只会看到标题和日期，并询问是哪一条。首次使用时应用会询问一次，可在设置的“AI”中开启或关闭。每次读取或修改应用都会提示，修改可用提示中的“撤销”取消。修改前的内容也保留在版本历史中。期间您自己修改的内容不会被覆盖。读取的内容可能会发送到该 AI 的服务器，不能发送的笔记请加上“不发送的标签”。已锁定编辑的笔记无法修改，也不能删除任何内容。',
+    vi: 'Nêu tiêu đề hoặc ngày, ví dụ “Thêm các quyết định vào ghi chú họp hôm qua” hay “Sửa ghi chú có tiêu đề Báo cáo kiểm tra thành bảng”, AI sẽ tìm, đọc và sửa ghi chú đó. Nếu có nhiều ghi chú phù hợp, AI chỉ thấy tiêu đề và ngày rồi hỏi bạn chọn. Ứng dụng hỏi một lần khi dùng lần đầu, và bạn bật hoặc tắt trong mục “AI” của Cài đặt. Ứng dụng báo mỗi khi có gì được đọc hoặc sửa, và “Hoàn tác” trong thông báo sẽ lấy lại như cũ. Nội dung trước khi sửa cũng nằm trong lịch sử phiên bản. Phần bạn tự sửa trong lúc đó không bị ghi đè. Nội dung đã đọc có thể được gửi tới máy chủ của AI đó, nên hãy gắn “Thẻ không gửi” cho ghi chú không được phép gửi. Không thể sửa ghi chú đã khóa chỉnh sửa và không thể xóa gì.'
+  },
+  '구성도, SVG, HTML을 그림으로': {
+    en: 'Diagrams, SVG and HTML as pictures',
+    ja: '構成図、SVG、HTMLを図で表示',
+    'zh-Hans': '将结构图、SVG、HTML 显示为图片',
+    vi: 'Hiện sơ đồ, SVG và HTML thành hình'
+  },
+  '[[/]]를 눌러 코드 블록을 만들고 언어를 고르면 그림으로 보입니다. ‘Mermaid’는 상자와 화살표를 글로 적는 구성도와 흐름도, ‘SVG’는 그림 코드, ‘HTML’은 `<style>`이나 배치를 적은 코드입니다. 모양을 정하지 않은 짧은 HTML은 코드로 둡니다. ‘원문 보기’를 누르거나 그림을 두 번 누르면 코드를 고칩니다. 넓은 구성도는 옆으로 밀어 봅니다. 스크립트는 돌지 않고 바깥 주소의 그림과 글꼴은 불러오지 않습니다. 내보낸 PDF, Word, HTML에도 그림으로 들어갑니다.': {
+    en: 'Press [[/]] to add a code block and choose its language to see a picture. “Mermaid” draws diagrams and flowcharts from text, “SVG” shows drawing code, and “HTML” shows code that has a `<style>` or a layout. Short HTML without any styling stays as code. Click “View source” or double-click the picture to edit the code. Scroll sideways to see a wide diagram. Scripts never run, and pictures and fonts from outside addresses are not loaded. They also go into exported PDF, Word and HTML files as pictures.',
+    ja: '[[/]]を押してコードブロックを作り、言語を選ぶと図で表示されます。「Mermaid」は枠と矢印を文字で書く構成図やフロー図、「SVG」は図のコード、「HTML」は`<style>`や配置を書いたコードです。スタイルのない短いHTMLはコードのまま表示します。「ソースを表示」を押すか図をダブルクリックするとコードを直せます。横に広い構成図は横にスクロールして見ます。スクリプトは動かず、外部アドレスの画像やフォントは読み込みません。書き出したPDF、Word、HTMLにも図として入ります。',
+    'zh-Hans': '按 [[/]] 添加代码块并选择语言，即可显示为图片。“Mermaid”用文字描述方框和箭头来绘制结构图和流程图，“SVG”是图形代码，“HTML”是写有 `<style>` 或布局的代码。没有样式的简短 HTML 保持为代码。点击“查看源代码”或双击图片即可修改代码。较宽的结构图可左右滚动查看。脚本不会运行，也不会加载外部地址的图片和字体。导出的 PDF、Word、HTML 中也会作为图片放入。',
+    vi: 'Nhấn [[/]] để thêm khối mã rồi chọn ngôn ngữ, mã sẽ hiện thành hình. “Mermaid” vẽ sơ đồ và lưu đồ từ chữ, “SVG” là mã hình vẽ, “HTML” là mã có `<style>` hoặc bố cục. HTML ngắn không có định dạng vẫn hiện là mã. Bấm “Xem mã nguồn” hoặc nhấp đúp vào hình để sửa mã. Cuộn ngang để xem sơ đồ rộng. Tập lệnh không chạy, hình và phông chữ từ địa chỉ bên ngoài không được tải. Khi xuất ra PDF, Word và HTML cũng là hình.'
+  },
   '다른 앱으로 내보내기': { en: 'Export to other apps', ja: 'ほかのアプリに書き出す', 'zh-Hans': '导出到其他应用', vi: 'Xuất sang ứng dụng khác' },
   'AI로 정리하기': { en: 'Tidying with AI', ja: 'AIで整理する', 'zh-Hans': '用 AI 整理', vi: 'Sắp xếp bằng AI' },
   '설정의 ‘AI’에서 회사에 있는 vLLM 서버의 주소를 적고 ‘연결 확인’을 누른 뒤 모델을 고릅니다. 이은 뒤 ‘점검’을 누르면 얼마나 빨리 답하는지, 할 일 뽑기에 맞는 답을 하는지, 그림을 읽는지, 임베딩이 되는지 보입니다. 지어낸 글과 그림만 보내고 기록은 보내지 않습니다. 주소는 `http://10.0.0.5:8000`처럼 적습니다. 앱에는 AI 모델이 들어 있지 않으므로 서버가 있어야 합니다. 회사 밖일 수 있는 주소는 한 번 더 묻습니다. 주소와 키는 이 컴퓨터에만 두고, 키는 암호로 보관합니다. 백업과 맞추기에는 들어가지 않습니다.': {
@@ -49,11 +97,11 @@ export default {
     vi: 'Bấm “Thêm hướng dẫn” ở phần dưới của “AI” trong Cài đặt. Sau đó, khi bạn yêu cầu trong cuộc trò chuyện mới, AI viết một tệp văn bản rồi mở bằng ứng dụng, và ứng dụng đưa vào đúng chỗ. Tên skill là `dotmemo`. Khi cập nhật ứng dụng, hướng dẫn đã thêm cũng được cập nhật và ứng dụng báo cho bạn. Claude Code dùng `~/.claude/skills`, Codex dùng `~/.agents/skills` và `~/.codex/AGENTS.md`. Chỉ dẫn có sẵn được giữ nguyên, và “Gỡ” chỉ xóa phần ứng dụng đã thêm. Nếu chuyển ứng dụng sang thư mục khác, hãy thêm lại.'
   },
   'Claude Code와 Codex로 넣을 수 있는 것': { en: 'What Claude Code and Codex can add', ja: 'Claude CodeとCodexで入れられるもの', 'zh-Hans': 'Claude Code 和 Codex 可以添加的内容', vi: 'Những gì Claude Code và Codex thêm được' },
-  '기록은 “DotMemo에 오늘 작업 정리해 줘”나 “구성도를 그려서 보고서로 정리해 줘”, 일정은 “내일 2시 회의 넣어 줘”나 “4일부터 사흘 부산 출장”, 할 일은 “금요일까지 견적서 보내기, 할 일로 넣어 줘”, 일지는 “오늘 일지에 점검 결과 적어 줘”, 연차는 “다음 주 월요일 연차 넣어 줘”, 알림은 “회의 10분 전에 알려 줘”라고 합니다. 프로젝트, 태그, 상태, 중요도를 말하거나 그림과 파일을 붙여 달라고 해도 됩니다. 넣은 뒤 앱에 뜨는 알림에서 ‘실행 취소’를 누르면 되돌립니다. 이미 있는 것을 찾거나 고치거나 지우지는 못합니다.': {
-    en: 'For a note, say “Write up today’s work in DotMemo” or “Write a report with a system diagram”. For an event, “Add a meeting tomorrow at 2” or “Busan trip for three days from the 4th”. For a task, “Add a task: send the quote by Friday”. For the journal, “Put the inspection result in today’s journal”. For leave, “Add a day off next Monday”. For a reminder, “Remind me 10 minutes before the meeting”. You can also name a project, tags, a status or a priority, or ask to attach images and files. To take it back, click “Undo” in the message the app shows. It can’t find, change or delete what is already there.',
-    ja: 'ノートは「DotMemoに今日の作業をまとめて」や「構成図を描いて報告書にまとめて」、予定は「明日2時の会議を入れて」や「4日から3日間、釜山出張」、タスクは「金曜までに見積書を送る、をタスクに入れて」、日誌は「今日の日誌に点検結果を書いて」、休暇は「来週の月曜に休暇を入れて」、通知は「会議の10分前に知らせて」と頼みます。プロジェクト、タグ、状態、重要度を伝えたり、画像やファイルを付けるよう頼んだりもできます。入れたあとアプリに出る通知で「元に戻す」を押すと取り消せます。すでにあるものを探したり、直したり、消したりはできません。',
-    'zh-Hans': '笔记可说“把今天的工作整理到 DotMemo”或“画出结构图并整理成报告”；日程可说“添加明天 2 点的会议”或“4 号起去釜山出差三天”；待办可说“添加待办：周五前发送报价单”；日志可说“把检查结果写进今天的日志”；年假可说“下周一添加年假”；提醒可说“会议前 10 分钟提醒我”。也可以说明项目、标签、状态和重要程度，或要求附上图片和文件。添加后，在应用显示的提示中点击“撤销”即可撤回。无法查找、修改或删除已有内容。',
-    vi: 'Với ghi chú, hãy nói “Ghi lại việc hôm nay vào DotMemo” hoặc “Vẽ sơ đồ hệ thống và viết thành báo cáo”. Với lịch: “Thêm cuộc họp 2 giờ ngày mai” hoặc “Đi công tác Busan ba ngày từ mùng 4”. Với việc cần làm: “Thêm việc: gửi báo giá trước thứ Sáu”. Với nhật ký: “Ghi kết quả kiểm tra vào nhật ký hôm nay”. Với ngày phép: “Thêm ngày phép thứ Hai tuần sau”. Với nhắc nhở: “Nhắc tôi trước cuộc họp 10 phút”. Bạn cũng có thể nêu dự án, thẻ, trạng thái, mức ưu tiên, hoặc nhờ đính kèm ảnh và tệp. Để hoàn tác, bấm “Hoàn tác” trong thông báo của ứng dụng. Không tìm, sửa hay xóa được những gì đã có.'
+  '기록은 “DotMemo에 오늘 작업 정리해 줘”나 “구성도를 그려서 보고서로 정리해 줘”, 일정은 “내일 2시 회의 넣어 줘”나 “4일부터 사흘 부산 출장”, 할 일은 “금요일까지 견적서 보내기, 할 일로 넣어 줘”, 일지는 “오늘 일지에 점검 결과 적어 줘”, 연차는 “다음 주 월요일 연차 넣어 줘”, 알림은 “회의 10분 전에 알려 줘”라고 합니다. 프로젝트, 태그, 상태, 중요도를 말하거나 그림과 파일을 붙여 달라고 해도 됩니다. 넣은 뒤 앱에 뜨는 알림에서 ‘실행 취소’를 누르면 되돌립니다.': {
+    en: 'For a note, say “Write up today’s work in DotMemo” or “Write a report with a system diagram”. For an event, “Add a meeting tomorrow at 2” or “Busan trip for three days from the 4th”. For a task, “Add a task: send the quote by Friday”. For the journal, “Put the inspection result in today’s journal”. For leave, “Add a day off next Monday”. For a reminder, “Remind me 10 minutes before the meeting”. You can also name a project, tags, a status or a priority, or ask to attach images and files. To take it back, click “Undo” in the message the app shows.',
+    ja: 'ノートは「DotMemoに今日の作業をまとめて」や「構成図を描いて報告書にまとめて」、予定は「明日2時の会議を入れて」や「4日から3日間、釜山出張」、タスクは「金曜までに見積書を送る、をタスクに入れて」、日誌は「今日の日誌に点検結果を書いて」、休暇は「来週の月曜に休暇を入れて」、通知は「会議の10分前に知らせて」と頼みます。プロジェクト、タグ、状態、重要度を伝えたり、画像やファイルを付けるよう頼んだりもできます。入れたあとアプリに出る通知で「元に戻す」を押すと取り消せます。',
+    'zh-Hans': '笔记可说“把今天的工作整理到 DotMemo”或“画出结构图并整理成报告”；日程可说“添加明天 2 点的会议”或“4 号起去釜山出差三天”；待办可说“添加待办：周五前发送报价单”；日志可说“把检查结果写进今天的日志”；年假可说“下周一添加年假”；提醒可说“会议前 10 分钟提醒我”。也可以说明项目、标签、状态和重要程度，或要求附上图片和文件。添加后，在应用显示的提示中点击“撤销”即可撤回。',
+    vi: 'Với ghi chú, hãy nói “Ghi lại việc hôm nay vào DotMemo” hoặc “Vẽ sơ đồ hệ thống và viết thành báo cáo”. Với lịch: “Thêm cuộc họp 2 giờ ngày mai” hoặc “Đi công tác Busan ba ngày từ mùng 4”. Với việc cần làm: “Thêm việc: gửi báo giá trước thứ Sáu”. Với nhật ký: “Ghi kết quả kiểm tra vào nhật ký hôm nay”. Với ngày phép: “Thêm ngày phép thứ Hai tuần sau”. Với nhắc nhở: “Nhắc tôi trước cuộc họp 10 phút”. Bạn cũng có thể nêu dự án, thẻ, trạng thái, mức ưu tiên, hoặc nhờ đính kèm ảnh và tệp. Để hoàn tác, bấm “Hoàn tác” trong thông báo của ứng dụng.'
   },
   '다른 앱에서 가져오기': { en: 'Import from other apps', ja: 'ほかのアプリから取り込む', 'zh-Hans': '从其他应用导入', vi: 'Nhập từ ứng dụng khác' },
   '설정의 ‘데이터’에서 ‘가져오기’를 열고 ‘다른 앱’을 고른 뒤 폴더나 파일을 고르거나 끌어 놓습니다. Obsidian과 Logseq는 쓰던 폴더를 그대로, Notion은 ‘Markdown 및 CSV’로 받은 ZIP을, Joplin은 JEX를, Evernote는 ENEX를 고릅니다. 링크, 그림과 첨부, 태그, 할 일의 기한이 함께 옵니다. 폴더의 이름대로 프로젝트를 나누거나 한 프로젝트에 모읍니다. 제목과 날짜가 같은 기록이 있으면 건너뛰고, 원본은 바꾸지 않습니다. 가져온 뒤 ‘가져온 기록 모두 휴지통으로’를 누르면 되돌립니다.': {

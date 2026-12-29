@@ -1,5 +1,6 @@
 /// <reference types="electron-vite/node" />
 /** 숨은 창에서 PDF·PNG·Mermaid를 만든다. 전용 세션이라 네트워크, 파일, 앱 데이터에 닿지 않는다. */
+import { type DrawKind, type Drawn, drawCode } from '../../../shared/draw-code'
 import { readFile } from 'node:fs/promises'
 import { BrowserWindow, type Session, session } from 'electron'
 import { guardSession } from '../../net-guard/session'
@@ -147,6 +148,10 @@ export class ExportWindows implements ExportHost {
   }
   async mermaid(code: string): Promise<ImageFile | null> {
     const r = await this.call<{ svg: string; width: number; height: number } | null>(MERMAID, code, `m${++this.seq}`)
+    return r && { mime: 'image/svg+xml', data: Buffer.from(r.svg), width: r.width, height: r.height }
+  }
+  async draw(kind: DrawKind, code: string): Promise<ImageFile | null> {
+    const r = await this.call<Drawn | null>(drawCode.toString(), kind, code, PNG_WIDTH)
     return r && { mime: 'image/svg+xml', data: Buffer.from(r.svg), width: r.width, height: r.height }
   }
   toPng = async (mime: string, data: Buffer): Promise<Raster | null> => {

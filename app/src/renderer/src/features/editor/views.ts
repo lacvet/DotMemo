@@ -13,7 +13,8 @@ import type { Entry } from '../../../../shared/types'
 import { setChecked } from './commands'
 import { baseName } from './engine/attachments'
 import { CALLOUTS } from './engine'
-import { isRemote, languageLabel, languageOf, renderDiagram, renderMath, resolveRef, sanitize } from './render'
+import { type DrawKind, drawKind, styled } from '../../../../shared/draw-code'
+import { isRemote, languageLabel, languageOf, renderDiagram, renderMath, renderPicture, resolveRef, sanitize } from './render'
 import type { Anchor, Popup, UiStore } from './ui'
 import { tr } from '../../../../shared/i18n'
 
@@ -164,7 +165,7 @@ export function nodeViews(ctx: Ctx): Record<string, NodeViewConstructor> {
     let timer = 0
     const kind = (): string => {
       const l = languageOf(cur.attrs['info'] as string)
-      return l === 'mermaid' ? 'mermaid' : l === 'math' || l === 'latex' ? 'math' : ''
+      return l === 'mermaid' ? 'mermaid' : l === 'math' || l === 'latex' ? 'math' : (drawKind(l, cur.textContent) ?? '')
     }
     const draw = (): void => {
       clearTimeout(timer)
@@ -172,7 +173,9 @@ export function nodeViews(ctx: Ctx): Record<string, NodeViewConstructor> {
       dom.dataset['preview'] = k
       if (!k) return
       const theme = document.documentElement.dataset['theme'] ?? ''
-      const key = `${k}:${theme}:${cur.textContent}`
+      // 처음 그릴 때 이 상자는 아직 화면에 붙지 않아 글꼴을 모른다. 본문의 것을 쓴다
+      const font = k === 'mermaid' ? getComputedStyle(view.dom).fontFamily || getComputedStyle(document.body).fontFamily : ''
+      const key = `${k}:${theme}:${font}:${cur.textContent}`
       if (key === drawn) return
       drawn = key
       const src = cur.textContent
@@ -181,10 +184,12 @@ export function nodeViews(ctx: Ctx): Record<string, NodeViewConstructor> {
         preview.replaceChildren(tr('다이어그램 코드를 입력하세요'))
         return
       }
-      renderDiagram(src).then(
-        (svg) => {
+      const work = k === 'mermaid' ? renderDiagram(src, font) : renderPicture(k as DrawKind, src)
+      work.then(
+        (made) => {
           if (drawn !== key) return
-          preview.innerHTML = svg
+          if (typeof made === 'string') preview.innerHTML = made
+          else preview.replaceChildren(made ?? tr('화면에 보이지 않는 HTML'))
           delete preview.dataset['error']
         },
         (e: unknown) => {
@@ -277,7 +282,14 @@ export function nodeViews(ctx: Ctx): Record<string, NodeViewConstructor> {
     const dom = h('div', { class: 'raw', 'data-kind': kind }, bar, preview, pre)
     const paint = (): void => {
       if (kind !== 'html') return
-      const body = sanitize(cur.textContent)
+      const src = cur.textContent
+      if (styled(src)) {
+        const show = (made: Node): void => { if (cur.textContent === src) preview.replaceChildren(made) }
+        const none = (text: string): Node => h('span', { class: 'none' }, text)
+        renderPicture('html', src).then((made) => show(made ?? none(tr('화면에 보이지 않는 HTML'))), (e: unknown) => show(none(e instanceof Error ? e.message : String(e))))
+        return
+      }
+      const body = sanitize(src)
       const visible = (body.textContent ?? '').trim() || body.querySelector('hr,img,table')
       preview.replaceChildren(visible ? body : h('span', { class: 'none' }, tr('화면에 보이지 않는 HTML')))
     }

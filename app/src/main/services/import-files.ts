@@ -180,10 +180,7 @@ async function importOne(core: Core, path: string, projectId: string | null, rep
   if (!['.md', '.markdown', '.txt', '.csv', '.tsv'].includes(ext)) throw new Error(tr('지원하지 않는 형식입니다. MD, TXT, CSV만 가져올 수 있습니다.'))
   await checkText(path)
   const text = decodeText(await readFile(path))
-  const root = await realpath(dirname(path))
-  // 프로젝트별 폴더로 내보낸 ZIP은 첨부가 한 단계 위에 있다. 그 폴더만 예외로 허용한다.
-  const shared = join(root, '..', 'attachments')
-  const find = (dest: string): Promise<string | null> => locate(dest, root, shared)
+  const find = await finderFor(path)
   if (given) return saveNote(core, { ...given, from: basename(path), find }, report, made, reuse)
   const parsed = ext === '.md' || ext === '.markdown' ? readFrontMatter(text) : { meta: {} as FrontMatter, body: text }
   const { meta } = parsed
@@ -215,6 +212,13 @@ async function importOne(core: Core, path: string, projectId: string | null, rep
     from: basename(path), title, body, entryDate, start: meta.start, end: meta.end, until: meta.until, projectId, project: meta.project, tags: meta.tags, isPinned: meta.pinned, isFavorite: meta.favorite,
     created: isoTime(meta.created), updated: isoTime(meta.updated), extra: keepOriginal ? [path] : [], find
   }, report, made, reuse)
+}
+/** 문서가 가리키는 파일을 그 문서의 폴더 안에서만 찾는다. only면 아래의 예외도 두지 않는다 */
+export async function finderFor(path: string, only = false): Promise<(dest: string) => Promise<string | null>> {
+  const root = await realpath(dirname(path))
+  // 프로젝트별 폴더로 내보낸 ZIP은 첨부가 한 단계 위에 있다. 그 폴더만 예외로 허용한다.
+  const shared = only ? root : join(root, '..', 'attachments')
+  return (dest) => locate(dest, root, shared)
 }
 async function locate(dest: string, root: string, shared: string): Promise<string | null> {
   const names = new Set<string>()

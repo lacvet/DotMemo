@@ -6,7 +6,7 @@
 import { type Msg, trLater } from '../i18n'
 import type { CommandDef } from '../commands'
 import type { ToolAlone } from './alone'
-import { CAPTURE_API, type CaptureApi } from './capture'
+import { CAPTURE_API, CAPTURE_READY, CAPTURE_SLOW, type CaptureApi } from './capture'
 import { CLIPS_API, CLIPS_KEY, CLIPS_ON, CLIPS_PERIOD, CLIPS_SEP, type ClipsApi, DEFAULT_PERIOD, CLIPS_PICTURES, CLIPS_MOBILE } from './clips'
 import { PAINT_API, type PaintApi } from './paint'
 import { OPEN_RECORD, RECORD_API, RECORD_WHEN_LOCKED, type RecordApi } from './record'
@@ -99,7 +99,7 @@ export const TOOL_TABLE: Table = {
       { setting: 'v5_tool_capture_key', name: trLater('화면 캡처'), note: trLater('다른 앱을 쓰는 중에도 화면 캡처의 도구 막대를 엽니다.'), command: 'capture' },
       { setting: 'v5_tool_capture_text_key', name: trLater('화면 글자 복사'), note: trLater('다른 앱을 쓰는 중에도 고른 자리의 글자를 읽어 복사합니다.'), command: 'capture_text' }
     ],
-    settings: { v5_tool_capture_key: 'Ctrl+Alt+X', v5_tool_capture_text_key: '', v5_tool_capture_plan: '' },
+    settings: { v5_tool_capture_key: 'Ctrl+Alt+X', v5_tool_capture_text_key: '', v5_tool_capture_plan: '', [CAPTURE_READY]: 'auto', [CAPTURE_SLOW]: '' },
     ready: { setting: 'v5_tool_capture_key', call: 'prepare' },
     alone: { command: 'capture', saves: 'pictures' }
   },

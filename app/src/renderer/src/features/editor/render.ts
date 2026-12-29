@@ -1,6 +1,7 @@
 /** 본문을 화면에 그리는 데 쓰는 무거운 부품. 처음 필요할 때 불러온다. */
 import type Katex from 'katex'
 import type { Mermaid } from 'mermaid'
+import { type DrawKind, drawCode } from '../../../../shared/draw-code'
 import { api } from '../../lib/api'
 import { type Msg, same, tr, trLater } from '../../../../shared/i18n'
 
@@ -21,17 +22,41 @@ export async function renderMath(el: HTMLElement, tex: string, display: boolean)
 let mermaid: Promise<Mermaid> | undefined
 let seq = 0
 let turn: Promise<unknown> = Promise.resolve()
-/** 한 번에 하나씩 그린다. 테마가 바뀌면 다시 불러야 한다 */
-export function renderDiagram(code: string): Promise<string> {
+/** 넓은 그림을 본문 폭에 맞춰 줄일 때 이보다 작게는 줄이지 않는다. 넘치면 옆으로 민다 */
+const LEAST = 0.8
+/**
+ * 한 번에 하나씩 그린다. 테마나 글꼴이 바뀌면 다시 불러야 한다.
+ * font: 보일 자리의 글꼴 이름(계산된 값). Mermaid가 이 이름으로 글자를 재어 상자를 정한다. 'inherit'처럼 재지 못하는 이름이면 10px로 재어 상자가 글보다 작아진다
+ */
+export function renderDiagram(code: string, font: string): Promise<string> {
   mermaid ??= import('mermaid').then((m) => m.default)
   const job = turn.then(async () => {
     const m = await mermaid!
     const dark = getComputedStyle(document.documentElement).colorScheme === 'dark'
-    m.initialize({ startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'default', fontFamily: 'inherit', suppressErrorRendering: true })
-    return (await m.render(`snotion-mermaid-${++seq}`, code)).svg
+    m.initialize({ startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'default', fontFamily: font, suppressErrorRendering: true })
+    // 글꼴을 다 읽기 전에 재면 다른 글꼴의 너비가 나온다
+    await Promise.all(['', 'bold '].map((w) => document.fonts.load(`${w}14px ${font}`, code).catch(() => [])))
+    const { svg } = await m.render(`snotion-mermaid-${++seq}`, code)
+    const wide = Number(/\bviewBox="[-\d.]+ [-\d.]+ ([\d.]+)/.exec(svg)?.[1])
+    return wide ? svg.replace(/style="/, `style="min-width:${Math.round(wide * LEAST)}px;`) : svg
   })
   turn = job.catch(() => {})
   return job
+}
+
+/** 본문 폭과 비슷한 종이의 너비 */
+const PAGE = 760
+/** SVG나 HTML 코드를 그림으로 그린다. 보일 것이 없으면 null */
+export async function renderPicture(kind: DrawKind, code: string): Promise<HTMLImageElement | null> {
+  const made = await drawCode(kind, code, PAGE)
+  if (!made) return null
+  const img = new Image(Math.round(made.width), Math.round(made.height))
+  img.className = 'drawn'
+  img.alt = kind === 'svg' ? 'SVG' : 'HTML'
+  img.style.minWidth = `${Math.round(Math.min(made.width, made.width * LEAST))}px`
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(made.svg)}`
+  await img.decode().catch(() => { throw new Error(tr('SVG나 HTML의 문법을 확인하세요.')) })
+  return img
 }
 
 // ── 코드 색 ──
@@ -40,7 +65,7 @@ export const LANGUAGES: readonly [string, Msg][] = [
   ['', trLater('일반 텍스트')], ['bash', same('Bash')], ['c', same('C')], ['cpp', same('C++')], ['csharp', same('C#')], ['css', same('CSS')], ['diff', same('Diff')], ['go', same('Go')], ['graphql', same('GraphQL')],
   ['html', same('HTML')], ['ini', same('INI / TOML')], ['java', same('Java')], ['javascript', same('JavaScript')], ['json', same('JSON')], ['kotlin', same('Kotlin')], ['lua', same('Lua')], ['makefile', same('Makefile')],
   ['markdown', same('Markdown')], ['math', trLater('수식 (LaTeX)')], ['mermaid', trLater('Mermaid 다이어그램')], ['objectivec', same('Objective-C')], ['perl', same('Perl')], ['php', same('PHP')], ['python', same('Python')], ['r', same('R')],
-  ['ruby', same('Ruby')], ['rust', same('Rust')], ['scss', same('SCSS')], ['shell', same('Shell')], ['sql', same('SQL')], ['swift', same('Swift')], ['typescript', same('TypeScript')], ['vbnet', same('VB.NET')], ['xml', same('XML')], ['yaml', same('YAML')]
+  ['ruby', same('Ruby')], ['rust', same('Rust')], ['scss', same('SCSS')], ['shell', same('Shell')], ['sql', same('SQL')], ['svg', same('SVG')], ['swift', same('Swift')], ['typescript', same('TypeScript')], ['vbnet', same('VB.NET')], ['xml', same('XML')], ['yaml', same('YAML')]
 ]
 export const languageOf = (info: string): string => /^[^\s{,]*/.exec(info)![0].toLowerCase()
 export const languageLabel = (info: string): string => {

@@ -11,6 +11,35 @@ A released version is never changed. If one has to be withdrawn, it stays in thi
 
 ## [Unreleased]
 
+## [1.6.0]
+
+### Added
+
+- A tone setting for AI writing: follow the source, formal, friendly, plain or short report phrases. It applies to summaries, reports, polishing and answers from your AI server, and to the guides installed for Claude Code and Codex.
+- Notes added by Claude Code or Codex get tags you already use when none are given, and up to three clearly related notes are linked at the end. This runs on your computer and can be turned off.
+- The tag box shows the tags that fit the note first.
+
+### Changed
+
+- Projects and tags written slightly differently are matched to existing ones. A project that does not exist is reported back to the AI tool instead of being created silently.
+- Finding a note by title also accepts different spacing and word order.
+
+### Fixed
+
+- Notes added by an AI tool could get a date as their title when the file header was written a little differently or the title was only a date.
+
+## [1.5.0]
+
+### Added
+
+- Claude Code and Codex can find an existing note or event by title, date or words and change it or add to it. The app asks for permission the first time, tells you whenever something is read or changed, keeps the earlier text in the version history, and undoes a change from the message. Notes with one of your “Tags never sent” are never handed over, and nothing can be deleted.
+- SVG and styled HTML in a code block show as a picture, on screen and in PDF, Word and HTML exports. Scripts never run and nothing is loaded from outside.
+- On a PC where the capture window opens slowly, the window is kept ready so the first capture appears at once. A setting turns this always on or off.
+
+### Fixed
+
+- Boxes in Mermaid diagrams were too small for their text. Wide diagrams now stay readable and scroll sideways.
+
 ## [1.4.0]
 
 ### Added
@@ -75,6 +104,22 @@ The first public release. Before this, the app was called S-Notion and used the 
 ---
 
 ## 한국어
+
+### 1.6.0
+
+- **더한 것:** 설정 → AI에서 AI가 쓰는 말투를 고릅니다(원래 글을 따름, 합니다체, 해요체, 한다체, 개조식). AI 서버의 요약, 보고서, 글 다듬기, 답과 Claude Code·Codex의 안내에 모두 씁니다.
+- **더한 것:** Claude Code와 Codex가 태그 없이 넣은 기록에는 이미 쓰는 태그를 붙이고, 분명히 연관된 기록을 세 건까지 끝에 잇습니다. 이 컴퓨터 안에서 하며 끌 수 있습니다.
+- **더한 것:** 태그 창이 그 글에 맞는 태그를 먼저 보입니다.
+- **바뀐 것:** 조금 다르게 적은 프로젝트와 태그를 있는 것에 맞춥니다. 없는 프로젝트는 말없이 만들지 않고 AI 도구에 알립니다.
+- **바뀐 것:** 제목으로 찾을 때 띄어쓰기와 낱말의 차례가 달라도 찾습니다.
+- **고친 것:** AI 도구가 머리글을 조금 다르게 적거나 제목에 날짜만 적으면 기록의 제목이 날짜가 되던 것.
+
+### 1.5.0
+
+- **더한 것:** Claude Code와 Codex가 이미 있는 기록과 일정을 제목, 날짜, 글로 찾아 고치거나 덧붙입니다. 처음에 앱이 허락을 받고, 읽거나 고칠 때마다 알리며, 고치기 전의 글은 버전 기록에 남기고, 알림에서 되돌립니다. 보내지 않을 태그가 붙은 기록은 넘기지 않고, 지우기는 하지 못합니다.
+- **더한 것:** 코드 블록의 SVG와 모양을 정한 HTML이 화면과 내보낸 PDF, Word, HTML에서 그림으로 보입니다. 스크립트는 돌지 않고 바깥 것을 불러오지 않습니다.
+- **더한 것:** 캡처 창이 느리게 뜨는 PC에서는 창을 미리 준비해 첫 캡처도 바로 뜹니다. 설정에서 늘 켜거나 끕니다.
+- **고친 것:** Mermaid 구성도의 상자가 글보다 작던 것. 넓은 구성도는 읽을 수 있는 크기로 두고 옆으로 밀어 봅니다.
 
 ### 1.4.0
 

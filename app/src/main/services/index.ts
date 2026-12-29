@@ -54,6 +54,8 @@ export interface Services {
   syncing(): boolean
   /** 첨부 읽기가 알아야 하는 창, 전원, 메모리, 그림을 읽는 화면 */
   filesHost(host: FilesHost): void
+  /** 회사 정책이 AI를 껐으면 까닭을 주는 것 */
+  aiRule(fn: () => string | null): void
   /** 찍은 그림의 글자를 읽는다. 어디에도 적지 않는다 */
   readPicture: LazyFileSearch['readPicture']
   /** 첫 창이 떴다. 이때부터 첨부 읽기를 돌린다 */
@@ -72,6 +74,7 @@ export function installServices(core: Core, host: ServiceHost): Services {
   const backup = new BackupService(core, runner, { appVersion: app.getVersion(), progress, computer, statusFile: join(app.getPath('userData'), STATUS_FILE), statusChanged: (s) => host.broadcast('backup:changed', s), onError: logError })
   let beforeLock = async (_locking: boolean): Promise<unknown> => null
   let unlocked = (): void => {}
+  let aiRule = (): string | null => null
   const lock = new LockService(core.paths, (s) => {
     if (s.unlocked) unlocked()
     host.broadcast('lock:changed', s)
@@ -211,8 +214,9 @@ export function installServices(core: Core, host: ServiceHost): Services {
       },
       async openFile(path) {
         const { openDocument } = await import('./order-file')
-        return openDocument(core, path)
+        return openDocument(core, path, () => aiRule())
       },
+      undoEdit: async (undo) => (await import('./order-edit')).undoEdit(core, undo),
       saveMarkdownAs(markdown, format, name) {
         return exporter.saveMarkdownAs(markdown, format, name, this.event.sender)
       },
@@ -261,6 +265,7 @@ export function installServices(core: Core, host: ServiceHost): Services {
       }
     },
     links: { related: (id, limit) => related(core, id, limit) },
+    tags: { guess: async (id, sure) => (await import('./order-fit')).guessFor(core, String(id), sure === true) },
     search: {
       files: async (q) => (await find()).files(q),
       filePlaces: async (id, text) => (await find()).filePlaces(id, text),
@@ -314,6 +319,7 @@ export function installServices(core: Core, host: ServiceHost): Services {
     dataChanged: (scope) => { checkpoint.poke(); files.changed(scope) },
     syncing: () => sync.on,
     filesHost: (at) => files.use(at),
+    aiRule: (fn) => { aiRule = fn },
     readPicture: (png, stopped) => files.readPicture(png, stopped),
     watchFiles: () => files.watch(),
     async shutdown() {

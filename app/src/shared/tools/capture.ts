@@ -64,6 +64,10 @@ export interface Roll {
 /** 캡처 속도를 잰 값의 이름. .ahead는 창을 미리 만들어 둔 때 */
 export type SpeedName = 'grab.sources' | 'grab.copy' | 'cover.window' | 'cover.shown' | 'cover.shown.ahead' | 'step.saved'
 /** 숫자와 운영체제, 모니터의 크기와 배율만 담는다 */
+/** 덮는 창을 늘 만들어 둘지: auto(창이 느리게 뜬 적이 있는 PC만) · on · off */
+export const CAPTURE_READY = 'v5_tool_capture_ready'
+/** 이 PC에서 창이 느리게 뜬 적이 있다 */
+export const CAPTURE_SLOW = 'v5_tool_capture_slow'
 export interface SpeedReport {
   os: string
   monitors: { width: number; height: number; scale: number }[]

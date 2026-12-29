@@ -10,6 +10,9 @@ export const DEFAULT_SETTINGS = {
   // ── AI (shared/ai.ts). 서버의 주소와 키는 컴퓨터마다 달라 설정이 아니라 따로 둔다 ──
   v5_ai_skip_tags: '',
   v5_ai_prompts: '[]',
+  v5_ai_agent_edit: 'false',
+  v5_ai_links: 'true',
+  v5_ai_tone: 'keep',
   // ── 구버전과 공유 ──
   theme: 'SystemAuto',
   font_size: '14',

@@ -10,6 +10,7 @@ import { mkdir, readFile, realpath, rename, rm, rmdir, stat, writeFile } from 'n
 import { dirname, join } from 'node:path'
 import { tr } from '../../../shared/i18n'
 import type { AgentId, AgentState, GuideStatus, Refreshed } from '../../../shared/agent-guide'
+import type { AiTone } from '../../../shared/ai-tone'
 import { body, copied, OLD_SKILL, ours, type Place, placed, SKILL, skill, untouched } from './text'
 
 const [START, END] = ['<!-- dotmemo:start -->', '<!-- dotmemo:end -->']
@@ -65,10 +66,15 @@ export interface AgentHost {
   home: string
   env: NodeJS.ProcessEnv
   place: Place
+  /** 설정에서 고른 말투 */
+  tone?: () => AiTone
 }
 
 export class AgentGuide {
   constructor(private host: AgentHost) {}
+  private skill(): string {
+    return skill(this.host.place, this.host.tone?.())
+  }
 
   private get claude(): string { return this.host.env['CLAUDE_CONFIG_DIR'] || join(this.host.home, '.claude') }
   private get codex(): string { return this.host.env['CODEX_HOME'] || join(this.host.home, '.codex') }
@@ -98,7 +104,7 @@ export class AgentGuide {
     const now = await peek(file)
     const files = [file]
     const before = await this.before(id)
-    let status: GuideStatus = now === null ? 'none' : !ours(now) ? 'other' : now === skill(this.host.place) ? 'ready' : 'old'
+    let status: GuideStatus = now === null ? 'none' : !ours(now) ? 'other' : now === this.skill() ? 'ready' : 'old'
     if (id === 'codex') {
       const orders = await this.orders()
       files.push(orders)
@@ -122,7 +128,7 @@ export class AgentGuide {
     if (orders && Buffer.byteLength(next) > MOST) throw new Error(tr('{path}가 32KB를 넘어 Codex가 끝까지 읽지 않습니다. 줄인 뒤에 다시 하세요.', { path: orders }))
     const now = await peek(file)
     if (now !== null && !untouched(now)) await aside(file)
-    await write(file, skill(this.host.place))
+    await write(file, this.skill())
     if (orders) await write(orders, next)
     await this.clear(id)
     return this.state()
@@ -151,7 +157,7 @@ export class AgentGuide {
       const hand = id === 'codex' ? await peek(this.byHand) : null
       if ((old && !old.mine) || (now !== null && !untouched(now)) || (hand !== null && !copied(hand))) continue
       const at = now === null ? null : placed(now)
-      if (!old && at?.app && at.app !== this.host.place.app && at.rest === placed(skill(this.host.place)).rest && existsSync(at.app)) continue
+      if (!old && at?.app && at.app !== this.host.place.app && at.rest === placed(this.skill()).rest && existsSync(at.app)) continue
       try {
         await this.install(id)
         out.updated.push(id)
@@ -185,6 +191,6 @@ export class AgentGuide {
   }
 
   text(): string {
-    return body(this.host.place)
+    return body(this.host.place, this.host.tone?.())
   }
 }

@@ -1,4 +1,5 @@
 /** ‘AI로 정리’ 창: 무엇을 어디로 보내는지 보이고 → 시킬 일을 고르고 → 답을 보고 → 넣는다. 누르기 전에는 보내지도, 기록을 고치지도 않는다 */
+import { AI_LINKS } from '../../../../shared/agent-guide'
 import { CheckCheck, FileText, Languages, ListTodo, type LucideIcon, Mic, Send, SquarePen, Table, Tag, X } from 'lucide-react'
 import { type ReactElement, type ReactNode, useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -188,7 +189,11 @@ export async function copyMd(md: string): Promise<void> {
   await api.clipboard.writeMarkdown(md)
   toast(tr('복사했습니다.'))
 }
-export async function newEntry(title: string, content: string, projectId?: string | null): Promise<void> {
-  const e = await api.entries.create({ title, content, projectId })
+/** from은 바탕이 된 기록. 새 기록의 끝에 링크로 잇고, 이미 쓰는 태그 가운데 분명한 것을 붙인다 */
+export async function newEntry(title: string, content: string, from?: { title: string; projectId: string | null } | null): Promise<void> {
+  const link = from?.title.trim() && !/[[\]|#^]/.test(from.title) && (await api.settings.all())[AI_LINKS] !== 'false' ? `\n\n${tr('이어진 기록: {links}', { links: `[[${from.title.trim()}]]` })}\n` : ''
+  const e = await api.entries.create({ title, content: link ? content.trimEnd() + link : content, projectId: from?.projectId })
+  const tags = await api.tags.guess(e.id, true)
+  if (tags.length) await api.entries.update(e.id, { tags })
   useUi.getState().openEntry(e.id)
 }

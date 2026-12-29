@@ -61,7 +61,7 @@
 - Optional AI: summarize, extract tasks, polish, make tables, translate
 - **AI**: Write "meeting Tuesday 3 pm, business trip Thursday for three days", or capture a picture of a schedule, and get event and task cards to confirm. Text is read from pictures on your computer; the picture itself is not sent
 - **AI**: Ask your notes and keep asking; draft meeting minutes from a transcript, and a summary of your day or week
-- **AI**: Let Claude Code or Codex on your computer add notes, events, tasks, journal lines and days off, or write a report with diagrams. Add the guide in **Settings → AI**
+- **AI**: Let Claude Code or Codex on your computer add notes, events, tasks, journal lines and days off, find and edit an existing note, or write a report with diagrams, in the tone you choose. Projects, tags and related notes are matched to what you already have. Add the guide in **Settings → AI**
 - Import from and export to Obsidian, Notion, Logseq, Joplin and Evernote formats
 - Export to Markdown, PDF, Word, HTML, PNG, text, CSV and Excel; import Excel/CSV tables
 

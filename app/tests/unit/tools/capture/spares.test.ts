@@ -17,8 +17,9 @@ afterEach(() => { vi.useRealTimers() })
 const monitor = (id: string, x: number): Monitor => ({ id, width: 100, height: 60, bounds: { x, y: 0, width: 100, height: 60 }, workArea: { x, y: 0, width: 100, height: 60 } })
 type Win = ReturnType<typeof windowOf> & { options: { aside?: true }; asked?: Promise<unknown> }
 
-function rig(o: { ahead?: boolean; key?: string } = {}) {
+function rig(o: { ahead?: boolean; key?: string; ready?: string; slow?: boolean } = {}) {
   const state = { monitors: [monitor('a', 0), monitor('b', 100)], key: o.key, locked: false, off: false }
+  const kept: Record<string, string> = { ...(o.ready && { v5_tool_capture_ready: o.ready }), ...(o.slow && { v5_tool_capture_slow: 'true' }) }
   const made: Win[] = []
   const watched: unknown[] = []
   const hooks: { lock?: (now: boolean) => unknown; settings?: () => void } = {}
@@ -30,7 +31,7 @@ function rig(o: { ahead?: boolean; key?: string } = {}) {
     })
   }
   const host = {
-    core: { settings: { get: (k: string, d?: string) => (k === 'v5_tool_capture_key' ? (state.key ?? d) : d), setMany() {} } },
+    core: { settings: { get: (k: string, d?: string) => (k === 'v5_tool_capture_key' ? (state.key ?? d) : (kept[k] ?? d)), setMany: (v: Record<string, string>) => void Object.assign(kept, v) } },
     isLocked: () => state.locked, isQuitting: () => false, isOff: () => state.off, onQuit() {},
     onLock: (f: (now: boolean) => unknown) => { hooks.lock = f }, onSettings: (f: () => void) => { hooks.settings = f },
     hideWindows: () => null, showMain() {},
@@ -53,7 +54,7 @@ function rig(o: { ahead?: boolean; key?: string } = {}) {
     void service.start('palette', 'key', false)
     await vi.advanceTimersByTimeAsync(0)
   }
-  return { service, state, made, watched, hooks, prepare, start, read: () => read() }
+  return { service, state, kept, made, watched, hooks, prepare, start, read: () => read() }
 }
 const alive = (list: Win[]): number => list.filter((w) => !w.gone).length
 
@@ -143,4 +144,46 @@ it('마지막으로 찍은 뒤 10분이 지나면 없애고, 설정이 바뀌어
   r.hooks.settings!()
   await vi.advanceTimersByTimeAsync(3000)
   expect(alive(r.made)).toBe(0)
+})
+
+it('느린 PC거나 늘 켜기로 두면 찍지 않아도 만들어 두고, 10분이 지나도 없애지 않는다', async () => {
+  for (const o of [{ slow: true }, { ready: 'on' }]) {
+    const r = rig(o)
+    r.service.prepare()
+    await vi.advanceTimersByTimeAsync(3000)
+    expect(alive(r.made)).toBe(2)
+    await r.prepare()
+    await vi.advanceTimersByTimeAsync(KEEP * 3)
+    expect(alive(r.made)).toBe(2)
+    // 잠그면 없애고, 풀어서 다시 부르면 만든다(platform의 getReady)
+    r.state.locked = true
+    r.hooks.lock!(true)
+    expect(alive(r.made)).toBe(0)
+    r.state.locked = false
+    r.service.prepare()
+    await vi.advanceTimersByTimeAsync(3000)
+    expect(alive(r.made)).toBe(2)
+    // 끄면 바로 없앤다
+    r.kept['v5_tool_capture_ready'] = 'off'
+    r.hooks.settings!()
+    await vi.advanceTimersByTimeAsync(3000)
+    expect(alive(r.made)).toBe(0)
+  }
+})
+it('끄기로 두면 느린 PC에서도 찍은 뒤 10분만 둔다', async () => {
+  const r = rig({ slow: true, ready: 'off' })
+  r.service.prepare()
+  await vi.advanceTimersByTimeAsync(3000)
+  expect(r.made).toEqual([])
+  await r.prepare()
+  expect(alive(r.made)).toBe(2)
+  await vi.advanceTimersByTimeAsync(KEEP)
+  expect(alive(r.made)).toBe(0)
+})
+it('새 창이 0.5초를 넘겨 뜨면 느린 PC로 적고, 빠르면 적지 않는다', () => {
+  const r = rig()
+  r.service['opened'](320)
+  expect(r.kept['v5_tool_capture_slow']).toBeUndefined()
+  r.service['opened'](900)
+  expect(r.kept['v5_tool_capture_slow']).toBe('true')
 })

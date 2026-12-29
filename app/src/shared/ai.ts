@@ -63,6 +63,8 @@ export interface AiResult {
   turns: number
   /** 원문에 있었는데 답에서 빠진 링크와 그림 */
   lost: string[]
+  /** 고른 말투와 다르게 끝난 문장의 수 */
+  off?: number
   tasks?: AiTask[]
   /** 회의록: 근거 시각을 받아쓴 글에서 확인하지 못한 줄의 수 */
   unsure?: number

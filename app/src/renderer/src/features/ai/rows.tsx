@@ -2,7 +2,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { type FormEvent, type ReactElement, type ReactNode, useEffect, useState } from 'react'
 import { addressRule, type AiModel, type AiState, readAddress, readPrompts } from '../../../../shared/ai'
-import { AGENT_NAME as TOOL, AGENT_SKILL, type AgentId, type AgentState, type GuideStatus } from '../../../../shared/agent-guide'
+import { AGENT_EDIT, AGENT_NAME as TOOL, AGENT_SKILL, type AgentId, type AgentState, type GuideStatus } from '../../../../shared/agent-guide'
 import { type Msg, tr, trLater } from '../../../../shared/i18n'
 import { num } from '../../../../shared/i18n/dates'
 import { api } from '../../lib/api'
@@ -11,6 +11,7 @@ import { useCompany, useSettings } from '../../lib/queries'
 import { toast, toastError } from '../../lib/toast'
 import { Button, confirm, Field, Input, Select, Switch } from '../../ui'
 import { ServerCheck } from './ServerCheck'
+import { Links, Tone } from './tone'
 import s from './ai.module.css'
 
 export interface AiRowView { label: string; desc?: string; words?: Msg; control?: ReactNode; block?: ReactNode; spot?: string; head?: string }
@@ -150,13 +151,18 @@ const SAYS: readonly (readonly [Msg, Msg])[] = [
   [trLater('“오늘 일지에 점검 결과 적어 줘”'), trLater('그날 일지의 끝에 덧붙입니다')],
   [trLater('“다음 주 월요일 연차 넣어 줘”'), trLater('연차와 반차. 쉬는 날은 뺍니다')],
   [trLater('“회의 10분 전에 알려 줘”'), trLater('이 컴퓨터에 뜨는 알림')],
-  [trLater('“이 캡처도 같이 붙여 줘”'), trLater('기록에 그림과 파일 붙이기')]
+  [trLater('“이 캡처도 같이 붙여 줘”'), trLater('기록에 그림과 파일 붙이기')],
+  [trLater('“어제 회의 기록에 결정한 것 덧붙여 줘”, “제목이 점검 보고인 글을 표로 고쳐 줘”'), trLater('있는 기록과 일정을 제목이나 날짜로 찾아 고치기. 처음에 앱이 한 번 묻습니다')]
 ]
+function Edits(): ReactElement {
+  const on = useSettings()[AGENT_EDIT] === 'true'
+  return <Switch label={tr('AI 도구가 있는 기록을 찾고 고치기')} checked={on} onChange={(v) => void saveSetting(AGENT_EDIT, String(v)).catch(toastError)} />
+}
 function Says(): ReactElement {
   return (
     <div className={s.server}>
       <dl className={s.says}>{SAYS.map(([say, does]) => <div key={tr(say)}><dt>{tr(say)}</dt><dd>{tr(does)}</dd></div>)}</dl>
-      <p className={s.muted}>{tr('이미 있는 것을 찾거나 고치거나 지우지는 못합니다. 넣은 것은 앱의 알림에서 바로 되돌릴 수 있습니다.')}</p>
+      <p className={s.muted}>{tr('지우지는 못합니다. 넣거나 고친 것은 앱의 알림에서 바로 되돌릴 수 있습니다.')}</p>
     </div>
   )
 }
@@ -168,6 +174,10 @@ export function aiRows(): AiRowView[] {
       desc: tr('회사에 있는 vLLM 서버를 이으면 요약, 할 일 뽑기, 글 다듬기, 기록에 묻기를 쓸 수 있습니다. 시킬 때만, 고른 글만 그 서버로 보냅니다. 다른 곳으로는 연결하지 않습니다.')
     },
     { label: tr('보내지 않을 태그'), desc: tr('이 태그가 붙은 기록은 AI로 보내지 않고, 기록에 묻기에서도 뺍니다. 쉼표로 나누어 적습니다.'), words: trLater('비공개 제외 개인정보'), control: <SkipTags /> },
+    {
+      label: tr('AI가 쓰는 말투'), words: trLater('말투 문체 어투 높임말 존댓말 반말 합니다 해요 개조식 윤문 다듬기 교정'), block: <Tone />,
+      desc: tr('요약, 보고서, 글 다듬기, 답과 Claude Code·Codex가 넣는 글에 모두 씁니다. 이미 쓴 글은 ‘AI로 정리’의 ‘글 다듬기’를 누르면 이 말투로 고칩니다.')
+    },
     { label: tr('저장한 지시'), words: trLater('프롬프트 명령'), block: <Prompts /> },
     {
       head: tr('이 컴퓨터의 AI 도구'), spot: 'agents', label: TOOL.claude, words: trLater('클로드 코드 안내 스킬 기록 일정 자동'), block: <Guide id="claude" />,
@@ -175,6 +185,14 @@ export function aiRows(): AiRowView[] {
     },
     { label: TOOL.codex, desc: tr('늘 읽는 지시 파일에는 안내를 가리키는 줄만 더하고, 적혀 있던 것은 그대로 둡니다.'), words: trLater('코덱스 안내 agents 기록 일정 자동'), block: <Guide id="codex" /> },
     { label: tr('이렇게 말하면 됩니다'), desc: tr('안내를 넣은 AI의 새 대화에서 씁니다. Claude Code에서는 /{skill}로도 부릅니다.', { skill: AGENT_SKILL }), words: trLater('할 수 있는 것 예시 스킬 dotmemo 일정 할 일 일지 연차 알림'), block: <Says /> },
+    {
+      label: tr('AI 도구가 있는 기록을 찾고 고치기'), words: trLater('클로드 코덱스 수정 편집 검색 허락 읽기'), control: <Edits />,
+      desc: tr('제목이나 날짜로 말하면 AI가 그 기록을 읽고 고칩니다. 읽은 글은 그 AI의 서버로 갈 수 있습니다. 읽거나 고칠 때마다 알리고, 고친 것은 알림에서 되돌립니다. 보내지 않을 태그가 붙은 기록은 넘기지 않고, 지우기는 하지 못합니다.')
+    },
+    {
+      label: tr('연관된 기록 잇기'), words: trLater('링크 관련 비슷한 이어진 연결 태그 자동'), control: <Links />,
+      desc: tr('AI가 새 기록을 넣으면 제목, 태그, 프로젝트가 비슷한 기록을 이 컴퓨터에서 찾아 끝에 링크로 잇습니다. 세 건까지, 분명할 때만 잇습니다.')
+    },
     {
       label: tr('다른 AI에 알려 주기'), desc: tr('같은 안내를 복사해 다른 AI의 지시에 붙여 넣습니다.'), words: trLater('안내 복사 cursor gemini copilot'),
       control: <Button onClick={() => void api.agentGuide.text().then((text) => api.clipboard.write({ text })).then(() => toast(tr('안내를 복사했습니다.'))).catch(toastError)}>{tr('안내 복사')}</Button>

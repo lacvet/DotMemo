@@ -55,3 +55,21 @@ test('설정에서 속도를 재면 숫자만 보이고, 덮는 창은 뜨지 �
   expect(report.measured['cover.shown.ahead']).toHaveLength(3)
   expect(await visible()).toBe(0)
 })
+
+test('늘 켜기로 두면 찍기 전에도 숨긴 채 준비되고, 첫 캡처가 그 창으로 뜬다', async () => {
+  await tool('cover', 0)
+  await page.evaluate(() => window.snotion.settings.set('v5_tool_capture_ready', 'on'))
+  const before = await tool('cover', 2)
+  for (const w of before) await w.waitForLoadState('load')
+  expect(await visible()).toBe(0)
+  await start('region')
+  const [w] = await covers()
+  expect(before).toContain(w)
+  await expect.poll(visible).toBe(2)
+  await w.keyboard.press('Escape').catch(() => {})
+  await tool('cover', 2)
+  await page.evaluate(() => window.snotion.settings.set('v5_tool_capture_ready', 'off'))
+  // 방금 찍었으므로 10분 동안은 끄기로 두어도 남는다
+  await tool('cover', 2)
+  expect(await visible()).toBe(0)
+})

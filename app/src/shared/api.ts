@@ -121,6 +121,8 @@ export interface SNotionApi extends ToolApis {
   }
   tags: {
     list(): Promise<T.Tag[]>
+    /** 이미 쓰는 태그 가운데 이 기록에 어울리는 것. sure면 묻지 않고 붙여도 될 만큼 분명한 것만 */
+    guess(entryId: string, sure?: boolean): Promise<string[]>
     update(id: string, patch: { name?: string; color?: string }): Promise<T.Tag>
     remove(id: string): Promise<void>
     merge(fromId: string, intoId: string): Promise<void>
@@ -364,6 +366,8 @@ export interface SNotionApi extends ToolApis {
     importFiles(paths: string[], projectId?: string | null): Promise<T.ImportReport>
     /** 문서 파일 하나를 기록으로 연다. 전에 가져온 파일이면 그 기록을 돌려준다. 원본 파일은 바꾸지 않는다 */
     openFile(path: string): Promise<T.OpenedFile>
+    /** AI 도구가 고친 기록을 되돌린다. 그 뒤에 더 고쳤으면 그대로 두고 false */
+    undoEdit(undo: T.EditUndo): Promise<boolean>
     /** 월간 보고서 등 임의 Markdown을 파일로 저장 */
     saveMarkdownAs(markdown: string, format: T.ExportFormat, suggestedName: string): Promise<string | null>
     /** 표 보기의 CSV를 파일로 저장. 취소 시 null */
@@ -413,7 +417,7 @@ export const API_SHAPE: Shape = {
   window: { minimize: true, toggleMaximize: true, close: true, setFullScreen: true, openEntry: true, openQuickCapture: true, closeQuickCapture: true, saveAll: true, print: true },
   entries: { journal: true, list: true, listPart: true, listMore: true, titles: true, get: true, findByTitle: true, suggest: true, hasVoice: true, voiceSize: true, keepPlace: true, create: true, update: true, updateMany: true, saveContent: true, duplicate: true, startMeeting: true, remove: true, restore: true, purge: true, emptyTrash: true, ensureToday: true, reorder: true, calendar: true, counts: true, merge: true, undoMerge: true },
   projects: { list: true, create: true, update: true, remove: true, undoRemove: true, reorder: true, undoMarks: true, checkName: true },
-  tags: { list: true, update: true, remove: true, merge: true, move: true },
+  tags: { list: true, guess: true, update: true, remove: true, merge: true, move: true },
   attachments: {
     list: true, listAll: true, addFiles: true, addBytes: true, resolve: true, text: true, open: true, reveal: true, shared: true, remove: true, undoRemove: true, trash: true,
     restoreTrash: true, removeTrash: true, image: true, replaceImage: true
@@ -444,7 +448,7 @@ export const API_SHAPE: Shape = {
   },
   agentGuide: { state: true, install: true, refresh: true, remove: true, text: true },
   google: GOOGLE_API,
-  exporter: { run: true, privacy: true, importFiles: true, openFile: true, saveMarkdownAs: true, saveCsv: true, saveXlsx: true },
+  exporter: { run: true, privacy: true, importFiles: true, openFile: true, undoEdit: true, saveMarkdownAs: true, saveCsv: true, saveXlsx: true },
   lock: { state: true, unlock: true, lockNow: true, enable: true, change: true, disable: true },
   sync: { state: true, inspect: true, enable: true, disable: true, runNow: true, removePeer: true },
   company: { state: true, blocked: true, check: true, facts: true, saveReport: true },

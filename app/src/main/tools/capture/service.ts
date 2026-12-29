@@ -3,7 +3,7 @@ import { basename } from 'node:path'
 import type { Streams, WebContents } from 'electron'
 import { type Finish, firstFinish, keepFinish, type ToolFrom } from '../../../shared/tools/alone'
 import {
-  type AfterShot, type Frozen, type Inbox, MAX_SHOTS, type Palette, type PanelView, type RawPicture, type Roll,
+  type AfterShot, CAPTURE_READY, CAPTURE_SLOW, type Frozen, type Inbox, MAX_SHOTS, type Palette, type PanelView, type RawPicture, type Roll,
   type ShotText, type Slot, type SpeedReport, type WindowItem
 } from '../../../shared/tools/capture'
 import { type Area, type Begin, type Choice, choiceOf, FIRST_PLAN, isMode, type Plan, planOf } from '../../../shared/tools/capture-modes'
@@ -51,6 +51,8 @@ const wait = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms)
 const PLAN = 'v5_tool_capture_plan'
 const FIRST = firstKey('capture')
 const SHORTCUT = 'v5_tool_capture_key'
+/** 새 창이 이보다 늦게 뜨면 느린 PC로 본다(ms). 개발용 맥에서는 첫 캡처도 0.4초 안이다 */
+const SLOW_FROM = 500
 /** 찍은 뒤 다음 창을 만들기까지. 작은 창이 뜨는 것과 겹치지 않게 한다 */
 const AGAIN = 1500
 /** 팔레트를 띄우지 않고 바로 찍는 것 */
@@ -96,7 +98,7 @@ export class CaptureService {
     this.panel = new Panel((x) => host.openWindow('panel', x), o.quiet, () => this.closed(), () => host.isQuitting())
     this.spares = o.ahead ? new Spares({
       make: (m) => coverWindow((x) => host.openWindow('cover', { ...x, aside: true }), m),
-      monitors: () => eye.monitors(), allowed: () => this.mayPrepare(), busy: () => !!this.job || this.meter.running
+      monitors: () => eye.monitors(), allowed: () => this.mayPrepare(), always: () => this.always(), busy: () => !!this.job || this.meter.running
     }) : null
     if (this.spares) {
       host.onSettings(this.prepare)
@@ -122,6 +124,17 @@ export class CaptureService {
     return !isLocked() && !isQuitting() && !isOff('capture') && !!core.settings.get(SHORTCUT, TOOL_TABLE.capture.settings[SHORTCUT]) && this.eye.granted()
   }
   prepare = (): void => this.spares?.sync()
+  /** 찍지 않는 동안에도 늘 만들어 둘지 */
+  private always(): boolean {
+    const { settings } = this.host.core
+    const how = settings.get(CAPTURE_READY, 'auto')
+    return how === 'on' || (how !== 'off' && settings.get(CAPTURE_SLOW, '') === 'true')
+  }
+  /** 새 창이 느리게 뜨는 PC면 적어 둔다. 다음부터는 앱을 켤 때 만들어 둔다 */
+  private readonly opened = (ms: number): void => {
+    const { settings } = this.host.core
+    if (ms >= SLOW_FROM && settings.get(CAPTURE_SLOW, '') !== 'true') settings.setMany({ [CAPTURE_SLOW]: 'true' })
+  }
 
   // ── 속도 재기 ──
   async measure(): Promise<SpeedReport> {
@@ -265,7 +278,7 @@ export class CaptureService {
     const monitors = this.eye.monitors()
     const covers = new Covers({
       open: (x) => this.host.openWindow('cover', x), quiet: this.o.quiet, limit: this.o.limit,
-      ready: (m) => this.spares?.take(m) ?? null, adopt: (win) => this.host.watchWindow(win)
+      ready: (m) => this.spares?.take(m) ?? null, opened: this.opened, adopt: (win) => this.host.watchWindow(win)
     }, monitors, cursor, signal, pressed)
     this.covers = covers
     try {

@@ -2,6 +2,17 @@ import type { TextTable } from '.'
 
 /** 캡처 속도 재기 */
 export default {
+  '캡처 창 미리 준비해 두기': { en: 'Keep the capture window ready', ja: 'キャプチャ画面を準備しておく', 'zh-Hans': '预先准备截图窗口', vi: 'Chuẩn bị sẵn cửa sổ chụp' },
+  '첫 캡처도 누르자마자 뜨게 합니다. 준비해 두는 동안 모니터 한 대에 메모리를 약 50MB 씁니다. ‘자동’은 캡처 창이 0.5초 넘게 걸려 뜬 적이 있는 PC에서만 켭니다.': {
+    en: 'Makes even the first capture appear right away. Uses about 50 MB of memory per display while ready. Automatic turns this on only on a PC where the capture window once took more than 0.5 seconds to appear.',
+    ja: '最初のキャプチャもすぐに表示します。準備している間、モニター1台につき約50MBのメモリを使います。「自動」は、キャプチャ画面の表示に0.5秒を超える時間がかかったことのあるPCでだけオンになります。',
+    'zh-Hans': '让第一次截图也立即显示。准备期间每台显示器约占用 50 MB 内存。“自动”仅在截图窗口曾用时超过 0.5 秒才显示的电脑上开启。',
+    vi: 'Giúp cả lần chụp đầu tiên cũng hiện ngay. Khi chuẩn bị sẵn, mỗi màn hình dùng khoảng 50 MB bộ nhớ. “Tự động” chỉ bật trên máy từng mất hơn 0,5 giây để hiện cửa sổ chụp.'
+  },
+  '느림 지연 빠르게 보안 프로그램 메모리': { en: 'slow delay fast security software memory', ja: '遅い 遅延 高速 セキュリティソフト メモリ', 'zh-Hans': '慢 延迟 加快 安全软件 内存', vi: 'chậm trễ nhanh phần mềm bảo mật bộ nhớ' },
+  '자동 (이 PC에서 켜짐)': { en: 'Automatic (on for this PC)', ja: '自動（このPCではオン）', 'zh-Hans': '自动（本机已开启）', vi: 'Tự động (đang bật trên máy này)' },
+  '자동 (이 PC에서 꺼짐)': { en: 'Automatic (off for this PC)', ja: '自動（このPCではオフ）', 'zh-Hans': '自动（本机未开启）', vi: 'Tự động (đang tắt trên máy này)' },
+  '늘 켜기': { en: 'Always on', ja: '常にオン', 'zh-Hans': '始终开启', vi: 'Luôn bật' },
   '캡처 속도 재기': { en: 'Measure capture speed', ja: 'キャプチャの速度を測る', 'zh-Hans': '测量截图速度', vi: 'Đo tốc độ chụp màn hình' },
   '화면을 몇 번 읽어 걸린 시간을 잽니다. 그림은 저장하거나 보이지 않고 버립니다.': { en: 'Reads the screen a few times and times it. The pictures are discarded without being saved or shown.', ja: '画面を数回読み取って、かかった時間を測ります。画像は保存も表示もせずに破棄します。', 'zh-Hans': '读取几次屏幕并记录耗时。图片不保存、不显示，直接丢弃。', vi: 'Đọc màn hình vài lần và đo thời gian. Hình được bỏ đi, không lưu và không hiển thị.' },
   '느림 지연 성능 측정 진단': { en: 'slow delay lag performance timing diagnostics', ja: '遅い 遅延 性能 計測 診断', 'zh-Hans': '慢 延迟 性能 测量 诊断', vi: 'chậm trễ hiệu năng đo chẩn đoán' },

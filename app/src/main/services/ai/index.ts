@@ -1,4 +1,5 @@
 /** AI 서버로 글을 정리한다. 사용자가 누를 때만 보내고, 결과는 화면에 돌려줄 뿐 기록을 고치지 않는다 */
+import { aiOff } from './skip'
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { jsonrepair } from 'jsonrepair'
@@ -12,6 +13,7 @@ import type { CompanyRules } from '../../../shared/company'
 import type { ShotText } from '../../../shared/tools/capture'
 import { tr } from '../../../shared/i18n'
 import { isDay } from '../../../shared/span'
+import { AI_TONE, offTone, readTone } from '../../../shared/ai-tone'
 import { localDate } from '../../../shared/text'
 import type { Core } from '../../core'
 import { scanLinks, scanWiki } from '../export/links'
@@ -42,6 +44,8 @@ interface Kept { url: string; model: string; room: number | null; quick: boolean
 /** 서버가 길이를 알려 주지 않을 때 */
 const ROOM = 8192
 /** 답이 원문만큼 긴 일은 읽는 자리를 줄인다 */
+/** 고른 말투를 지켰는지 세어 보이는 일 */
+const TONED = new Set<AiRun['job']>(['summary', 'digest', 'polish'])
 const LONG = new Set<AiRun['job']>(['polish', 'translate', 'table', 'custom', 'draft'])
 
 export class Ai {
@@ -57,8 +61,7 @@ export class Ai {
     }).catch(() => null))
   }
   private why(): string | null {
-    const { off, contact } = this.host.rules()
-    return off.includes('ai') ? `${tr('회사 정책으로 AI를 쓸 수 없습니다.')}${contact ? tr(' 문의: {contact}', { contact }) : ''}` : null
+    return aiOff(this.host.rules())
   }
   /** 저장한 주소라도 그동안 회사 정책이 바뀌었을 수 있어 쓸 때마다 본다 */
   private allowed(url: string, outside: boolean): AiAddress {
@@ -203,7 +206,8 @@ export class Ai {
     return this.live1(r.id, async (signal) => {
       const { t, k } = await this.target()
       const room = k.room ?? ROOM
-      const o = { say: r.say?.trim() ?? '', today: this.host.today?.() ?? localDate() }
+      const tone = readTone(this.core.settings.get(AI_TONE, ''))
+      const o = { say: r.say?.trim() ?? '', today: this.host.today?.() ?? localDate(), tone }
       const most = Math.max(400, Math.floor((room - 600) * (LONG.has(r.job) ? 0.4 : 0.65)))
       const pieces = (): (AiPart & Piece)[][] => r.job === 'minutes' ? minutesBundles(r.parts, most) : r.job === 'draft' ? draftBatches(r.parts, most)
         : bundles(r.parts.filter((p) => p.text.trim()), most)
@@ -228,6 +232,7 @@ export class Ai {
         cut ||= a.cut
       }
       const base = { cut, turns, lost: [] }
+      const off = (text: string): { off?: number } => { const n = TONED.has(r.job) ? offTone(text, tone).length : 0; return n ? { off: n } : {} }
       if (r.job === 'tasks') {
         const tasks = readTasks(got)
         return { ...base, tasks, text: taskLines(tasks) }
@@ -238,7 +243,7 @@ export class Ai {
         if (read.some((x) => !x)) throw new Error(tr('답을 읽지 못했습니다. 다시 하거나 다른 모델을 골라 보세요.'))
         const listed = mergeMinutes(read as Minutes[])
         // 합친 답이 끊겼거나 합칠 것이 너무 길면 차례로 이은 것을 그대로 쓴다
-        const a = merge && tokens(got.join('\n')) <= most ? await ask(joining(got, r.job, o.say)) : null
+        const a = merge && tokens(got.join('\n')) <= most ? await ask(joining(got, r.job, o.say, tone)) : null
         const { minutes, restored } = joinMinutes(listed, a && !a.cut ? readMinutes(json(a.text)) : null)
         return { ...base, ...writeMinutes(minutes, r.parts), ...(restored && { restored }) }
       }
@@ -256,12 +261,12 @@ export class Ai {
         return { ...base, titles, tags, text: titles[0] ?? '' }
       }
       if (merge) {
-        const a = await ask(joining(got, r.job, o.say))
-        return { ...base, text: unfence(a.text), cut: cut || a.cut }
+        const a = await ask(joining(got, r.job, o.say, tone))
+        return { ...base, text: unfence(a.text), cut: cut || a.cut, ...off(a.text) }
       }
       const text = mend(got.map((t, i) => ({ ...sets[i]![0]!, text: t })))
       if (!text.trim()) throw new Error(tr('서버가 빈 답을 보냈습니다. 다시 하거나 다른 모델을 골라 보세요.'))
-      return { ...base, text, lost: r.job === 'polish' || r.job === 'translate' ? lost(r.parts.map((p) => p.text).join('\n\n'), text) : [] }
+      return { ...base, text, lost: r.job === 'polish' || r.job === 'translate' ? lost(r.parts.map((p) => p.text).join('\n\n'), text) : [], ...off(text) }
     })
   }
 }

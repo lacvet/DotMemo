@@ -50,6 +50,8 @@
 .prose .codeBar button:hover { background: var(--active); color: var(--text); }
 .prose .diagram { display: none; padding: 34px 16px 16px; text-align: center; overflow-x: auto; }
 .prose .diagram svg { max-width: 100%; height: auto; }
+/* SVG와 HTML 코드로 만든 그림. 만든 사람은 흰 종이를 생각했으므로 어두운 화면에서도 밝은 바탕에 둔다 */
+.prose .drawn { max-width: 100%; height: auto; color-scheme: light; background: Canvas; border-radius: var(--r-sm); }
 .prose .diagram[data-error] { padding: 14px 16px; padding-right: 150px; text-align: left; color: var(--danger-text); font-size: 0.9em; }
 .prose .code[data-preview]:not([data-preview='']) .diagram { display: block; }
 .prose .code[data-preview]:not([data-preview='']):not([data-source]) pre { display: none; }
@@ -71,6 +73,7 @@
 .prose .raw .html { display: none; padding: 10px 14px; padding-right: 96px; min-height: 36px; }
 .prose .raw .none { color: var(--text-muted); font-size: 0.9em; }
 .prose .raw[data-kind='html'] .html { display: block; }
+.prose .raw .html:has(> .drawn) { padding: 34px 14px 14px; text-align: center; overflow-x: auto; }
 .prose .raw[data-kind='html']:not([data-source]) pre { display: none; }
 .prose .raw[data-kind='html'][data-source] pre { border-top: 1px solid var(--border); }
 .prose .raw .html table { border-collapse: collapse; }

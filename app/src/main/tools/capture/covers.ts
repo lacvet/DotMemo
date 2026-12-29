@@ -11,6 +11,8 @@ export interface CoverHost {
   open(o: BrowserWindowConstructorOptions): BrowserWindow
   /** 미리 만든 창이 모니터마다 있으면 그 차례로. 없으면 null */
   ready?(monitors: readonly Monitor[]): BrowserWindow[] | null
+  /** 새로 만든 창이 뜨는 데 걸린 시간. 미리 만든 창이면 부르지 않는다 */
+  opened?(ms: number): void
   /** 미리 만든 창을 이제 쓴다 */
   adopt?(win: BrowserWindow): void
   /** 속도를 재는 덮개. 창을 보이지 않고, 창이 그림을 청하고 다 그린 것을 알리기만 한다 */
@@ -36,6 +38,8 @@ export class Covers {
   private readonly quit = (): void => this.finish(null)
   /** 창을 쓰기 시작한 때 */
   private readonly opened = performance.now()
+  /** 미리 만든 창이 없어 새로 만들었다 */
+  private readonly fresh: boolean
 
   /** pressed: 누른 때(performance.now). 시간을 잴 때만 쓴다 */
   constructor(
@@ -48,6 +52,7 @@ export class Covers {
     screen.on('display-removed', this.quit)
     for (const m of monitors) this.pictures.set(m.id, Promise.withResolvers<RawPicture>())
     const ready = host.ready?.(monitors)
+    this.fresh = !ready
     this.list = monitors.map((monitor, i) => {
       const win = ready?.[i] ?? coverWindow((o) => host.open(o), monitor)
       if (ready) host.adopt?.(win)
@@ -81,7 +86,10 @@ export class Covers {
   async frame(wc: WebContents): Promise<Frozen> {
     const { monitor } = this.of(wc)
     if (this.host.probe) this.host.probe.asked(monitor.id)
-    else since('cover.window', this.opened)
+    else {
+      since('cover.window', this.opened)
+      if (this.fresh) this.host.opened?.(performance.now() - this.opened)
+    }
     const { monitor: active, x, y } = this.cursor
     const here = monitor.id === active
     return { ...(await this.picture(monitor)), active: here, cursor: here ? { x, y } : null, scale: monitor.width / monitor.bounds.width }

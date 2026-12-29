@@ -273,6 +273,7 @@ export default {
   '약어': { en: 'Abbreviation', ja: '略語', 'zh-Hans': '缩略语', vi: 'Chữ viết tắt' },
   '정의 목록': { en: 'Definition list', ja: '定義リスト', 'zh-Hans': '定义列表', vi: 'Danh sách định nghĩa' },
   '원문 편집': { en: 'Edit source', ja: 'ソースを編集', 'zh-Hans': '编辑源代码', vi: 'Sửa mã nguồn' },
+  'SVG나 HTML의 문법을 확인하세요.': { en: 'Check the SVG or HTML syntax.', ja: 'SVGまたはHTMLの文法を確認してください。', 'zh-Hans': '请检查 SVG 或 HTML 的语法。', vi: 'Hãy kiểm tra cú pháp SVG hoặc HTML.' },
   '화면에 보이지 않는 HTML': { en: 'HTML not visible on the page', ja: '画面に表示されないHTML', 'zh-Hans': '不在页面上显示的 HTML', vi: 'HTML không hiện trên màn hình' },
   '콜아웃 종류 바꾸기': { en: 'Change callout type', ja: 'コールアウトの種類を変更', 'zh-Hans': '更改标注类型', vi: 'Đổi loại khung nổi bật' },
   '펼치기/접기': { en: 'Expand or collapse', ja: '展開/折りたたみ', 'zh-Hans': '展开/收起', vi: 'Mở rộng hoặc thu gọn' },

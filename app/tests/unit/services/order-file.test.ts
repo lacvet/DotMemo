@@ -25,7 +25,7 @@ describe('안내의 보기', () => {
     for (const text of EXAMPLES) opened.push(await openDocument(c, write(text)))
     expect(opened.map((r) => [r.kind, r.isNew, r.warnings])).toEqual(['note', 'event', 'event', 'journal', 'leave', 'note'].map((k) => [k, true, []]))
     const [note, meeting, trip, journal, , report] = opened.map((r) => (r.id ? c.entries.require(r.id) : null))
-    expect(note).toMatchObject({ title: '작업 정리 - 로그인 오류 고침', entryDate: '2026-12-27', startTime: null })
+    expect(note).toMatchObject({ title: '로그인 두 번 되는 오류 고침', entryDate: '2026-12-27', startTime: null })
     expect(note!.content.startsWith('## 한 일')).toBe(true)
     expect(note!.tags.map((t) => t.name).sort()).toEqual(['개발', '작업기록'])
     expect(meeting).toMatchObject({ title: '설비 점검 회의', entryDate: '2026-12-30', startTime: '14:00', endTime: '15:30', projectId: note!.projectId })

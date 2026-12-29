@@ -3,6 +3,7 @@ import { ChevronDown, Copy, FilePlus2, RotateCcw } from 'lucide-react'
 import { type ReactElement, type ReactNode, useEffect, useMemo, useState } from 'react'
 import { type AiTask, taskLines } from '../../../../shared/ai'
 import { tr } from '../../../../shared/i18n'
+import { matchTag } from '../../../../shared/match-name'
 import { api } from '../../lib/api'
 import { useEntry, useTags } from '../../lib/queries'
 import { toast, toastError } from '../../lib/toast'
@@ -53,7 +54,7 @@ export function Result({ done, title, entryId, held, picked, onAgain, onBack, on
     ...(swaps && !picked ? [{ label: tr('본문 바꾸기'), where: 'whole' as const }] : [])
   ].filter((m) => m.where !== main?.where))
   const copy = async (): Promise<void> => { const clean = await checkText(name, [text], '복사'); if (clean) await copyMd(clean(text)) }
-  const fresh = (): void => { void newEntry(name, text, entry?.projectId).then(onClose).catch(toastError) }
+  const fresh = (): void => { void newEntry(name, text, entry).then(onClose).catch(toastError) }
   const again = <Button variant="ghost" icon={RotateCcw} onClick={onAgain}>{tr('다시 시키기')}</Button>
   if (result.titles)
     return <Frame title={title} onClose={onClose} width={560} footer={<><Button variant="ghost" onClick={onBack}>{tr('다른 일 시키기')}</Button>{again}</>}><Names titles={result.titles} tags={result.tags ?? []} entryId={entryId} can={can} /></Frame>
@@ -71,7 +72,7 @@ export function Result({ done, title, entryId, held, picked, onAgain, onBack, on
       }
     >
       <div className={s.result}>
-        <Warnings lost={result.lost} cut={result.cut} />
+        <Warnings lost={result.lost} cut={result.cut} off={result.off} />
         {!!result.kept && <p className={s.warn} role="alert">{tr('AI의 문장을 쓰지 않고 원래 글을 둔 줄이 {n}개 있습니다. 답에 없었거나 원래 없던 숫자를 적었습니다.', { n: result.kept })}</p>}
         {result.restored && <p className={s.warn} role="alert">{tr('합친 답에서 빠진 결정이나 할 일이 있어, 나누어 뽑은 것을 모두 두었습니다. 겹치는 줄이 있는지 확인하세요.')}</p>}
         {!!result.unsure && <p className={s.warn} role="alert">{tr('근거 시각을 확인하지 못한 줄이 {n}개 있습니다. 그 줄은 받아쓴 글에서 확인하세요.', { n: result.unsure })}</p>}
@@ -90,11 +91,12 @@ export function Result({ done, title, entryId, held, picked, onAgain, onBack, on
   )
 }
 
-export function Warnings({ lost, cut }: { lost: readonly string[]; cut: boolean }): ReactNode {
+export function Warnings({ lost, cut, off = 0 }: { lost: readonly string[]; cut: boolean; off?: number }): ReactNode {
   return (
     <>
       {cut && <p className={s.warn} role="alert">{tr('답이 길어 중간에 끊겼습니다. 글을 나누어 골라 다시 해 보세요.')}</p>}
       {lost.length > 0 && <p className={s.warn} role="alert">{tr('원문에 있던 링크나 그림 {n}개가 빠졌습니다: {list}', { n: lost.length, list: lost.slice(0, 5).join(', ') })}</p>}
+      {off > 0 && <p className={s.warn} role="status">{tr('고른 말투와 다르게 끝난 문장이 {n}개 있습니다. 다시 시키거나 직접 고치세요.', { n: off })}</p>}
     </>
   )
 }
@@ -117,8 +119,8 @@ function Diff({ from, to }: { from: string; to: string }): ReactElement {
 function Names({ titles, tags, entryId, can }: { titles: string[]; tags: string[]; entryId: string | null; can: boolean }): ReactElement {
   const { data: entry } = useEntry(entryId)
   const { data: known = [] } = useTags()
-  // 대소문자만 다른 태그가 있으면 그것을 쓴다
-  const offered = useMemo(() => tags.map((t) => known.find((k) => k.name.toLowerCase() === t.toLowerCase())?.name ?? t), [tags, known])
+  // 띄어쓰기나 층만 다른 태그가 있으면 그것을 쓴다
+  const offered = useMemo(() => [...new Set(tags.map((t) => matchTag(t, known)?.name ?? t))], [tags, known])
   if (!entry) return <p>{tr('기록을 찾지 못했습니다.')}</p>
   const has = new Set(entry.tags.map((t) => t.name))
   const flip = (t: string): void => { void api.entries.update(entry.id, { tags: has.has(t) ? [...has].filter((x) => x !== t) : [...has, t] }).catch(toastError) }

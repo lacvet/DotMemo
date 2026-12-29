@@ -88,14 +88,15 @@ export async function saveNote(core: Core, note: NoteIn, report: ImportReport, m
 
 const unread = (basename: string, dest: string, e: unknown): string => tr('{basename}: 파일을 읽지 못해 붙이지 않았습니다. {dest} ({why})', { basename, dest, why: e instanceof Error ? e.message : String(e) })
 
-/** 본문이 가리키는 파일을 첨부로 복사하고, 첨부를 가리키게 바꾼 본문을 돌려준다 */
-async function attach(core: Core, entryId: string, { from, body, find }: NoteIn, report: ImportReport): Promise<string> {
+/** 본문이 가리키는 파일을 첨부로 복사하고, 첨부를 가리키게 바꾼 본문을 돌려준다. kept는 이미 붙어 있는 것이라 그대로 둔다. added에는 새로 붙인 첨부의 id를 더한다 */
+export async function attach(core: Core, entryId: string, { from, body, find }: Pick<NoteIn, 'from' | 'body' | 'find'>, report: ImportReport,
+  kept: ReadonlySet<string> = new Set(), added: string[] = []): Promise<string> {
   const done = new Map<string, string>()
   const wanted: string[] = []
   const links = new Set<string>()
   replaceDests(body, new Set(), (l) => {
     const { dest } = readImage('', l.dest)
-    if (isFileRef(l.dest) && !wanted.includes(dest)) wanted.push(dest)
+    if (isFileRef(l.dest) && !kept.has(l.dest) && !wanted.includes(dest)) wanted.push(dest)
     if (!isAttachmentRef(l)) links.add(dest)
     return null
   })
@@ -111,7 +112,7 @@ async function attach(core: Core, entryId: string, { from, body, find }: NoteIn,
       return
     }
     const [a] = await core.attachments.addFiles(entryId, [file])
-    if (a) done.set(dest, a.ref)
+    if (a) { done.set(dest, a.ref); added.push(a.id) }
   }
   // 파일 하나가 상했다고 기록과 나머지 파일까지 놓치지 않는다
   const failed = new Map<string, string>()

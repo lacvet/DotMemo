@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { app } from 'electron'
 import type { AiText } from '../../../shared/ai'
+import { AI_TONE, readTone } from '../../../shared/ai-tone'
 import type { CompanyRules } from '../../../shared/company'
 import type { Core } from '../../core'
 import type { ApiImpl } from '../../ipc'
@@ -30,7 +31,7 @@ export function aiApi({ core, rules, announce, onLock, readPicture }: AiParts) {
   let guide: Promise<AgentGuide> | undefined
   const get = (): Promise<Ai> => (ai ??= import('./index').then((m) => new m.Ai(core, { file: file(), rules, sealer, readPicture, told: (t) => announce('ai:text', t) })))
   const agents = (): Promise<AgentGuide> => (guide ??= import('../agent-guide').then((m) => new m.AgentGuide({
-    home: process.env['SNOTION_AGENT_HOME'] ?? app.getPath('home'), env: isE2E ? {} : process.env, place: { platform: process.platform, app: appPlace() }
+    home: process.env['SNOTION_AGENT_HOME'] ?? app.getPath('home'), env: isE2E ? {} : process.env, place: { platform: process.platform, app: appPlace() }, tone: () => readTone(core.settings.get(AI_TONE, ''))
   })))
   const changed = <T>(state: T): T => {
     announce('ai:changed', null)

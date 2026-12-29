@@ -51,7 +51,7 @@ export function Properties({ entry, readOnly }: { entry: Entry; readOnly: boolea
           trigger={<button type="button" disabled={readOnly} className={s.prop} aria-label={tr('우선순위: {PRIORITY_LABEL}', { PRIORITY_LABEL: tr(PRIORITY_LABEL[entry.priority]) })}><Flag size={13} style={{ color: entry.priority === 'Normal' ? undefined : PRIORITY_COLOR[entry.priority] }} /><span>{tr(PRIORITY_LABEL[entry.priority])}</span></button>}
           items={ENTRY_PRIORITIES.map((v) => ({ label: tr(PRIORITY_LABEL[v]), color: PRIORITY_COLOR[v], checked: v === entry.priority, onSelect: () => update({ priority: v }) }))}
         />
-        <TagEditor tags={entry.tags} disabled={readOnly} onChange={(tags) => update({ tags })} />
+        <TagEditor entryId={entry.id} tags={entry.tags} disabled={readOnly} onChange={(tags) => update({ tags })} />
         {!readOnly && <AddProperty projectId={entry.projectId} />}
       </fieldset>
       {defs.length > 0 && (

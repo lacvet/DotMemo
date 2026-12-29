@@ -2,6 +2,7 @@
  * 본문 Markdown → HTML 트리. HTML, PDF, PNG, DOCX, TXT가 모두 이 결과를 쓴다.
  * 구버전 문법(단일 개행 줄바꿈, 위키링크, 콜아웃, 토글, 이미지 크기, Windows 첨부 경로)을 표시 의도대로 해석한다.
  */
+import { type DrawKind, drawKind } from '../../../shared/draw-code'
 import katex from 'katex'
 import { common, createLowlight } from 'lowlight'
 import type { BlockContent, Link, Nodes, Paragraph, Parent, PhrasingContent, Root, Text } from 'mdast'
@@ -37,6 +38,7 @@ export interface RenderContext {
   wiki(title: string): string | null | undefined
   block(id: string): { text: string; title: string } | null
   mermaid?(code: string): Promise<ImageFile | null>
+  draw?(kind: DrawKind, code: string): Promise<ImageFile | null>
 }
 
 export const CALLOUTS: Record<string, { emoji: string; label: Msg }> = {
@@ -387,9 +389,11 @@ async function finish(root: HRoot, ctx: RenderContext): Promise<void> {
       const code = e.children[0]
       const lang = classes(code).find((c) => c.startsWith('language-'))?.slice(9) ?? ''
       const value = textOf(code).replace(/\n$/, '')
-      if (lang === 'mermaid' && ctx.mermaid) {
-        waits.push(ctx.mermaid(value).catch(() => null).then((img) => {
-          if (img) parent.children[parent.children.indexOf(e)] = el('p', { className: ['mermaid'] }, [el('img', { alt: tr('Mermaid 다이어그램'), src: `data:${img.mime};base64,${img.data.toString('base64')}`, ...(img.width && { width: Math.round(img.width) }) })])
+      const drawn = lang === 'mermaid' ? null : drawKind(lang, value)
+      const picture = lang === 'mermaid' ? ctx.mermaid?.(value) : drawn && ctx.draw?.(drawn, value)
+      if (picture) {
+        waits.push(picture.catch(() => null).then((img) => {
+          if (img) parent.children[parent.children.indexOf(e)] = el('p', { className: ['mermaid'] }, [el('img', { alt: drawn ? drawn.toUpperCase() : tr('Mermaid 다이어그램'), src: `data:${img.mime};base64,${img.data.toString('base64')}`, ...(img.width && { width: Math.round(img.width) }) })])
         }))
       } else if (lang && lowlight.registered(lang)) code.children = lowlight.highlight(lang, value).children as HNode[]
     } else if (e.tagName === 'li' && cls.includes('task-list-item')) {

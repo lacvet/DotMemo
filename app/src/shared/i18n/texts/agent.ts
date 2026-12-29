@@ -54,10 +54,6 @@ export default {
   '이 컴퓨터에 뜨는 알림': { en: 'A reminder on this computer', ja: 'このコンピューターに出る通知', 'zh-Hans': '在此电脑上弹出的提醒', vi: 'Nhắc nhở hiện trên máy này' },
   '“이 캡처도 같이 붙여 줘”': { en: '“Attach this screenshot too”', ja: '「このキャプチャも一緒に付けて」', 'zh-Hans': '“把这张截图也附上”', vi: '“Đính kèm cả ảnh chụp này”' },
   '기록에 그림과 파일 붙이기': { en: 'Images and files attached to the note', ja: 'ノートに画像やファイルを付けます', 'zh-Hans': '为笔记附上图片和文件', vi: 'Đính kèm ảnh và tệp vào ghi chú' },
-  '이미 있는 것을 찾거나 고치거나 지우지는 못합니다. 넣은 것은 앱의 알림에서 바로 되돌릴 수 있습니다.': {
-    en: 'It can’t find, change or delete what is already there. You can undo what was added right from the message in the app.', ja: 'すでにあるものを探したり、直したり、消したりはできません。入れたものはアプリの通知からすぐ元に戻せます。',
-    'zh-Hans': '无法查找、修改或删除已有内容。添加的内容可在应用的提示中立即撤销。', vi: 'Không tìm, sửa hay xóa được những gì đã có. Có thể hoàn tác ngay từ thông báo trong ứng dụng.'
-  },
   '{names}에 넣어 둔 안내를 이 버전에 맞게 바꿨습니다. 스킬 이름은 {skill}입니다.': {
     en: 'The guide you added to {names} was updated for this version. The skill is named {skill}.', ja: '{names}に入れてあった案内をこのバージョンに合わせて変えました。スキルの名前は{skill}です。',
     'zh-Hans': '已将添加到 {names} 的说明更新为此版本。技能名称为 {skill}。', vi: 'Hướng dẫn đã thêm vào {names} được cập nhật cho phiên bản này. Tên skill là {skill}.'

@@ -21,6 +21,7 @@ import { room } from '../services/file-search/pictures'
 import { broadcast } from '../index'
 import { registerApi, registerTools } from '../ipc'
 import { aiApi } from '../services/ai/api'
+import { aiOff } from '../services/ai/skip'
 import { googleApi } from '../services/google/api'
 import type { Services } from '../services'
 import { FileLinks } from '../services/file-link'
@@ -441,6 +442,7 @@ export function installPlatform(core: Core, services: Services, first?: string):
   }
 
   const links = new FileLinks(() => os.files, { read: () => setting('v5_link_servers'), write: (v) => core.settings.setMany({ v5_link_servers: v }) }, undefined, (name) => join(core.paths.media, name))
+  services.aiRule(() => aiOff(company.rules))
   const ai = aiApi({ core, rules: () => company.rules, announce: broadcast, onLock: parts.onLock, readPicture: services.readPicture })
   const google = googleApi({ rules: () => company.rules, announce: broadcast, onLock: parts.onLock })
   registerApi({

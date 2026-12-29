@@ -1,4 +1,5 @@
 /** 기록 → 내보낼 파일 내용. 저장 위치 선택과 화면 렌더링(PDF·PNG)은 host가 맡는다. */
+import type { DrawKind } from '../../../shared/draw-code'
 import { tr } from '../../../shared/i18n'
 import { readFile, stat } from 'node:fs/promises'
 import { sameTitle } from '../../../shared/day-title'
@@ -22,6 +23,8 @@ export interface ExportHost {
   /** 긴 문서는 여러 장으로 나뉜다 */
   png(html: string): Promise<Buffer[]>
   mermaid(code: string): Promise<ImageFile | null>
+  /** 본문에 적은 SVG나 HTML 코드를 그림으로 */
+  draw?(kind: DrawKind, code: string): Promise<ImageFile | null>
   toPng: ToPng
 }
 export interface OutFile {
@@ -70,7 +73,8 @@ export class Exporter {
         const b = core.blocks.resolve(id)
         return b && { text: b.content.replace(/\s+/g, ' ').slice(0, 100), title: b.entryTitle }
       },
-      mermaid: (code) => this.host.mermaid(code)
+      mermaid: (code) => this.host.mermaid(code),
+      ...(this.host.draw && { draw: (kind: DrawKind, code: string) => this.host.draw!(kind, code) })
     }
   }
   private names(entryId: string): Set<string> {

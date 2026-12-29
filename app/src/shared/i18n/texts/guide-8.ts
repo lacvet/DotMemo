@@ -2,6 +2,90 @@ import type { TextTable } from '.'
 
 /** 5.34.0부터 1.0.0까지의 가이드와 새로운 기능 */
 export default {
+  'AI가 쓰는 말투 고르기': {
+    en: 'Choose the tone AI writes in',
+    ja: 'AIの文体を選べます',
+    'zh-Hans': '可以选择 AI 的写作语气',
+    vi: 'Chọn giọng văn cho AI'
+  },
+  '설정 → AI에서 합니다체, 해요체, 한다체, 개조식 가운데 하나를 고르면 요약, 보고서, 글 다듬기와 Claude Code·Codex가 넣는 글이 모두 그 말투로 나옵니다. 번역한 듯한 말과 틀에 박힌 말도 덜어 냅니다.': {
+    en: 'Pick formal, friendly, plain or short report phrases in Settings → AI. Summaries, reports, polishing and what Claude Code and Codex add all follow it, with fewer stock phrases.',
+    ja: '設定 → AIで文体を選ぶと、要約、報告書、文章の手直し、Claude CodeとCodexが入れる文がすべてその文体になります。翻訳調や決まり文句も減らします。',
+    'zh-Hans': '在设置 → AI 中选择正式、亲切、平实或要点式，摘要、报告、润色以及 Claude Code 和 Codex 写入的内容都会采用该语气，并减少翻译腔和套话。',
+    vi: 'Chọn trang trọng, thân thiện, trung tính hoặc gạch đầu dòng ngắn trong Cài đặt → AI. Tóm tắt, báo cáo, trau chuốt và nội dung do Claude Code, Codex thêm vào đều theo giọng đó, bớt câu sáo rỗng.'
+  },
+  'AI가 넣는 기록이 제자리로': {
+    en: 'AI notes land in the right place',
+    ja: 'AIのノートが正しい場所に入ります',
+    'zh-Hans': 'AI 添加的笔记归入正确位置',
+    vi: 'Ghi chú do AI thêm vào đúng chỗ'
+  },
+  'AI가 넣은 기록의 제목이 날짜로 적히던 것을 고쳤습니다. 프로젝트와 태그는 조금 다르게 적어도 이미 있는 것에 맞추고, 없는 프로젝트를 말없이 만들지 않습니다.': {
+    en: 'Notes added by AI no longer get a date as their title. Projects and tags are matched to the ones you already have even if written a little differently, and new projects aren’t created silently.',
+    ja: 'AIが入れたノートのタイトルが日付になる問題を直しました。プロジェクトとタグは少し違って書かれても既存のものに合わせ、ないプロジェクトを黙って作りません。',
+    'zh-Hans': '修复了 AI 添加的笔记标题变成日期的问题。项目和标签即使写法略有不同，也会匹配到已有的项目和标签，不会擅自新建项目。',
+    vi: 'Đã sửa lỗi ghi chú do AI thêm có tiêu đề là ngày. Dự án và thẻ dù ghi hơi khác vẫn được khớp với cái đã có, và ứng dụng không tự tạo dự án mới.'
+  },
+  '연관된 기록과 태그를 알아서': {
+    en: 'Related notes and tags, found for you',
+    ja: '関連ノートとタグを自動で',
+    'zh-Hans': '自动找到相关笔记和标签',
+    vi: 'Tự tìm ghi chú liên quan và thẻ'
+  },
+  'AI가 새 기록을 넣으면 비슷한 기록을 이 컴퓨터에서 찾아 끝에 링크로 잇습니다. 직접 쓴 기록에서도 태그 창을 열면 그 글에 맞는 태그가 맨 위에 보입니다.': {
+    en: 'When AI adds a note, similar notes are found on this computer and linked at the end. For notes you write yourself, the tag box now shows the tags that fit first.',
+    ja: 'AIが新しいノートを入れると、似たノートをこのコンピューター内で探して末尾にリンクします。自分で書いたノートでも、タグ欄を開くと合うタグが一番上に出ます。',
+    'zh-Hans': 'AI 添加新笔记时，会在本机查找相似的笔记并在末尾添加链接。自己写的笔记，打开标签框时也会先显示合适的标签。',
+    vi: 'Khi AI thêm ghi chú, ứng dụng tìm các ghi chú tương tự trên máy này và liên kết ở cuối. Với ghi chú bạn tự viết, ô thẻ cũng hiện các thẻ phù hợp trước.'
+  },
+  'AI에게 있는 기록도 고쳐 달라고 하기': {
+    en: 'Ask AI tools to change existing notes',
+    ja: '既存のノートもAIに直してもらえます',
+    'zh-Hans': '也可以让 AI 工具修改已有笔记',
+    vi: 'Nhờ công cụ AI sửa cả ghi chú đã có'
+  },
+  'Claude Code와 Codex에 “어제 회의 기록에 결정한 것 덧붙여 줘”, “제목이 점검 보고인 글을 표로 고쳐 줘”라고 하면 제목이나 날짜로 찾아 고칩니다. 처음에 앱이 한 번 묻고, 고치기 전의 글은 버전 기록에 남으며, 알림에서 바로 되돌립니다. 지우지는 못합니다.': {
+    en: 'Tell Claude Code or Codex “Add the decisions to yesterday’s meeting note” or “Turn the note titled Inspection report into a table”, and it finds the note by title or date and changes it. The app asks once first, keeps the earlier text in the version history, and lets you undo from the message. It can’t delete anything.',
+    ja: 'Claude CodeやCodexに「昨日の会議ノートに決定事項を追記して」「タイトルが点検報告のノートを表に直して」と頼むと、タイトルや日付で探して変更します。初回にアプリが一度確認し、変更前の内容は版の履歴に残り、通知からすぐに元に戻せます。削除はできません。',
+    'zh-Hans': '对 Claude Code 或 Codex 说“在昨天的会议笔记中补充决定事项”“把标题为检查报告的笔记改成表格”，即可按标题或日期查找并修改。首次使用时应用会询问一次，修改前的内容保留在版本历史中，可在提示中立即撤销。不能删除。',
+    vi: 'Nói với Claude Code hoặc Codex “Thêm các quyết định vào ghi chú họp hôm qua” hay “Sửa ghi chú có tiêu đề Báo cáo kiểm tra thành bảng”, công cụ sẽ tìm theo tiêu đề hoặc ngày rồi sửa. Ứng dụng hỏi một lần lúc đầu, giữ nội dung cũ trong lịch sử phiên bản và cho hoàn tác ngay từ thông báo. Không thể xóa.'
+  },
+  'SVG와 HTML 코드도 그림으로': {
+    en: 'SVG and HTML code shown as pictures',
+    ja: 'SVGやHTMLのコードも図で表示',
+    'zh-Hans': 'SVG 和 HTML 代码显示为图片',
+    vi: 'Mã SVG và HTML hiện thành hình'
+  },
+  '본문의 코드 블록에 SVG나 모양을 정한 HTML을 넣으면 그림으로 보입니다. PDF, Word, HTML로 내보내도 그림으로 들어갑니다. 코드에 든 스크립트는 돌지 않고, 바깥 주소에도 연결하지 않습니다.': {
+    en: 'Put SVG or styled HTML in a code block and it shows as a picture. It also goes into PDF, Word and HTML exports as a picture. Scripts in the code never run and nothing is loaded from the internet.',
+    ja: '本文のコードブロックにSVGやスタイル付きのHTMLを入れると図として表示します。PDF、Word、HTMLへの書き出しにも図として入ります。コード内のスクリプトは動かず、外部のアドレスにも接続しません。',
+    'zh-Hans': '在正文的代码块中放入 SVG 或带样式的 HTML，即可显示为图片。导出为 PDF、Word、HTML 时也会作为图片放入。代码中的脚本不会运行，也不会连接外部地址。',
+    vi: 'Đặt SVG hoặc HTML có định dạng vào khối mã, ứng dụng sẽ hiện thành hình. Khi xuất ra PDF, Word và HTML cũng là hình. Tập lệnh trong mã không chạy và không kết nối ra địa chỉ bên ngoài.'
+  },
+  '구성도의 글이 상자 안에': {
+    en: 'Diagram text stays inside its box',
+    ja: '構成図の文字が枠に収まります',
+    'zh-Hans': '结构图文字不再超出方框',
+    vi: 'Chữ trong sơ đồ nằm gọn trong ô'
+  },
+  'Mermaid 구성도의 상자가 작아 글과 겹치던 것을 고쳤습니다. 넓은 구성도는 읽을 수 있는 크기로 두고 옆으로 밀어 봅니다.': {
+    en: 'Boxes in Mermaid diagrams were too small and overlapped their text. This is fixed. Wide diagrams stay at a readable size, and you scroll sideways to see the rest.',
+    ja: 'Mermaidの構成図で枠が小さく文字と重なっていた問題を直しました。横に広い図は読める大きさのまま表示し、横にスクロールして見ます。',
+    'zh-Hans': '修复了 Mermaid 结构图方框过小、与文字重叠的问题。较宽的结构图保持可读大小，可左右滚动查看。',
+    vi: 'Đã sửa lỗi ô trong sơ đồ Mermaid quá nhỏ nên chồng lên chữ. Sơ đồ rộng giữ kích thước đọc được và bạn cuộn ngang để xem.'
+  },
+  '첫 캡처도 바로': {
+    en: 'The first capture appears right away',
+    ja: '最初のキャプチャもすぐに',
+    'zh-Hans': '首次截图也立即显示',
+    vi: 'Lần chụp đầu tiên cũng hiện ngay'
+  },
+  '캡처 창이 느리게 뜨는 PC에서는 창을 미리 준비해 두어 첫 캡처도 누르자마자 뜹니다. 준비해 두는 동안 모니터 한 대에 메모리를 약 50MB 씁니다. 설정의 ‘도구’에서 늘 켜거나 끕니다.': {
+    en: 'On a PC where the capture window opens slowly, the app keeps it ready so even the first capture appears at once. It uses about 50 MB of memory per display while ready. Turn it always on or off under “Tools” in Settings.',
+    ja: 'キャプチャ画面の表示が遅いPCでは、画面を前もって準備しておき、最初のキャプチャもすぐに表示します。準備している間、モニター1台につき約50MBのメモリを使います。設定の「ツール」で常にオン、またはオフにできます。',
+    'zh-Hans': '在截图窗口打开较慢的电脑上，应用会预先准备窗口，首次截图也能立即显示。准备期间每台显示器约占用 50 MB 内存。可在设置的“工具”中选择始终开启或关闭。',
+    vi: 'Trên máy mở cửa sổ chụp chậm, ứng dụng chuẩn bị sẵn cửa sổ để lần chụp đầu tiên cũng hiện ngay. Khi chuẩn bị sẵn, mỗi màn hình dùng khoảng 50 MB bộ nhớ. Chọn luôn bật hoặc tắt trong mục “Công cụ” của Cài đặt.'
+  },
   'AI에게 말로 넣는 것이 늘었습니다': {
     en: 'Ask an AI tool to add more',
     ja: 'AIに頼んで入れられるものが増えました',
@@ -74,51 +158,6 @@ export default {
     'zh-Hans': '现在也能读取笔记所附图片中的日语和中文，并可通过搜索找到。一张图片中混有多种语言也可以。已附加的图片会在后台重新读取一次。',
     vi: 'Chữ Nhật và chữ Trung trong ảnh đính kèm nay cũng được đọc và tìm thấy khi tìm kiếm. Một ảnh có thể lẫn nhiều ngôn ngữ. Ảnh đã đính kèm trước đây sẽ được đọc lại một lần ở chế độ nền.'
   },
-  '빈 첫 줄로 올라가기': {
-    en: 'Moving up to an empty first line', ja: '空の最初の行へ移動', 'zh-Hans': '移到空的首行', vi: 'Di chuyển lên dòng đầu trống'
-  },
-  '맨 위에 빈 줄을 넣고 ↑를 눌러도 올라가지 않아 글이 아랫줄에 적히던 것을 고쳤습니다.': {
-    en: 'After adding an empty line at the top, the up arrow did not move to it and your text went into the line below. That is fixed.',
-    ja: '一番上に空の行を入れて↑を押しても移動せず、文字が下の行に入っていた問題を直しました。',
-    'zh-Hans': '修复了在最上方插入空行后按 ↑ 无法移到该行、文字被写入下一行的问题。',
-    vi: 'Đã sửa lỗi sau khi thêm dòng trống ở trên cùng, phím ↑ không chuyển lên dòng đó và chữ bị ghi vào dòng bên dưới.'
-  },
-  '영어, 일본어, 중국어, 베트남어 받아쓰기': {
-    en: 'Transcription in five languages',
-    ja: '英語、日本語、中国語、ベトナム語の文字起こし',
-    'zh-Hans': '支持英语、日语、中文和越南语转写',
-    vi: 'Chép lời bằng năm ngôn ngữ'
-  },
-  '한국어로만 되던 녹음 받아쓰기가 다섯 언어로 됩니다. 말은 알아서 알아보니 고를 것이 없고, 쓰던 받아쓰기 파일을 그대로 씁니다. 이미 받아쓴 녹음은 ‘다시 받아쓰기’를 누르면 바뀝니다.': {
-    en: 'Transcribing recordings used to work only in Korean. It now works in English, Japanese, Chinese and Vietnamese too. The language is recognized for you, and the same model file is used. For a recording that was already transcribed, transcribe it again.',
-    ja: '韓国語だけだった録音の文字起こしが5つの言語でできます。言語は自動で見分けるので選ぶ必要はなく、今のモデルファイルをそのまま使います。文字起こし済みの録音は、もう一度文字起こしすると新しくなります。',
-    'zh-Hans': '录音转写原来只支持韩语，现在支持五种语言。应用会自动识别语言，无需选择，并继续使用原有的模型文件。已转写的录音重新转写后即可更新。',
-    vi: 'Trước đây chỉ chép lời được tiếng Hàn. Nay có thêm tiếng Anh, tiếng Nhật, tiếng Trung và tiếng Việt. Ứng dụng tự nhận ra ngôn ngữ và vẫn dùng tệp mô hình cũ. Với bản ghi đã chép lời, hãy chép lời lại.'
-  },
-  '화면의 언어로 적는 날짜': {
-    en: 'Dates written in your language',
-    ja: '画面の言語で書く日付',
-    'zh-Hans': '用界面语言书写日期',
-    vi: 'Ngày viết bằng ngôn ngữ của bạn'
-  },
-  '“Quote by Friday”나 “明日14時 取引先に電話”처럼 고른 언어로 날짜, 시각, 반복을 적으면 할 일의 기한이 됩니다. 한국어는 어느 언어에서나 알아듣습니다.': {
-    en: 'Write dates, times and repeats in the language of the app, as in “Quote by Friday” or “Every Monday team report”, and they become the due date of the task. Korean is understood too.',
-    ja: '「明日14時 取引先に電話」や「毎週月曜日 週報」のように、選んだ言語で日付、時刻、繰り返しを書くとタスクの期限になります。韓国語も読み取ります。',
-    'zh-Hans': '用所选语言写下日期、时间和重复，如“明天14点 给供应商打电话”或“每周一 周报”，即可成为待办的期限。韩语也能识别。',
-    vi: 'Viết ngày, giờ và cách lặp bằng ngôn ngữ của ứng dụng, như “Ngày mai 14h gọi nhà cung cấp” hay “Mỗi thứ hai báo cáo tuần”, và chúng thành hạn của việc. Tiếng Hàn cũng được hiểu.'
-  },
-  '공휴일의 나라 고르기': {
-    en: 'Public holidays of your country',
-    ja: '祝日の国を選ぶ',
-    'zh-Hans': '选择公共假日所属国家',
-    vi: 'Chọn nước cho ngày lễ'
-  },
-  '설정 ‘일반’의 ‘공휴일의 나라’에서 대한민국, 일본, 중국, 베트남, 미국 가운데 고르거나 끕니다. 달력과 영업일 계산이 함께 바뀝니다. 쓰던 대로면 대한민국입니다.': {
-    en: 'Under “General” in Settings, choose South Korea, Japan, China, Vietnam or the United States in “Public holidays of”, or turn them off. The calendar and working days follow. It stays South Korea unless you change it.',
-    ja: '設定の「一般」にある「祝日の国」で、韓国、日本、中国、ベトナム、アメリカから選ぶか、オフにできます。カレンダーと営業日の計算が合わせて変わります。変えなければ韓国のままです。',
-    'zh-Hans': '在设置“常规”的“公共假日所属国家”中选择韩国、日本、中国、越南或美国，也可以关闭。日历和工作日计算会随之改变。不更改则仍为韩国。',
-    vi: 'Trong mục “Chung” của Cài đặt, ở “Ngày lễ của nước”, chọn Hàn Quốc, Nhật Bản, Trung Quốc, Việt Nam hoặc Hoa Kỳ, hay tắt đi. Lịch và ngày làm việc thay đổi theo. Nếu không đổi thì vẫn là Hàn Quốc.'
-  },
   '말이나 그림으로 일정 등록': {
     en: 'Events from a sentence or a picture',
     ja: '文章や画像から予定を登録',
@@ -143,40 +182,4 @@ export default {
     'zh-Hans': '在有转写录音的笔记中打开“用 AI 整理”，会出现“撰写会议纪要”。转写文字和您的笔记会一起发送，写出讨论、决定事项和待办，并附上依据的录音时刻。录音中找不到的时刻会做标记。纪要只添加在笔记下方，不会更改您写的内容。“当日草稿”和“本周草稿”以该笔记的日期为准，由应用汇总已完成事项、决定、剩余待办和日程，AI 只润色语句。不会发送笔记全文。',
     vi: 'Mở “Sắp xếp bằng AI” trong ghi chú có bản ghi âm đã chép lời thì mục “Viết biên bản họp” sẽ hiện ra. Bản chép lời và ghi chú của bạn được gửi cùng nhau để viết phần thảo luận, quyết định và việc cần làm, kèm thời điểm trong bản ghi âm. Thời điểm không tìm thấy trong bản ghi âm sẽ được đánh dấu. Biên bản chỉ được thêm bên dưới ghi chú, nội dung bạn viết không đổi. “Bản nháp trong ngày” và “Bản nháp trong tuần” lấy ngày của ghi chú: ứng dụng gom việc đã xong, quyết định, việc còn lại và lịch, AI chỉ chỉnh câu chữ. Toàn bộ nội dung ghi chú không được gửi.'
   },
-  '버전을 1.0.0부터 새로 셉니다': {
-    en: 'Version numbers start again at 1.0.0',
-    ja: 'バージョンを 1.0.0 から数え直します',
-    'zh-Hans': '版本号从 1.0.0 重新开始',
-    vi: 'Đánh số phiên bản lại từ 1.0.0'
-  },
-  'DotMemo 5.34.1의 다음 버전입니다. 숫자는 작아졌지만 더 새것이고, 기록과 설정은 그대로 이어집니다. Mac에서는 화면 기록과 마이크 권한을 한 번 다시 물을 수 있습니다.': {
-    en: 'This is the version after DotMemo 5.34.1. The number is smaller but the app is newer, and your notes and settings carry over. On a Mac you may be asked once more for screen recording and microphone access.',
-    ja: 'DotMemo 5.34.1 の次のバージョンです。数字は小さくなりましたが、こちらが新しく、ノートと設定はそのまま引き継がれます。Mac では画面収録とマイクの許可をもう一度求められることがあります。',
-    'zh-Hans': '这是 DotMemo 5.34.1 的下一个版本。数字变小了，但版本更新，笔记和设置会原样保留。在 Mac 上可能会再次请求屏幕录制和麦克风权限。',
-    vi: 'Đây là bản tiếp theo của DotMemo 5.34.1. Số nhỏ hơn nhưng là bản mới hơn, ghi chú và cài đặt vẫn được giữ nguyên. Trên Mac có thể bạn sẽ được hỏi lại một lần quyền ghi màn hình và micrô.'
-  },
-  '하위 프로젝트가 한눈에': {
-    en: 'Sub-projects at a glance',
-    ja: '下位プロジェクトがひと目で',
-    'zh-Hans': '子项目一目了然',
-    vi: 'Thấy ngay dự án con'
-  },
-  '프로젝트를 고르는 목록에서 하위 프로젝트가 아이콘까지 들어가고, 선으로 상위와 이어집니다. 지금 고른 프로젝트는 색으로 보입니다.': {
-    en: 'In project lists, a sub-project’s icon now moves in with its name and a line joins it to its parent. The project in use is highlighted.',
-    ja: 'プロジェクトを選ぶ一覧で、下位プロジェクトがアイコンごと字下げされ、線で上位とつながります。今選んでいるプロジェクトには色が付きます。',
-    'zh-Hans': '在选择项目的列表中，子项目的图标会随名称一起缩进，并用线与上级相连。当前选中的项目会以颜色显示。',
-    vi: 'Trong danh sách chọn dự án, biểu tượng của dự án con lùi vào cùng với tên và có đường nối với dự án cha. Dự án đang chọn được tô màu.'
-  },
-  '한 번에 다 보이는 메뉴': {
-    en: 'Menus that show everything at once',
-    ja: '一度に全部見えるメニュー',
-    'zh-Hans': '一次显示全部的菜单',
-    vi: 'Menu hiện hết trong một lần'
-  },
-  '기록 오른쪽 위의 ‘…’처럼 긴 메뉴가 창 높이만큼 펼쳐집니다. 창이 넉넉하면 굴리지 않아도 ‘휴지통으로 이동’까지 보입니다.': {
-    en: 'Long menus, such as “…” at the top right of a note, now open to the height of the window. With enough room you see everything down to “Move to Trash” without scrolling.',
-    ja: 'ノート右上の「…」のような長いメニューが、ウィンドウの高さまで開きます。高さに余裕があれば、スクロールせずに「ゴミ箱に移動」まで見えます。',
-    'zh-Hans': '笔记右上角“…”这样的长菜单，会按窗口高度展开。窗口足够高时，不用滚动就能看到“移到回收站”。',
-    vi: 'Các menu dài như “…” ở góc trên bên phải ghi chú sẽ mở theo chiều cao cửa sổ. Nếu đủ chỗ, bạn thấy hết đến “Chuyển vào Thùng rác” mà không cần cuộn.'
-  }
 } satisfies TextTable
