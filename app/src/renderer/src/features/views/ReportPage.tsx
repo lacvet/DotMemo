@@ -10,14 +10,14 @@ import { cx } from '../../lib/format'
 import { useWeeks } from '../../lib/weeks'
 import { Button, IconButton, useTurn } from '../../ui'
 import { MarkdownView } from '../editor'
-import { periodEnd, reportPeriod, sectionsOf } from './model/report'
+import { periodEnd, reportPeriod, sectionsOf, textOptions } from './model/report'
 import { type DraftKind, isDraft, useReportView } from './page-view'
 import { Loaded, Loading, Page } from './parts'
 import p from './parts.module.css'
 import { useReportActs } from './report-acts'
 import s from './report.module.css'
 import { ReportHead } from './ReportHead'
-import { Check, flip, ProjectPicks, savePick, useReportPicks } from './ReportPick'
+import { Check, flip, ProjectPicks, savePick, TextPicks, useReportPicks } from './ReportPick'
 import r from './rows.module.css'
 
 const ReviewPage = lazy(() => import('./ReviewPage'))
@@ -61,8 +61,7 @@ function Draft({ kind }: { kind: DraftKind }): ReactElement {
   const options: ReportOptions = {
     sections: sections.filter((x) => !off.has(x.id)).map((x) => x.id),
     ...(chosen && { projects: chosen }),
-    ...(kind === 'weekly' && pick.journal === true && { journal: true }),
-    ...(kind === 'weekly' && pick.notes === true && { notes: true }),
+    ...textOptions(pick, kind),
     ...(week && { week })
   }
   // 일지에 적은 글은 처음에 넣지 않는다. 넣을지 정한 적이 없으면 글이 있다고 보고서 밖에서 알린다
@@ -100,12 +99,7 @@ function Draft({ kind }: { kind: DraftKind }): ReactElement {
               {sections.map((x) => (
                 <Fragment key={x.id}>
                   <Check on={!off.has(x.id)} onChange={(on) => savePick({ ...pick, [kind]: [...flip(off, [x.id], !on)] })}>{x.label}</Check>
-                  {kind === 'weekly' && x.id === 'done' && (
-                    <>
-                      <Check depth={1} disabled={off.has('done')} on={pick.journal === true} onChange={(on) => savePick({ ...pick, journal: on })}>{tr('일지에 적은 글')}</Check>
-                      <Check depth={1} disabled={off.has('done')} on={pick.notes === true} onChange={(on) => savePick({ ...pick, notes: on })}>{tr('다른 기록에 적은 글')}</Check>
-                    </>
-                  )}
+                  {x.id === 'done' && <TextPicks pick={pick} kind={kind} off={off.has('done')} />}
                 </Fragment>
               ))}
             </fieldset>

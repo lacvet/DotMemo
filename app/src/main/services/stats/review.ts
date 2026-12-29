@@ -10,8 +10,8 @@ import type { Review } from '../../../shared/types'
 import type { Sqlite } from '../../db/sqlite'
 import { lineMarks } from '../../repos/line-marks'
 import { savedReader } from '../../repos/task-memo'
+import { clean, splitWhen } from './clean'
 import { decisionsOf } from './decisions'
-import { clean, splitWhen } from './report'
 
 interface Row { id: string; title: string; date: string; start: string | null; pid: string | null; content: string }
 const YMD = /^\d{4}-\d{2}-\d{2}$/

@@ -31,7 +31,6 @@ import { decisions } from './stats/decisions'
 import { projectLines } from './stats/project-lines'
 import { overview } from './stats/overview'
 import { related } from './stats/related'
-import { journalsWithText, report } from './stats/report'
 import { wordFrequency } from './stats/words'
 
 export interface ServiceHost {
@@ -253,9 +252,9 @@ export function installServices(core: Core, host: ServiceHost): Services {
     },
     stats: {
       overview: () => overview(core.db),
-      report: (kind, anchor, opts) => report(core.db, kind, anchor, opts, undefined, opts?.forAi ? hiddenFromAi(core) : undefined),
+      report: (kind, anchor, options) => runner.run('report', { dataDir: core.paths.dataDir, kind, anchor, options, hide: options?.forAi ? [...hiddenFromAi(core)] : undefined }),
       review: (from, to, projects, forAi) => runner.run('review', { dataDir: core.paths.dataDir, from, to, projects, hide: forAi ? [...hiddenFromAi(core)] : undefined }),
-      journals: (anchor, projects) => journalsWithText(core.db, anchor, projects),
+      journals: async (anchor, projects) => (await import('./stats/report')).journalsWithText(core.db, anchor, projects),
       decisions: (o) => decisions(core.db, o),
       projectLines: (id) => projectLines(core.db, id),
       wordFrequency(entryId, limit = 50) {

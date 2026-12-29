@@ -11,6 +11,26 @@ A released version is never changed. If one has to be withdrawn, it stays in thi
 
 ## [Unreleased]
 
+## [1.8.0]
+
+### Added
+
+- “Conclusion or first paragraph only” in reports: each note adds the text under its “Conclusion” or “Summary” heading, or its first paragraph or first three items. No AI is used.
+- Monthly reports can include the text of journals and other notes. It is off at first.
+- “Pictures, tables and code” in reports, on at first, to leave them out when you only need text.
+
+### Changed
+
+- Note text in a report keeps its headings, nested lists, pictures, tables, code, HTML and diagrams, on the screen and in Word, PDF and HTML.
+- Copied reports name the pictures that cannot be pasted.
+- Reports are made in the background, so the app keeps responding with many notes.
+
+### Fixed
+
+- A paragraph written over several lines became one report item per line.
+- Issues written as sentences instead of a list were missing from reports.
+- Styled HTML written straight in a note lost its background and layout in Word files, and words on two lines ran together.
+
 ## [1.7.0]
 
 ### Added
@@ -110,6 +130,12 @@ The first public release. Before this, the app was called S-Notion and used the 
 ---
 
 ## 한국어
+
+### 1.8.0
+
+- **더한 것:** 보고서에 ‘결론이나 첫 문단만’ 넣을 수 있습니다. 기록마다 ‘결론’이나 ‘요약’ 제목 아래의 글을 넣고, 없으면 첫 문단이나 첫 항목 셋을 넣습니다. AI는 쓰지 않습니다. 월간 보고서에도 일지와 다른 기록의 글을 넣을 수 있습니다(처음에는 꺼짐). 글만 필요하면 ‘그림, 표, 코드’를 끕니다.
+- **바뀐 것:** 보고서에 넣은 글이 소제목, 목록의 단계, 그림, 표, 코드, HTML, 구성도를 그대로 지킵니다. 화면과 Word, PDF, HTML이 모두 같습니다. 복사한 글에는 그림의 이름이 들어갑니다. 기록이 많아도 보고서를 만드는 동안 앱이 멈추지 않습니다.
+- **고친 것:** 여러 줄로 쓴 문단이 줄마다 다른 항목이 되던 것, 목록이 아니라 문장으로 적은 이슈가 빠지던 것, 본문에 바로 적은 HTML 상자가 Word에서 모양을 잃고 띄어쓰기가 사라지던 것.
 
 ### 1.7.0
 

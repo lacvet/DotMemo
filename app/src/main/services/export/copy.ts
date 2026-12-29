@@ -1,6 +1,7 @@
 /** HTML 트리 → 클립보드에 함께 넣을 서식 있는 글과 일반 글. 색과 글꼴은 넣지 않아 붙여 넣는 쪽의 모양을 따른다. */
 import { toHtml } from 'hast-util-to-html'
 import { el, type HNode, type HRoot, isEl, textOf } from './hast'
+import { tr } from '../../../shared/i18n'
 import { toText } from './text'
 
 /** 남길 속성. 나머지(class, style, id…)는 뺀다 */
@@ -8,7 +9,7 @@ const KEEP: Record<string, readonly string[]> = { a: ['href'], ol: ['start'], td
 
 function plain(n: HNode): HNode[] {
   if (!isEl(n)) return n.type === 'text' ? [n] : []
-  if (n.tagName === 'img') return [{ type: 'text', value: String(n.properties['alt'] ?? '') }]
+  if (n.tagName === 'img') return [{ type: 'text', value: tr('[이미지{x}]', { x: n.properties['alt'] ? `: ${String(n.properties['alt'])}` : '' }) }]
   if (n.tagName === 'input') return [{ type: 'text', value: n.properties['checked'] ? '☑' : '☐' }]
   const children = n.children.flatMap(plain)
   if (n.tagName === 'span' || n.tagName === 'font') return children

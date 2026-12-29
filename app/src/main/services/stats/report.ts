@@ -5,35 +5,29 @@ import { inlineDay, num, weekdayOf, yearMonth } from '../../../shared/i18n/dates
 import { readableTask } from '../../../shared/task-repeat'
 import { type ProjectMarks, stripMarks } from '../../../shared/project-line'
 import { personLabel, taskParts, withPerson, withTime } from '../../../shared/task-time'
-import { addDays, localDate, plainInline } from '../../../shared/text'
+import { addDays, localDate } from '../../../shared/text'
 import { SAVED_REPORT } from '../../../shared/review'
 import { REPORT_SECTIONS, type ReportOptions, type ReportSection } from '../../../shared/types'
 import type { Sqlite } from '../../db/sqlite'
 import { readDone } from '../../../shared/task-done'
-import { eachLine, markDone, OTHER_DATE, OTHER_KIND, plainLine, scanTasks } from '../../../shared/task-scan'
+import { eachLine, plainLine, scanTasks } from '../../../shared/task-scan'
 import { todayId } from '../../repos/entries'
 import { lineMarks } from '../../repos/line-marks'
 import { savedReader } from '../../repos/task-memo'
 import { dayTitle } from '../../repos/tasks'
-import { BOX, decisionsOf, HEAD, NOTHING } from './decisions'
+import { clean, splitWhen } from './clean'
+import { decisionsOf } from './decisions'
+import { issuesOf } from './issues'
+import { bodyLines, gist, type NoteFiles, noteBody, type Piece } from './note-body'
 
 const cell = (s: string): string => s.replace(/\|/g, '\\|').replace(/\s+/g, ' ')
 const dayOf = (date: string): number => new Date(`${date}T12:00:00`).getDay()
 
 interface Item { id: string; title: string; date: string; words: number; pid: string | null; content: string }
-interface Todo { text: string; /** 읽기 좋게 바꾸기 전의 할 일 글 */ raw?: string; person: string | null; project: string | null; due: string | null; /** 다른 앱의 표시로 적은 날짜: '마감 12월 25일(금)' */ when: string[]; from: string; /** 일지에 적은 글. 날짜 아래에 한 단계 들여 적는다 */ lines?: string[] }
+interface Todo { text: string; /** 읽기 좋게 바꾸기 전의 할 일 글 */ raw?: string; person: string | null; project: string | null; due: string | null; /** 다른 앱의 표시로 적은 날짜: '마감 12월 25일(금)' */ when: string[]; from: string; /** 기록에 적은 글. 제목 아래에 한 단계 들여 적는다 */ lines?: string[] }
 interface Dated { entry_id: string; title: string; text: string; due: string; done: number; pid: string | null; doneOn: string | null }
 interface Marked { id: string; title: string; pid: string | null; content: string }
 
-/** 체크박스와 '>날짜' 문법으로 쓰면 보고서를 기록으로 저장할 때 할 일이 한 번 더 등록된다. 옮긴 자리의 링크도 뗀다 */
-export const clean = (s: string): string =>
-  s.replace(/^(?:(?:(?:[-*+]|\d+[.)])\s+)*\[[ xX]\]\s+)+/, '').replace(/ → \[\[[^\]]+\]\]$/, '').replace(/\s+>\d{4}-\d{2}-\d{2}$/, '').replace(/\s+/g, ' ').trim()
-/** `📅 2026-12-25`처럼 다른 앱의 표시로 적은 날짜를 글에서 떼어 읽는 말로 바꾼다. 기록의 본문은 그대로다. 날짜뿐인 글은 둔다 */
-export const splitWhen = (s: string): { text: string; when: string[] } => {
-  const when = [...s.matchAll(OTHER_DATE)].map((m) => `${tr(OTHER_KIND[m[1]!]!)} ${inlineDay(m[2]!)}`)
-  const text = when.length ? s.replace(OTHER_DATE, '').replace(/\s+/g, ' ').trim() : ''
-  return text ? { text, when } : { text: s, when: [] }
-}
 /** 줄에 적은 #프로젝트는 묶는 데 쓰고 글에서는 뗀다. 표시뿐인 글은 둔다 */
 const bare = (s: string, marks: ProjectMarks): string => stripMarks(s, marks) || s
 /** 맡긴 사람은 할 일 글에서 떼어 괄호 안에 적는다 */
@@ -64,88 +58,6 @@ function uniq<X>(list: X[], key: (x: X) => string): X[] {
 }
 const section = (title: string, lines: string[], empty: string): string[] => ['', `## ${title}`, ...(lines.length ? lines : [empty])]
 
-/** 다른 언어로 쓴 기록도 맞추어 오므로 화면의 언어와 관계없이 모두 읽는다 */
-const ISSUE = /이슈|리스크|문제|\bissues?\b|\brisks?\b|課題|リスク|問題|问题|风险|vấn đề|rủi ro/i
-/** 본문의 경고 상자 첫 줄: `[!warning] 제목` 또는 구버전 `⚠️ **WARNING**` */
-const ALERT = /^(?:\[!(?:warning|caution|danger)\][+-]?\s*(.*)|\S+ \*\*(?:WARNING|CAUTION|DANGER)\*\*)$/i
-/** 이슈·리스크·문제 제목 아래의 목록과 주의·경고·위험 콜아웃 */
-export function issuesOf(content: string): { text: string; done: boolean; line: number }[] {
-  const out: { text: string; done: boolean; line: number }[] = []
-  let level = 0
-  let box: string[] | null = null
-  let boxAt = 0
-  let quoted = false
-  const close = (): void => {
-    const [title, ...body] = box ?? []
-    const text = [title, body.filter(Boolean).join(' ')].filter(Boolean).join(': ')
-    if (text) out.push({ text, done: false, line: boxAt })
-    box = null
-  }
-  eachLine(content, (raw, at) => {
-    const s = raw.trim()
-    const q = /^>\s?(.*)$/.exec(s)
-    if (q) {
-      const alert = quoted ? null : ALERT.exec(q[1]!.trim())
-      if (alert) { box = [plainInline(alert[1] ?? '')]; boxAt = at }
-      else box?.push(plainInline(q[1]!))
-      quoted = true
-      return
-    }
-    quoted = false
-    close()
-    const h = /^(#{1,6})\s+(.+)$/.exec(s)
-    if (h) {
-      if (!level || h[1]!.length <= level) level = ISSUE.test(h[2]!.normalize('NFC')) ? h[1]!.length : 0
-      return
-    }
-    const b = level ? /^(?:[-*+]|\d+[.)])\s+(\[[ xX]\]\s*)?(.*)$/.exec(s) : null
-    const text = b ? clean(b[1] ? markDone(b[2]!, null) : b[2]!) : ''
-    if (text && !NOTHING.test(text)) out.push({ text, done: /x/i.test(b![1] ?? ''), line: at })
-  })
-  close()
-  return out
-}
-
-const TASK = /^(?:(?:[-*+]|\d+[.)])\s+)+\[[ xX]\](?:\s|$)/
-/** 못 끝낸 할 일을 다른 날로 옮기고 남긴 줄. 한 일이 아니다 */
-const MOVED = /(?: >\d{4}-\d{2}-\d{2})? → \[\[([^\]|]+)\]\]$/
-/** 글 없이 파일만 붙인 줄 */
-const FILE = /^(?:[-*+]\s+)?\[[^\]]*\]\(<?(?!https?:|mailto:|#)[^)]*\)$/i
-/** 앱이 AI가 넣은 기록 끝에 붙인 ‘이어진 기록: [[…]]’(order-fit.ts). 한 일이 아니다 */
-const KIN = /^(?:이어진 기록|Related notes|関連するノート|相关笔记|Ghi chú liên quan)[:：] ?\[\[[^\]\n]+\]\](?: · \[\[[^\]\n]+\]\])*$/
-/** 일지에 글로 적은 줄. 보고서의 다른 곳에 나오는 할 일·정한 것·이슈와 제목·표·코드·그림은 뺀다 */
-export function journalLines(content: string): { text: string; at: number }[] {
-  const out: { text: string; at: number }[] = []
-  let level = 0
-  let box: 'keep' | 'skip' | null = null
-  let table = false
-  eachLine(content, (raw, at) => {
-    const s = raw.trim()
-    const q = /^>\s?(.*)$/.exec(s)?.[1]?.trim().normalize('NFC')
-    if (q === undefined) box = null
-    else box ??= ALERT.test(q) || BOX.test(q) ? 'skip' : 'keep'
-    const h = /^(#{1,6})\s+(.+)$/.exec(s)
-    if (h) {
-      const name = h[2]!.trim().normalize('NFC')
-      if (!level || h[1]!.length <= level) level = ISSUE.test(name) || HEAD.test(name) ? h[1]!.length : 0
-      return
-    }
-    if (!s) table = false
-    else if (s.includes('|') && /^[\s:|-]*-[\s:|-]*$/.test(s)) {
-      // 표의 머리글은 바로 윗줄이다
-      table = true
-      if (out.at(-1)?.at === at - 1) out.pop()
-    }
-    if (level || table || box === 'skip' || s.startsWith('|') || s.startsWith('<!--') || TASK.test(s) || FILE.test(s) || KIN.test(s)) return
-    // 빠른 메모의 시각과 구버전 상자의 이름
-    if (q !== undefined && /^(?:⚡ ?\d{1,2}:\d{2}|\S+ \*\*[A-Z]+\*\*)$/u.test(q)) return
-    const moved = MOVED.exec(s)
-    if (moved && (moved[0].startsWith(' >') || titleDate(moved[1]!))) return
-    const text = clean(plainLine(s))
-    if (/[\p{L}\p{N}]/u.test(text.replace(/^\d+[.)]$/, ''))) out.push({ text, at })
-  })
-  return out
-}
 /** 그날의 일지: 제목이 그 날짜뿐이거나, 앱이 만든 뒤 제목을 바꾼 기록 */
 const isJournal = (i: Pick<Item, 'id' | 'title' | 'date'>): boolean => titleDate(i.title) === i.date || i.id === todayId(i.date)
 const monday = (date: string): string => addDays(date, -((dayOf(date) + 6) % 7))
@@ -158,16 +70,14 @@ export function journalsWithText(db: Sqlite, anchorDate: string, projects?: (str
   const { lines } = lineMarks(db)
   /** 고른 프로젝트의 줄이 하나라도 있으면 그 일지를 센다 */
   const has = (i: Item): boolean => {
-    const written = journalLines(i.content)
-    if (!projects) return written.length > 0
     const at = lines(i.content, i.pid)
-    return written.some((x) => projects.includes(at(x.at)))
+    return noteBody(i.content, { title: i.title, figures: 'all' }).some((x) => x.kind !== 'head' && (!projects || projects.includes(at(x.line))))
   }
   return itemsIn(db, from, addDays(from, 6)).filter((i) => isJournal(i) && !SAVED_REPORT.test(i.content) && has(i)).length
 }
 
 /** 주간은 anchorDate가 속한 월요일~일요일, 월간은 그 달 전체 */
-export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: string, o: ReportOptions = {}, today = localDate(), hide?: ReadonlySet<string>): string {
+export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: string, o: ReportOptions = {}, today = localDate(), hide?: ReadonlySet<string>, files?: (entryId: string) => NoteFiles): string {
   const want = new Set<ReportSection>(o.sections ?? REPORT_SECTIONS)
   const picked = o.projects && new Set(o.projects)
   const inScope = (pid: string | null): boolean => !picked || picked.has(pid)
@@ -208,6 +118,25 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
   /** 끝낸 날이 있으면 그날로 고른다. 기간 뒤에 끝냈으면 그때는 끝나지 않은 일이고, 앞에 끝냈으면 이 기간의 일이 아니다 */
   const state = (t: { done: boolean | number; doneOn: string | null }): 'done' | 'open' | 'before' =>
     !t.done || (t.doneOn && t.doneOn > to) ? 'open' : t.doneOn && t.doneOn < from ? 'before' : 'done'
+  /** 기록에 적은 글을 줄의 프로젝트마다 나눈다. 제목이 없으면 첫 줄이 이름이 되고, 그 줄은 다시 적지 않는다 */
+  const written = (i: Item, at: (line: number) => string | null): { name?: string; groups: Map<string | null, Piece[]> } => {
+    const all = noteBody(i.content, { title: i.title, figures: o.forAi ? 'table' : o.figures === false ? 'none' : 'all', files: files?.(i.id), strip: (x) => stripMarks(x, marks) })
+    let list = o.brief && !isJournal(i) ? gist(all) : all
+    const first = list[0]
+    // 코드 안의 #은 프로젝트가 아니다. 그림은 앞의 글을 따른다
+    let last: string | null | undefined
+    const pids = new Map(all.map((x) => [x, (last = x.figure && last !== undefined ? last : at(x.line))]))
+    let name: string | undefined
+    if (!i.title.trim() && first && first.kind !== 'block') {
+      name = plainLine(first.text[0]!)
+      if (first.text.length > 1) first.text = first.text.slice(1)
+      else list = list.slice(1)
+    }
+    // 소제목만 남은 묶음은 적을 글이 없는 것이다
+    const groups = new Map([...Map.groupBy(list, (x) => pids.get(x)!)].filter(([, x]) => x.some((p) => p.kind !== 'head')))
+    if (name && !groups.size && first!.kind === 'item') groups.set(pids.get(first!)!, [])
+    return { name, groups }
+  }
   for (const i of own) {
     for (const t of i.todos) {
       const is = state(t)
@@ -217,14 +146,15 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
     // 앱이 자동으로 만들고 아무것도 적지 않은 날짜 기록은 뺀다
     const blank = (i.title.trim() === dayTitle(i.date) || i.title.trim() === i.date) && i.content.replace(/^# .*/, '').trim() === ''
     const diary = isJournal(i)
-    const written = weekly && (diary ? o.journal : o.notes) ? journalLines(i.content) : undefined
+    const wide = diary ? o.journal : o.notes
     const text = bare(nameOf(i), marks)
-    // 제목이 없으면 첫 줄이 이름이 된다. 같은 글을 두 번 적지 않는다
-    const title = (project: string | null, lines?: string[]): Todo => ({ text, person: null, due: null, when: [], project, from: i.title, lines: lines?.[0] === text ? lines.slice(1) : lines })
-    if (written?.length) {
-      // 적은 글은 줄의 프로젝트마다 나눈다
-      for (const [project, list] of Map.groupBy(written, (x) => i.at(x.at))) if (inScope(project)) titles.push(title(project, list.map((x) => bare(x.text, marks))))
-    } else if (inScope(known(i.pid)) && !i.todos.length && !blank && !(diary && written && titleDate(i.title))) titles.push(title(known(i.pid)))
+    const title = (project: string | null, name = text, lines?: string[]): Todo => ({ text: name, person: null, due: null, when: [], project, from: i.title, lines })
+    if (wide) {
+      const { name, groups } = written(i, i.at)
+      for (const [project, list] of groups) if (inScope(project)) titles.push(title(project, name, bodyLines(list)))
+      if (groups.size) continue
+    }
+    if (inScope(known(i.pid)) && !i.todos.length && !blank && !(diary && wide && titleDate(i.title))) titles.push(title(known(i.pid)))
   }
   const seen = new Set(own.map((i) => i.id))
   for (const t of tasks) {
@@ -246,7 +176,7 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
     return order.filter((p) => groups.has(p)).flatMap((p, i) => [...(i ? [''] : []), `### ${label(p)}`, ...groups.get(p)!.flatMap((t) => {
       const link = src(t.from)
       // 할 일이 없는 기록은 제목이 곧 항목이다. 같은 이름을 두 번 적지 않는다
-      return [link && t.text === t.from.trim() ? `-${link}${notes(t.person)}` : `- ${t.text}${notes(t.person)}${link}`, ...(t.lines ?? []).map((x) => `  - ${x}`)]
+      return [link && t.text === t.from.trim() ? `-${link}${notes(t.person)}` : `- ${t.text}${notes(t.person)}${link}`, ...(t.lines ?? []).map((x) => x && `  ${x}`)]
     })])
   }
   /** 본문에서 찾은 것에 그 줄의 프로젝트를 붙여 고른다 */
@@ -291,7 +221,7 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
   const stats = want.has('stats')
   const out = [`# ${tr('월간 보고서')} -- ${yearMonth(from)}`]
   if (stats) out.push('', `## ${tr('요약@@보고서')}`, ...counts, `- ${tr('활동 일수: **{n}**일 / {days}일', { n: byDate.size, days: Number(to.slice(8)) })}`, `- ${tr('일 평균 단어 수: **{n}**', { n: num(byDate.size ? Math.floor(words(items) / byDate.size) : 0) })}`)
-  out.push(...part('done', tr('완료한 일'), () => finished(done), tr('완료한 일이 없습니다.')), ...decisionPart, ...issuePart)
+  out.push(...part('done', tr('완료한 일'), () => finished(o.journal || o.notes ? [...done, ...titles] : done), tr('완료한 일이 없습니다.')), ...decisionPart, ...issuePart)
   if (stats) {
     out.push('', `## ${tr('주차별 통계')}`, `| ${tr('주차')} | ${tr('기록 수')} | ${tr('단어 수')} |`, '|---|---|---|')
     for (let start = from, n = 1; start <= to; start = addDays(start, 7), n++) {

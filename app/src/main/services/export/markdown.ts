@@ -2,7 +2,7 @@
  * 본문 Markdown → HTML 트리. HTML, PDF, PNG, DOCX, TXT가 모두 이 결과를 쓴다.
  * 구버전 문법(단일 개행 줄바꿈, 위키링크, 콜아웃, 토글, 이미지 크기, Windows 첨부 경로)을 표시 의도대로 해석한다.
  */
-import { type DrawKind, drawKind } from '../../../shared/draw-code'
+import { type DrawKind, drawKind, styled } from '../../../shared/draw-code'
 import katex from 'katex'
 import { common, createLowlight } from 'lowlight'
 import type { BlockContent, Link, Nodes, Paragraph, Parent, PhrasingContent, Root, Text } from 'mdast'
@@ -39,6 +39,8 @@ export interface RenderContext {
   block(id: string): { text: string; title: string } | null
   mermaid?(code: string): Promise<ImageFile | null>
   draw?(kind: DrawKind, code: string): Promise<ImageFile | null>
+  /** 본문에 바로 적은 HTML도 그림으로 넣는다. Word는 바탕색과 자리 배치를 옮기지 못한다 */
+  drawHtml?: boolean
 }
 
 export const CALLOUTS: Record<string, { emoji: string; label: Msg }> = {
@@ -317,6 +319,7 @@ export async function render(md: string, ctx: RenderContext): Promise<HRoot> {
     allowDangerousHtml: true, clobberPrefix: ctx.prefix ?? '', footnoteLabel: tr('각주'), footnoteLabelProperties: {}, footnoteBackLabel: tr('본문으로'),
     handlers: { break: () => el('br') as never }
   }) as unknown as HRoot
+  if (ctx.drawHtml && ctx.draw) await drawRaw(root, ctx.draw)
   buildRaw(root)
   await rawImages(root, ctx)
   await finish(root, ctx)
@@ -349,6 +352,22 @@ function svgWidth(svg: string): number | null {
   const tag = /<svg\b[^>]*>/i.exec(svg)?.[0] ?? ''
   const w = /\bwidth\s*=\s*["']([\d.]+)(?:px)?["']/i.exec(tag)?.[1] ?? /\bviewBox\s*=\s*["']\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)/i.exec(tag)?.[1]
   return w && Number(w) > 0 ? Math.round(Math.min(2000, Number(w))) : null
+}
+
+const picture = (img: ImageFile, alt: string): HEl => el('p', { className: ['mermaid'] }, [
+  el('img', { alt, src: `data:${img.mime};base64,${img.data.toString('base64')}`, ...(img.width && { width: Math.round(img.width) }) })
+])
+/** 모양을 정한 HTML 덩어리를 그림으로 바꾼다. 여러 덩어리로 갈라진 것과, 그림으로 만들면 링크나 첨부 그림이 사라지는 것은 그대로 둔다 */
+async function drawRaw(parent: HRoot | HEl, draw: NonNullable<RenderContext['draw']>): Promise<void> {
+  for (const [i, n] of parent.children.entries()) {
+    if (isEl(n)) await drawRaw(n, draw)
+    if (n.type !== 'raw' || !styled(n.value) || /<(?:a|img|details)[\s>]/i.test(n.value)) continue
+    const tag = /^\s*<([a-z][\w-]*)/i.exec(n.value)?.[1]
+    const count = (re: string): number => n.value.match(new RegExp(re, 'gi'))?.length ?? 0
+    if (!tag || count(`<${tag}(?=[\\s>])`) !== count(`</${tag}\\s*>`)) continue
+    const img = await draw('html', n.value).catch(() => null)
+    if (img) parent.children[i] = picture(img, 'HTML')
+  }
 }
 
 /** 본문에 HTML로 직접 쓴 <img>도 첨부 폴더에서 찾아 넣는다 */
@@ -390,10 +409,10 @@ async function finish(root: HRoot, ctx: RenderContext): Promise<void> {
       const lang = classes(code).find((c) => c.startsWith('language-'))?.slice(9) ?? ''
       const value = textOf(code).replace(/\n$/, '')
       const drawn = lang === 'mermaid' ? null : drawKind(lang, value)
-      const picture = lang === 'mermaid' ? ctx.mermaid?.(value) : drawn && ctx.draw?.(drawn, value)
-      if (picture) {
-        waits.push(picture.catch(() => null).then((img) => {
-          if (img) parent.children[parent.children.indexOf(e)] = el('p', { className: ['mermaid'] }, [el('img', { alt: drawn ? drawn.toUpperCase() : tr('Mermaid 다이어그램'), src: `data:${img.mime};base64,${img.data.toString('base64')}`, ...(img.width && { width: Math.round(img.width) }) })])
+      const made = lang === 'mermaid' ? ctx.mermaid?.(value) : drawn && ctx.draw?.(drawn, value)
+      if (made) {
+        waits.push(made.catch(() => null).then((img) => {
+          if (img) parent.children[parent.children.indexOf(e)] = picture(img, drawn ? drawn.toUpperCase() : tr('Mermaid 다이어그램'))
         }))
       } else if (lang && lowlight.registered(lang)) code.children = lowlight.highlight(lang, value).children as HNode[]
     } else if (e.tagName === 'li' && cls.includes('task-list-item')) {

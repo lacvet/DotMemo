@@ -12,6 +12,7 @@ import { flushEditors } from '../editor'
 import { openAi } from '../ai'
 import { openCompanyForm } from '../forms'
 import { checkNamedTable, checkTable, checkText } from '../privacy'
+import { hasPictures } from './model/report'
 import { tableClip } from './model/table-clip'
 
 export interface ReportActs {
@@ -42,7 +43,7 @@ export function useReportActs(title: string, span: { from: string; to: string },
   return {
     busy,
     acts: {
-      copy: send('복사', async (md) => { await api.clipboard.writeMarkdown(md); toast(tr('보고서를 복사했습니다. 메일이나 문서에 붙여 넣으세요.')) }),
+      copy: send('복사', async (md) => { await api.clipboard.writeMarkdown(md); toast(hasPictures(md) ? tr('보고서를 복사했습니다. 그림은 이름만 들어갑니다. 그림까지 필요하면 Word로 저장하세요.') : tr('보고서를 복사했습니다. 메일이나 문서에 붙여 넣으세요.')) }),
       copyRaw: send('복사', async (md) => { await api.clipboard.write({ text: md }); toast(tr('보고서를 Markdown으로 복사했습니다.')) }),
       ...(rows && {
         copyTable: () => run(rows, async (all) => {

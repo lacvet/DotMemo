@@ -2,6 +2,30 @@ import type { TextTable } from '.'
 
 /** 5.34.0부터 1.0.0까지의 가이드와 새로운 기능 */
 export default {
+  '보고서에 문단과 그림이 그대로': {
+    en: 'Paragraphs and pictures stay whole in reports',
+    ja: 'レポートに段落と画像がそのまま',
+    'zh-Hans': '报告中段落和图片保持原样',
+    vi: 'Báo cáo giữ nguyên đoạn văn và hình'
+  },
+  '여러 줄로 쓴 문단이 줄마다 나뉘지 않고 한 항목으로 들어갑니다. 그림, 표, HTML, 구성도도 보고서 화면과 Word, PDF에 보이는 대로 들어갑니다. 글만 필요하면 ‘그림, 표, 코드’를 끄세요.': {
+    en: 'A paragraph written over several lines goes in as one item instead of one item per line. Pictures, tables, HTML and diagrams appear as they look, on the report screen and in Word and PDF. For text only, turn off “Pictures, tables and code”.',
+    ja: '複数行で書いた段落が、行ごとに分かれず1つの項目として入ります。画像、表、HTML、構成図も、レポートの画面とWord、PDFに見たままの形で入ります。文章だけが必要な場合は「画像、表、コード」をオフにしてください。',
+    'zh-Hans': '写成多行的段落会作为一项放入，不再按行拆开。图片、表格、HTML 和结构图也会按所见的样子出现在报告画面、Word 和 PDF 中。只需要文字时，请关闭“图片、表格和代码”。',
+    vi: 'Đoạn văn viết nhiều dòng được đưa vào thành một mục, không còn tách theo từng dòng. Hình, bảng, HTML và sơ đồ cũng hiện đúng như bạn thấy trên màn hình báo cáo, trong Word và PDF. Nếu chỉ cần chữ, hãy tắt “Hình, bảng và mã”.'
+  },
+  '결론만 모은 보고서': {
+    en: 'A report of conclusions only',
+    ja: '結論だけを集めたレポート',
+    'zh-Hans': '只汇总结论的报告',
+    vi: 'Báo cáo chỉ gồm kết luận'
+  },
+  '‘결론이나 첫 문단만’을 켜면 기록마다 ‘결론’이나 ‘요약’ 제목 아래의 글만 넣고, 그런 제목이 없으면 첫 문단이나 첫 항목 셋을 넣습니다. AI를 쓰지 않습니다. 월간 보고서에도 이제 기록에 적은 글을 넣을 수 있습니다.': {
+    en: 'Turn on “Conclusion or first paragraph only” and each note adds only the text under a “Conclusion” or “Summary” heading, or its first paragraph or first three items if there is no such heading. No AI is used. Monthly reports can now include note text too.',
+    ja: '「結論か最初の段落だけ」をオンにすると、ノートごとに「結論」や「要約」の見出しの下の文章だけが入り、そのような見出しがなければ最初の段落か最初の3項目が入ります。AIは使いません。月間レポートにもノートの文章を入れられるようになりました。',
+    'zh-Hans': '开启“仅结论或第一段”后，每篇笔记只放入“结论”或“总结”标题下的内容；没有这类标题时，放入第一段或前三项。不使用 AI。月报现在也可以包含笔记中写的内容。',
+    vi: 'Bật “Chỉ kết luận hoặc đoạn đầu” thì mỗi ghi chú chỉ đưa vào phần dưới tiêu đề “Kết luận” hoặc “Tóm tắt”; nếu không có tiêu đề như vậy thì lấy đoạn đầu hoặc ba mục đầu. Không dùng AI. Báo cáo tháng giờ cũng có thể gồm nội dung ghi chú.'
+  },
   '주간 보고서에 다른 기록의 글도': {
     en: 'Text from other notes in the weekly report',
     ja: '週間レポートにほかのノートの文章も',
@@ -133,30 +157,6 @@ export default {
     ja: '以前入れた案内（snotion-record）があれば、このバージョンを初めて開いたときにdotmemoへ変えてお知らせします。自分で書き直した案内はそのまま残し、設定の「AI」で「入れ直す」を押すと変わります。',
     'zh-Hans': '如果以前添加过说明（snotion-record），首次打开此版本时会改为 dotmemo 并提示您。您自己修改过的说明保持不变，在设置的“AI”中点击“重新添加”即可更换。',
     vi: 'Nếu trước đây bạn đã thêm hướng dẫn (snotion-record), nó sẽ được đổi thành dotmemo khi mở phiên bản này lần đầu và ứng dụng báo cho bạn. Hướng dẫn bạn đã tự sửa được giữ nguyên. Bấm “Thêm lại” trong “AI” của Cài đặt để đổi.'
-  },
-  '구글 달력을 함께 보기': {
-    en: 'See Google Calendar too',
-    ja: 'Googleカレンダーも一緒に表示',
-    'zh-Hans': '一并查看 Google 日历',
-    vi: 'Xem cùng Google Lịch'
-  },
-  '구글 달력의 일정이 달력, 주간 시간표, 오늘 화면에 함께 보입니다. 설정의 ‘사내 모드’에서 구글 계정을 이으세요. 읽기만 하고 구글의 일정은 바꾸지 않으며, 사내 모드를 켜면 연결하지 않습니다.': {
-    en: 'Google Calendar events now appear in the calendar, the weekly timetable and Today. Connect your Google account under “Company mode” in Settings. DotMemo only reads the events and never changes them, and it doesn’t connect while company mode is on.',
-    ja: 'Googleカレンダーの予定が、カレンダー、週間の時間割、今日の画面に一緒に表示されます。設定の「社内モード」でGoogleアカウントに接続してください。読み取るだけでGoogleの予定は変更せず、社内モードをオンにすると接続しません。',
-    'zh-Hans': 'Google 日历的日程会一并显示在日历、周时间表和今天页面中。请在设置的“公司模式”中连接 Google 账号。只读取日程，不会更改；开启公司模式后不会连接。',
-    vi: 'Lịch Google nay hiện cùng trong lịch, thời gian biểu tuần và trang Hôm nay. Hãy kết nối tài khoản Google trong “Chế độ công ty” của Cài đặt. Ứng dụng chỉ đọc, không thay đổi lịch trên Google, và không kết nối khi bật chế độ công ty.'
-  },
-  '그림과 임베딩까지 보는 점검': {
-    en: 'The AI check covers images and embeddings',
-    ja: '画像と埋め込みも調べる確認',
-    'zh-Hans': '检查也涵盖图片和嵌入',
-    vi: 'Kiểm tra AI xem cả ảnh và embedding'
-  },
-  '설정의 ‘AI’에서 ‘점검’을 누르면 이은 서버의 모델이 그림을 읽는지, 임베딩이 되는지도 알려 줍니다. 숫자를 그린 작은 그림과 짧은 글만 보내고 기록은 보내지 않습니다.': {
-    en: '“Check” under “AI” in Settings now also tells you whether the connected server’s model reads images and whether embeddings work. It sends only a small picture of a number and a few words, never your notes.',
-    ja: '設定の「AI」で「確認」を押すと、接続したサーバーのモデルが画像を読めるか、埋め込みが使えるかもわかります。数字を描いた小さな画像と短い文章だけを送り、ノートは送りません。',
-    'zh-Hans': '在设置的“AI”中点击“检查”，还会告知所连服务器的模型能否读取图片、能否使用嵌入。只发送一张画有数字的小图片和简短文字，不会发送笔记。',
-    vi: 'Bấm “Kiểm tra” trong “AI” của Cài đặt sẽ cho biết thêm mô hình trên máy chủ có đọc được ảnh không và embedding có dùng được không. Chỉ gửi một ảnh nhỏ vẽ con số và vài từ ngắn, không gửi ghi chú.'
   },
   '말이나 그림으로 일정 등록': {
     en: 'Events from a sentence or a picture',

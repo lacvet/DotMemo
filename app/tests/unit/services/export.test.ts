@@ -142,6 +142,19 @@ describe('DOCX', () => {
 })
 
 describe('보고서의 두 단계 목록', () => {
+  it('본문에 바로 적은 HTML 상자는 Word에 그림으로 넣고, 그리지 못하면 띄어쓰기를 지켜 글로 넣는다', async () => {
+    const box = '<div style="background:#eee">\n교체 전까지\n80% 이하\n</div>'
+    const codes: string[] = []
+    const draw: RenderContext['draw'] = async (_, code) => { codes.push(code); return { mime: 'image/png', data: PNG } }
+    expect((await docx(box, { ...ctx, draw, drawHtml: true })).doc).toContain('<w:drawing>')
+    expect(codes).toEqual([box])
+    // 링크나 첨부 그림이 든 것, 모양을 정하지 않은 것, 다른 형식은 그대로 둔다
+    for (const x of [box.replace('교체', '<a href="https://a.kr">교체</a>'), '<div>교체</div>']) expect((await docx(x, { ...ctx, draw, drawHtml: true })).doc).not.toContain('<w:drawing>')
+    expect(await html(box, { ...ctx, draw })).toContain('background: #eee')
+    expect(codes).toHaveLength(1)
+    const { doc } = await docx(box, { ...ctx, draw: async () => null, drawHtml: true })
+    expect(doc).toContain('교체 전까지 80% 이하')
+  })
   it('날짜 아래에 적은 글이 Word와 복사한 글에서 한 단계 들어간다', async () => {
     const md = '## 금주 실적\n\n- 2026년 12월 21일\n  - 견적서 받음\n- 회의'
     const { doc } = await docx(md)

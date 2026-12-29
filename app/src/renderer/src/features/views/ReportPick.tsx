@@ -6,8 +6,8 @@ import { api, type Project } from '../../lib/api'
 import { queryClient, useProjects, useSettings, useViews } from '../../lib/queries'
 import { toastError } from '../../lib/toast'
 import { Dot } from '../../ui'
-import { NO_PROJECT, pickFromSettings } from './model/report'
-import { useReportView } from './page-view'
+import { NO_PROJECT, pickFromSettings, type TextPick, textOf, withText } from './model/report'
+import { type DraftKind, useReportView } from './page-view'
 import { Checkbox } from './parts'
 import { withSubs } from './ProjectMenu'
 import s from './report.module.css'
@@ -78,6 +78,19 @@ export function useReportPicks(): ReportPicks {
 
 export function Check({ on, onChange, depth = 0, disabled, children }: { on: boolean; onChange: (on: boolean) => void; depth?: number; disabled?: boolean; children: ReactNode }): ReactElement {
   return <label className={s.pick} data-off={disabled || undefined} style={depth ? { paddingLeft: depth * 20 } : undefined}><Checkbox checked={on} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />{children}</label>
+}
+/** 실적에 넣을 글. 그림과 줄이기는 넣을 글이 있을 때만 고른다 */
+export function TextPicks({ pick, kind, off }: { pick: ReportPick; kind: DraftKind; /** 실적을 뺐다 */ off: boolean }): ReactElement {
+  const { journal, notes, brief } = textOf(pick, kind)
+  const set = (change: Partial<TextPick>): void => savePick(withText(pick, kind, change))
+  return (
+    <>
+      <Check depth={1} disabled={off} on={journal} onChange={(on) => set({ journal: on })}>{tr('일지에 적은 글')}</Check>
+      <Check depth={1} disabled={off} on={notes} onChange={(on) => set({ notes: on })}>{tr('다른 기록에 적은 글')}</Check>
+      {notes && <Check depth={2} disabled={off} on={brief} onChange={(on) => set({ brief: on })}>{tr('결론이나 첫 문단만')}</Check>}
+      {(journal || (notes && !brief)) && <Check depth={1} disabled={off} on={pick.figures !== false} onChange={(on) => savePick({ ...pick, figures: on })}>{tr('그림, 표, 코드')}</Check>}
+    </>
+  )
 }
 export function ProjectPicks({ of: { projects, rows, all, without, setWithout } }: { of: ReportPicks }): ReactElement | null {
   const picked = useReportView((v) => v.picked)

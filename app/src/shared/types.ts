@@ -413,10 +413,14 @@ export interface ReportOptions {
   links?: boolean
   /** 주간 보고서의 제목에 적을 주차. 달력에 주차를 보일 때만 넣는다 */
   week?: number
-  /** 주간 보고서의 실적에 일지에 적은 글을 넣는다 */
+  /** 실적에 일지에 적은 글을 넣는다 */
   journal?: boolean
   /** 제목을 붙인 다른 기록에 적은 글도 넣는다 */
   notes?: boolean
+  /** 다른 기록의 글을 결론이나 첫 문단만 넣는다 */
+  brief?: boolean
+  /** 글과 함께 그림, 표, 코드도 넣는다. false일 때만 뺀다 */
+  figures?: boolean
   /** AI로 보낼 글이다. 보내지 않기로 한 태그가 붙은 기록을 뺀다 */
   forAi?: boolean
 }
@@ -742,6 +746,11 @@ export interface ReportPick {
   journal?: boolean
   /** 일지가 아닌 기록에 적은 글도 넣을지. 직접 켠 때만 넣는다. 1.6.0까지는 이 값을 모르고 그대로 둔다 */
   notes?: boolean
+  /** 다른 기록의 글을 줄여 넣을지, 그림·표·코드를 뺄지(false). 1.7.0까지는 이 값들을 모르고 그대로 둔다 */
+  brief?: boolean
+  figures?: boolean
+  /** 월간 보고서에 넣을 글. 주간과 따로 고른다. 한 달은 길어 줄여 넣는 것이 처음 값이다 */
+  month?: { journal?: boolean; notes?: boolean; brief?: boolean }
   /** 분기, 반기, 연간 정리. 뺀 것과 프로젝트마다 보일 줄(0은 모두). 5.20까지는 이 값을 모르고 그대로 둔다 */
   review?: { off: string[]; lines: number; blank: boolean }
 }

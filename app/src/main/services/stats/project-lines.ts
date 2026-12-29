@@ -8,7 +8,7 @@ import { plainInline } from '../../../shared/text'
 import type { ProjectLine, ProjectLines } from '../../../shared/types'
 import type { Sqlite } from '../../db/sqlite'
 import { lineMarks } from '../../repos/line-marks'
-import { clean } from './report'
+import { clean } from './clean'
 
 interface Row { id: string; title: string; date: string; pid: string | null; content: string }
 const HEADING = /^ {0,3}#{1,6}(?:[ \t]+|$)/

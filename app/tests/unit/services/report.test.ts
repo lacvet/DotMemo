@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { decisions } from '../../../src/main/services/stats/decisions'
-import { issuesOf, journalLines, journalsWithText, report } from '../../../src/main/services/stats/report'
+import { issuesOf } from '../../../src/main/services/stats/issues'
+import { bodyLines, type Figures, gist, noteBody } from '../../../src/main/services/stats/note-body'
+import { journalsWithText, report } from '../../../src/main/services/stats/report'
 import type { ReportOptions } from '../../../src/shared/types'
 import { openCore } from './helpers'
 
@@ -143,10 +145,17 @@ describe('일지에 적은 글을 주간 보고서에 넣기', () => {
       '| 품목 | 값 |', '|---|---|', '| 볼트 | 3 |', '', '이름 | 값', '--- | ---', '너트 | 4', '', '```', '코드', '```', '![그림](a/b.png)', '[견적서.pdf](x/견적서.pdf)', '[누리집](https://example.com) 봄', '---',
       '## 결정 사항', '- 가나상사로 한다', '설명', '## 이슈', '- 납기 지연', '### 자세히', '- 자재', '## 오후', '- 현장 방문'
     ]
-    const want = ['가나상사 견적서 받아 단가 비교표에 넣음', '품질 회의 자료 준비', '도면 두 장 고침', '순서 있는 줄', '1월 17일로 밀림', '발주 → 나 과제', '이대리 전화 옴', '참고', '상자 안의 글', '구버전 상자', '누리집 봄', '현장 방문']
-    expect(journalLines(md.join('\n')).map((x) => x.text)).toEqual(want)
-    expect(journalLines(md.join('\r\n')).map((x) => x.text)).toEqual(want)
-    expect(journalLines('# 2026년 12월 21일\n\n').map((x) => x.text)).toEqual([])
+    const lines = (content: string, figures: Figures = 'none'): string[] => bodyLines(noteBody(content, { title: '2026년 12월 21일', figures }))
+    const want = [
+      '- 가나상사 견적서 받아 **단가 비교표**에 넣음', '- 품질 회의 자료 준비', '  - 도면 두 장 고침', '1. 순서 있는 줄', '- 1월 17일로 밀림', '- 발주 → 나 과제', '- 이대리 전화 옴', '', '> [!note] 참고', '> 상자 안의 글', '',
+      '> 📝 **NOTE**', '> 구버전 상자', '', '- [누리집](https://example.com) 봄', '- **결정 사항**', '  - 설명', '- **오후**', '  - 현장 방문'
+    ]
+    expect(lines(md.join('\n'))).toEqual(want)
+    expect(lines(md.join('\r\n'))).toEqual(want)
+    expect(lines('# 2026년 12월 21일\n\n')).toEqual([])
+    // 표와 코드와 그림은 적은 그대로다
+    const all = lines(md.join('\n'), 'all').join('\n')
+    for (const x of ['\n\n| 품목 | 값 |\n|---|---|\n| 볼트 | 3 |\n\n이름 | 값\n--- | ---\n너트 | 4\n\n```\n코드\n```\n\n![그림](a/b.png)\n\n']) expect(all).toContain(x)
   })
   const week = async () => {
     const c = await openCore()
@@ -174,7 +183,9 @@ describe('일지에 적은 글을 주간 보고서에 넣기', () => {
     expect(part(off, '금주 실적')).toEqual(['### 가 과제', '- 2026년 12월 24일', '### 미분류', '- 품질 회의', '- 2026년 12월 21일', '- 2026년 12월 23일', '- 현장 메모', '- 2026-12-01'])
     expect(on.split('\n## 정한 것')[1]).toBe(off.split('\n## 정한 것')[1])
     expect(at({ sections: ['next'], journal: true })).toBe(at({ sections: ['next'] }))
-    expect(report(c.db, 'monthly', '2026-12-24', { journal: true }, '2026-12-24')).toBe(report(c.db, 'monthly', '2026-12-24', {}, '2026-12-24'))
+    // 월간도 고르면 넣고, 고르지 않으면 끝낸 할 일만 나온다
+    expect(part(report(c.db, 'monthly', '2026-12-24', {}, '2026-12-24'), '완료한 일')).toEqual(['### 미분류', '- 품질 회의 10:00'])
+    expect(part(report(c.db, 'monthly', '2026-12-24', { journal: true }, '2026-12-24'), '완료한 일')).toEqual(expect.arrayContaining(['- 2026년 12월 24일', '  - 현장 방문', '- 현장 메모']))
     // 글이 있는 일지의 수
     expect([journalsWithText(c.db, '2026-12-24'), journalsWithText(c.db, '2026-12-27', [A.id]), journalsWithText(c.db, '2026-12-24', [null]), journalsWithText(c.db, '2026-12-14')]).toEqual([3, 1, 2, 0])
     // 기록으로 남겨도 할 일이 늘지 않고, 다음 보고서에 되풀이되지 않는다

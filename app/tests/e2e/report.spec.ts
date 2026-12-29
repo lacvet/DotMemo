@@ -218,14 +218,14 @@ test('일지에 적은 글은 넣겠다고 한 때만 주간 보고서에 넣고
   await s.getByRole('button', { name: '복사', exact: true }).click()
   await expect.poll(async () => (await copied())![1]).toMatch(new RegExp(`<li>${name(monday)}\\s*<ul>\\s*<li>견적서 받아 비교표에 넣음</li>\\s*</ul>\\s*</li>`))
   expect((await copied())![0]).toContain(`- ${name(monday)}\n  - 견적서 받아 비교표에 넣음\n`)
-  // 금주 실적을 빼면 함께 빠지고, 월간에는 없다
+  // 금주 실적을 빼면 함께 빠지고, 월간은 따로 고른다
   await s.getByRole('checkbox', { name: '금주 실적' }).click()
   await expect(box).toBeDisabled()
   await expect(paper).not.toContainText('견적서')
   await s.getByRole('checkbox', { name: '금주 실적' }).click()
   await s.getByRole('radio', { name: '월간' }).click()
   await expect(heading('완료한 일')).toBeVisible()
-  await expect(box).toHaveCount(0)
+  await expect(box).not.toBeChecked()
   await expect(paper).not.toContainText('견적서')
   await s.getByRole('radio', { name: '주간' }).click()
 
@@ -270,6 +270,54 @@ test('제목을 붙인 기록에 적은 글도 골라서 넣고, 그 선택을 �
   await page.reload()
   await side().getByRole('button', { name: '보고서' }).click()
   await expect(item).toHaveText(['압력이 기준을 넘음'])
+})
+
+test('문단은 한 항목으로, 그림과 표와 HTML은 보이는 대로 넣고, 결론만 넣을 수도 있다', async () => {
+  await page.evaluate(async (day) => {
+    const n = window.snotion
+    const e = await n.entries.create({ title: '2호기 압력 점검', content: '', entryDate: day })
+    const c = document.createElement('canvas')
+    const blob = await new Promise<Blob>((r) => c.toBlob((b) => r(b!)))
+    const a = await n.attachments.addBytes(e.id, new Uint8Array(await blob.arrayBuffer()), '압력 그래프.png', 'image/png')
+    await n.entries.update(e.id, { content: [
+      '## 한 일', '압력을 세 번 쟀다.', '모두 기준을 넘었다.', '', `![압력 그래프](<${a.ref}>)`, '', '| 시각 | 압력 |', '|---|---|', '| 09:00 | 10.8 |', '',
+      '<div style="background:#FEF3C7">', '<b>주의</b>: 천천히 돌린다', '</div>', '', '## 결론', '밸브를 바꾼다.'
+    ].join('\n') })
+  }, today)
+  const s = screen('보고서')
+  const paper = s.getByRole('article')
+  const box = (name: string) => s.getByRole('checkbox', { name, exact: true })
+  await side().getByRole('button', { name: '보고서' }).click()
+  await expect(box('결론이나 첫 문단만')).toHaveCount(0)
+  await box('다른 기록에 적은 글').click()
+  await expect(paper.getByRole('listitem').filter({ hasText: /^압력을 세 번 쟀다\.\s*모두 기준을 넘었다\.$/ })).toHaveCount(1)
+  await expect.poll(() => paper.getByRole('img', { name: '압력 그래프' }).evaluate((x: HTMLImageElement) => x.naturalWidth)).toBeGreaterThan(0)
+  await expect(paper.getByRole('cell', { name: '10.8' })).toBeVisible()
+  // 원문은 숨기고 그린 것만 보인다
+  await expect(paper.locator('.raw .html img, .raw .html svg')).toBeVisible()
+  await expect(paper.locator('.raw pre')).toBeHidden()
+
+  // 좁은 창에서도 넓은 그림이 종이를 밀어내지 않는다
+  await page.setViewportSize({ width: 720, height: 700 })
+  await expect.poll(() => paper.evaluate((e) => { const x = e.closest('.edge')!; return x.scrollWidth - x.clientWidth })).toBeLessThanOrEqual(0)
+  await page.setViewportSize({ width: 1280, height: 800 })
+
+  await box('그림, 표, 코드').click()
+  await expect(paper.getByRole('img', { name: '압력 그래프' })).toHaveCount(0)
+  await expect(paper.getByRole('cell', { name: '10.8' })).toHaveCount(0)
+  await expect(paper).toContainText('모두 기준을 넘었다.')
+  await box('결론이나 첫 문단만').click()
+  await expect(paper).not.toContainText('모두 기준을 넘었다.')
+  await expect(paper).toContainText('밸브를 바꾼다.')
+
+  // 월간은 처음부터 결론만 넣는다
+  await s.getByRole('radio', { name: '월간' }).click()
+  await expect(heading('완료한 일')).toBeVisible()
+  await expect(paper).not.toContainText('밸브를 바꾼다.')
+  await box('다른 기록에 적은 글').click()
+  await expect(box('결론이나 첫 문단만')).toBeChecked()
+  await expect(paper).toContainText('밸브를 바꾼다.')
+  await expect(paper).not.toContainText('모두 기준을 넘었다.')
 })
 test('키보드로 보고서 종류를 옮겨도 초점이 고른 칸에 남는다', async () => {
   await add('점검', '이상 없음\n')

@@ -255,7 +255,8 @@ export class DocxParts {
     const out: ParagraphChild[] = []
     for (const n of nodes) {
       if (n.type === 'text') {
-        const text = n.value.replace(/[\r\n]+/g, fmt.font === this.mono ? ' ' : '')
+        // HTML로 적은 글에서는 줄이 바뀐 곳이 띄어쓰기다
+        const text = n.value.replace(/(\S)[\r\n]+(?=\S)/g, '$1 ').replace(/[\r\n]+/g, fmt.font === this.mono ? ' ' : '')
         if (text) out.push(this.text({ ...fmt, text }))
         continue
       }

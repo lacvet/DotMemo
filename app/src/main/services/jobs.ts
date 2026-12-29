@@ -21,6 +21,7 @@ import { type AddedVideos, addVideos, videosDir } from './data/videos'
 import { fileText, type FileTextArgs } from './file-search/batch'
 import { fileTextSave, type FileTextSaveArgs } from './file-search/save'
 import { inspectNotes } from './privacy'
+import type { ReportArgs } from './stats/report-of'
 import { review } from './stats/review'
 import { wordFrequency } from './stats/words'
 import { readTable } from './office/table-read'
@@ -82,6 +83,8 @@ export const jobs = {
       db.close()
     }
   },
+  /** 본문을 해석하는 부품은 이 작업에서만 불러온다 */
+  report: async (a: ReportArgs): Promise<string> => (await import('./stats/report-of')).reportOf(a),
   /** 한 해의 본문을 모두 읽는다 */
   review(a: { dataDir: string; from: string; to: string; projects?: (string | null)[]; hide?: string[] }) {
     const db = new Sqlite(layout(a.dataDir).db, { readOnly: true })

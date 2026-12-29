@@ -54,7 +54,7 @@ export class Exporter {
     private host: ExportHost
   ) {}
 
-  private context(entryId: string, together: ReadonlySet<string>, prefix: string): RenderContext {
+  private context(entryId: string, together: ReadonlySet<string>, prefix: string, format?: ExportFormat): RenderContext {
     const { core } = this
     this.titles ??= new Map(core.db.all<{ id: string; title: string }>("SELECT id, title FROM entries WHERE deleted_at IS NULL AND title <> '' ORDER BY updated_at").map((r) => [r.title.trim().toLowerCase(), r.id]))
     return {
@@ -74,7 +74,8 @@ export class Exporter {
         return b && { text: b.content.replace(/\s+/g, ' ').slice(0, 100), title: b.entryTitle }
       },
       mermaid: (code) => this.host.mermaid(code),
-      ...(this.host.draw && { draw: (kind: DrawKind, code: string) => this.host.draw!(kind, code) })
+      ...(this.host.draw && { draw: (kind: DrawKind, code: string) => this.host.draw!(kind, code) }),
+      drawHtml: format === 'docx'
     }
   }
   private names(entryId: string): Set<string> {
@@ -84,9 +85,9 @@ export class Exporter {
     return id ? (this.core.db.get<{ name: string }>('SELECT name FROM projects WHERE id = ?', [id])?.name ?? null) : null
   }
 
-  private async rendered(e: Entry, together: ReadonlySet<string>): Promise<RenderedEntry> {
+  private async rendered(e: Entry, together: ReadonlySet<string>, format: ExportFormat): Promise<RenderedEntry> {
     // 한 문서로 합칠 때만 id에 접두사를 붙인다. 제목과 각주의 id가 서로 겹치지 않게 한다.
-    const body = await render(e.content, this.context(e.id, together, together.size > 1 ? `e${[...together].indexOf(e.id)}-` : ''))
+    const body = await render(e.content, this.context(e.id, together, together.size > 1 ? `e${[...together].indexOf(e.id)}-` : '', format))
     dropSameTitle(body, e.title)
     return { id: e.id, title: e.title || tr('제목 없음'), date: e.entryDate, body }
   }
@@ -96,7 +97,7 @@ export class Exporter {
     const together = new Set(list.map((e) => e.id))
     const items: RenderedEntry[] = []
     for (const e of list) {
-      items.push(await this.rendered(e, together))
+      items.push(await this.rendered(e, together, format))
       // 기록이 많아도 저장과 화면이 멈추지 않게 한 건마다 다른 일에 차례를 준다
       await new Promise((r) => setImmediate(r))
     }
@@ -125,7 +126,7 @@ export class Exporter {
   /** 보고서처럼 기록이 아닌 Markdown */
   async markdown(md: string, format: ExportFormat, title: string, styleId: string): Promise<(string | Buffer)[]> {
     if (format === 'md') return [md]
-    const body = await render(md, this.context('', new Set(), ''))
+    const body = await render(md, this.context('', new Set(), '', format))
     const h1 = body.children.find((c) => c.type !== 'text' || c.value.trim())
     const own = h1?.type === 'element' && h1.tagName === 'h1'
     return this.emit([{ id: '', title: own ? '' : title, date: '', body }], format, styleId, title)

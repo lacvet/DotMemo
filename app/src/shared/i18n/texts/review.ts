@@ -53,6 +53,14 @@ export default {
   '넣을 내용 고르기': { en: 'Choose what to include', ja: '入れる内容を選択', 'zh-Hans': '选择要加入的内容', vi: 'Chọn nội dung' },
   '넣을 내용': { en: 'What to include', ja: '入れる内容', 'zh-Hans': '要加入的内容', vi: 'Nội dung đưa vào' },
   '다른 기록에 적은 글': { en: 'Text from other notes', ja: 'ほかのノートに書いた文章', 'zh-Hans': '其他笔记中写的内容', vi: 'Nội dung từ ghi chú khác' },
+  '결론이나 첫 문단만': { en: 'Conclusion or first paragraph only', ja: '結論か最初の段落だけ', 'zh-Hans': '仅结论或第一段', vi: 'Chỉ kết luận hoặc đoạn đầu' },
+  '그림, 표, 코드': { en: 'Pictures, tables and code', ja: '画像、表、コード', 'zh-Hans': '图片、表格和代码', vi: 'Hình, bảng và mã' },
+  '보고서를 복사했습니다. 그림은 이름만 들어갑니다. 그림까지 필요하면 Word로 저장하세요.': {
+    en: 'Report copied. Pictures are included as names only. To keep the pictures, save as Word.',
+    ja: 'レポートをコピーしました。画像は名前だけが入ります。画像も必要な場合はWordとして保存してください。',
+    'zh-Hans': '报告已复制。图片只包含名称。如需图片，请保存为 Word。',
+    vi: 'Đã sao chép báo cáo. Hình chỉ có tên. Nếu cần cả hình, hãy lưu thành Word.'
+  },
   '일지에 적은 글': { en: 'Text from journals', ja: '日誌に書いた文章', 'zh-Hans': '日志中写的内容', vi: 'Nội dung từ nhật ký' },
   '출처 링크': { en: 'Source links', ja: '出典リンク', 'zh-Hans': '来源链接', vi: 'Liên kết nguồn' },
   '화면에 보이기': { en: 'Show on screen', ja: '画面に表示', 'zh-Hans': '在屏幕上显示', vi: 'Hiện trên màn hình' },

@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { allTexts } from '../../../build/texts'
 import { HEAD } from '../../../src/main/services/stats/decisions'
-import { issuesOf } from '../../../src/main/services/stats/report'
+import { issuesOf } from '../../../src/main/services/stats/issues'
 import { type Lang, LANGS } from '../../../src/shared/i18n/langs'
 import { SAVED_REPORT } from '../../../src/shared/review'
 

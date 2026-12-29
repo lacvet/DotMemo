@@ -4,7 +4,7 @@
 /* 종류에 따라 기간의 글이 길어 다음 줄로 내려가도 '복사'가 늘 오른쪽 끝에 있게 한다 */
 .acts { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .cols { display: grid; grid-template-columns: minmax(0, 1fr) 248px; align-items: start; gap: 24px; max-width: 1120px; }
-.main { display: grid; gap: 12px; min-width: 0; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
 .hint { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 8px 4px 16px; border-radius: var(--r-lg); background: color-mix(in srgb, var(--text) 4%, transparent); font-size: 13px; }
 .hint > span { flex: 1; min-width: 0; }
 .paper { min-height: 240px; padding: 24px 32px 32px; border: 1px solid var(--border-soft); border-radius: var(--r-lg); }
@@ -36,7 +36,7 @@
   .cols { grid-template-columns: minmax(0, 1fr); }
   .cols { gap: 8px; }
   /* 긴 보고서 아래로 밀리지 않게 위에 접어 둔다 */
-  .side { position: static; order: -1; gap: 0 24px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .side { position: static; order: -1; align-items: start; gap: 0 24px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
   .side .fold { display: inline-flex; grid-column: 1 / -1; justify-self: start; }
   .side:not([data-open='true']) fieldset { display: none; }
   .side fieldset + fieldset { border-top: 0; }
