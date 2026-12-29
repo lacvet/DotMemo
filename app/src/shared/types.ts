@@ -409,8 +409,8 @@ export interface ReportOptions {
   sections?: ReportSection[]
   /** 넣을 프로젝트. null은 미분류. 빼면 모두 넣는다 */
   projects?: (string | null)[]
-  /** 줄 끝에 출처를 [[제목]]으로 단다 */
-  links?: boolean
+  /** 줄 끝에 출처를 [[제목]]으로 단다. 'id'면 제목 대신 기록의 id를 단다(AI의 요약에 근거를 이을 때) */
+  links?: boolean | 'id'
   /** 주간 보고서의 제목에 적을 주차. 달력에 주차를 보일 때만 넣는다 */
   week?: number
   /** 실적에 일지에 적은 글을 넣는다 */

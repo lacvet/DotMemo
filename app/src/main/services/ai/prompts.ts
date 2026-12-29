@@ -49,11 +49,25 @@ const DRAFT = `The app collected these items from the user's work notes for a wo
 Rewrite every item as one short, clear sentence or noun phrase fit for a work report, in the language of the item.
 Say only what the item says: never add results, achievements, numbers, dates, names or causes, and never change its state (an item still to do is not finished). Do not merge, drop or add items.
 Reply with JSON only, in this shape: {"items":[{"n":1,"text":"..."}]}`
+/** 보고서 맨 앞의 요약. 답을 읽고 근거를 확인하는 일은 brief.ts */
+const BRIEF_SCHEMA = {
+  name: 'brief',
+  schema: list('lines', { type: 'object', additionalProperties: false, required: ['text', 'from'], properties: { text: { type: 'string' }, from: { type: 'array', items: { type: 'integer' } } } })
+}
+const BRIEF_SHAPE = 'Reply with JSON only, in this shape: {"lines":[{"text":"...","from":[3,7]}]}'
+const BRIEF = `The <note> is a work report that the app made from the user's records. Headings group the facts. Each fact is "number. text"; the lines under a fact, up to the next number, belong to it.
+Write the summary for the top of this report, for a reader with ten seconds: what was finished, what was decided, and what is late or needs attention next. Write 3 to 5 lines, the most important first. Each line is one short sentence about one subject and may join facts that belong together.
+"from" lists the numbers of the facts the line says something about: 1 to 5 numbers, copied exactly.
+Say only what those facts say, and keep their own words for names and things. Keep their state: a fact under a heading such as in progress, to do or next week is not finished. Do not add up, count or estimate numbers. Do not judge or praise, and do not mention the period of the report.
+${BRIEF_SHAPE}`
+const BRIEF_AGAIN = `The <note> holds numbered summary lines, each made from a different part of one long work report. Pick the 3 most important ones for the top of the report, the most important first: what was finished, what was decided, what is late. Copy each line as it is. Never put two lines together and add nothing new.
+"from" holds the number of the line you picked, copied exactly.
+${BRIEF_SHAPE}`
 const JOBS: Record<Exclude<AiJob, 'ask'>, (say: string, today: string, tone: AiTone) => Told> = {
   draft: () => ({ task: DRAFT, schema: DRAFT_SCHEMA }),
   minutes: (_s, today) => ({ task: minutesTask(today), schema: MINUTES_SCHEMA }),
   summary: () => ({ task: `Summarize the text. First one sentence with the gist. Then up to 7 short bullet points with the important facts. Then, only if the text has them, what was decided. ${PLAIN}` }),
-  digest: () => ({ task: `These are several work notes. Combine them into one report grouped by project or subject. Under each, list what was done, what was decided and what is left to do, skipping empty groups and repeated items. Keep dates when they matter. ${PLAIN}` }),
+  digest: (say) => ({ task: say === 'again' ? BRIEF_AGAIN : BRIEF, schema: BRIEF_SCHEMA }),
   tasks: (_s, today) => ({
     task: `Today is ${today}. Find the things someone still has to do in the text. Skip what is already done (such as "- [x]"). Write each as one short action. Set "due" to YYYY-MM-DD only if the text gives a deadline (work out relative dates from the date of the note, else from today); otherwise null.\nReply with JSON only, in this shape: {"tasks":[{"name":"...","due":"2026-04-20"},{"name":"...","due":null}]}`,
     schema: { name: 'tasks', schema: list('tasks', { type: 'object', additionalProperties: false, required: ['name', 'due'], properties: { name: { type: 'string' }, due: { type: ['string', 'null'] } } }) }

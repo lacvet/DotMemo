@@ -65,11 +65,11 @@ export default {
     vi: 'Chọn “Sắp xếp bằng AI” từ menu “⋯” của ghi chú, thanh định dạng hiện ra khi chọn chữ, hoặc bảng lệnh. Chọn tóm tắt, tìm việc cần làm, trau chuốt, sắp thành bảng, đặt tiêu đề và thẻ, dịch, hoặc tự viết chỉ dẫn. Nếu đã chọn chữ thì chỉ phần đó được gửi. Bản trau chuốt tô màu chỗ thay đổi. Ghi chú không đổi cho tới khi bạn bấm nơi chèn, và [[Ctrl+Z]] sẽ hoàn tác. AI có thể sai nên hãy đọc trước khi chèn.'
   },
   '자주 시키는 말': { en: 'Instructions you use often', ja: 'よく頼むこと', 'zh-Hans': '常用指令', vi: 'Chỉ dẫn hay dùng' },
-  '‘AI로 정리’에서 시킬 말을 적고 ‘지시 저장’을 누르면 다음부터 눌러서 시킵니다. 저장한 지시는 설정의 ‘AI’에서 지웁니다. 보고서의 ‘⋯’ 메뉴에서도 화면에 보이는 보고서를 요약하거나 프로젝트별로 정리할 수 있습니다.': {
-    en: 'In “Tidy with AI”, write an instruction and click “Save instruction” to run it with a click next time. Remove saved instructions under “AI” in Settings. The “⋯” menu of a report can also summarize the report on screen or group it by project.',
-    ja: '「AIで整理」で頼むことを書き、「指示を保存」を押すと、次からは押すだけで頼めます。保存した指示は設定の「AI」で消します。レポートの「⋯」メニューからも、画面のレポートを要約したりプロジェクトごとにまとめたりできます。',
-    'zh-Hans': '在“用 AI 整理”中写下指令并点击“保存指令”，下次点一下即可执行。已保存的指令可在设置的“AI”中删除。在报告的“⋯”菜单中，也可以摘要屏幕上的报告或按项目归纳。',
-    vi: 'Trong “Sắp xếp bằng AI”, viết chỉ dẫn rồi bấm “Lưu chỉ dẫn” để lần sau chỉ cần bấm. Xóa chỉ dẫn đã lưu trong “AI” của Cài đặt. Menu “⋯” của báo cáo cũng tóm tắt được báo cáo đang xem hoặc gom theo dự án.'
+  '‘AI로 정리’에서 시킬 말을 적고 ‘지시 저장’을 누르면 다음부터 눌러서 시킵니다. 저장한 지시는 설정의 ‘AI’에서 지웁니다.': {
+    en: 'In “Tidy with AI”, write an instruction and click “Save instruction” to run it with a click next time. Remove saved instructions under “AI” in Settings.',
+    ja: '「AIで整理」で頼むことを書き、「指示を保存」を押すと、次からは押すだけで頼めます。保存した指示は設定の「AI」で消します。',
+    'zh-Hans': '在“用 AI 整理”中写下指令并点击“保存指令”，下次点一下即可执行。已保存的指令可在设置的“AI”中删除。',
+    vi: 'Trong “Sắp xếp bằng AI”, viết chỉ dẫn rồi bấm “Lưu chỉ dẫn” để lần sau chỉ cần bấm. Xóa chỉ dẫn đã lưu trong “AI” của Cài đặt.'
   },
   '명령 팔레트에서 ‘기록에 묻기’를 고르고 “압력 게이지는 언제 바꿨지?”처럼 묻습니다. 맞는 기록은 이 컴퓨터에서 찾고, 많아야 8개의 맞는 부분만 물음과 함께 보냅니다. 답의 번호는 근거로 보낸 기록이며 누르면 열립니다. 이어서 물을 수 있고, “내일 할 일로 넣어 줘”처럼 말하면 확인 카드가 나옵니다. 근거 기록을 열어 볼 때는 대화가 남고, 창을 닫으면 사라집니다. 남길 것은 새 기록으로 만드세요.': {
     en: 'Choose “Ask your notes” from the command palette and ask something like “When did we replace the pressure gauge?” Matching notes are found on this computer, and only the matching parts of up to 8 notes are sent with your question. The numbers in the answer are the notes that were sent. Click one to open it. You can ask follow-up questions, and saying “add it to tomorrow’s tasks” brings up a card to check. The conversation stays while you look at a note it used, and is gone once you close the window. Make a new note of anything you want to keep.',

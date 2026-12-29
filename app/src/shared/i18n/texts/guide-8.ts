@@ -2,6 +2,54 @@ import type { TextTable } from '.'
 
 /** 5.34.0부터 1.0.0까지의 가이드와 새로운 기능 */
 export default {
+  '보고서 맨 앞에 요약 넣기': {
+    en: 'Add a summary at the top of a report',
+    ja: 'レポートの先頭に要約を入れる',
+    'zh-Hans': '在报告开头加入摘要',
+    vi: 'Thêm tóm tắt ở đầu báo cáo'
+  },
+  '보고서의 ‘⋯’ 메뉴에서 ‘AI로 정리’를 열고 ‘맨 앞에 요약 넣기’를 누릅니다. 세 줄까지 쓰고, 줄마다 근거가 된 보고서의 줄과 기록을 보입니다. 기록을 눌러 확인하고 ‘요약으로 돌아가기’로 돌아옵니다. 그 알림이 사라졌으면 보고서에서 ‘AI로 정리’를 다시 여세요. 앱은 근거 번호, 숫자, 겹치는 말을 견주어 맞지 않는 줄을 뺍니다. 문장의 뜻이 맞는지까지는 알지 못하니 근거를 보고 쓰세요. 아래의 보고서는 앱이 만든 그대로입니다. ‘새 기록으로’ 만들면 근거가 기록 링크로 남고, ‘복사’한 글에는 링크를 넣지 않습니다.': {
+    en: 'Open “Tidy with AI” from a report’s “⋯” menu and choose “Add a summary at the top”. It writes up to three lines and shows the report lines and notes each one is based on. Click a note to check it, then come back with “Back to the summary”. If that notice is gone, open “Tidy with AI” from the report again. The app compares source numbers, figures and shared words, and leaves out lines that don’t match. It can’t tell whether the meaning is right, so check the sources before you use it. The report below stays exactly as the app made it. “As a new note” keeps the sources as links to notes; “Copy” leaves the links out.',
+    ja: 'レポートの「⋯」メニューから「AIで整理」を開き、「先頭に要約を入れる」を選びます。3行まで書き、行ごとに根拠になったレポートの行とノートを見せます。ノートを押して確かめ、「要約に戻る」で戻ります。その通知が消えていたら、レポートから「AIで整理」をもう一度開いてください。アプリは根拠の番号、数字、重なる言葉を比べ、合わない行を除きます。文の意味が正しいかまでは分からないので、根拠を見てから使ってください。下のレポートはアプリが作ったままです。「新しいノートに」すると根拠がノートのリンクとして残り、「コピー」した文章にはリンクを入れません。',
+    'zh-Hans': '从报告的“⋯”菜单打开“用 AI 整理”，选择“在开头加入摘要”。最多写三行，并显示每行所依据的报告内容和笔记。点击笔记核对后，用“返回摘要”回来。如果该提示已消失，请从报告中再次打开“用 AI 整理”。应用会比对依据编号、数字和相同的词语，去掉不符的行。应用无法判断句子的意思是否正确，请查看依据后再使用。下面的报告保持应用生成的原样。用“存为新笔记”会把依据保留为笔记链接，“复制”的文字不含链接。',
+    vi: 'Mở “Sắp xếp bằng AI” từ menu “⋯” của báo cáo và chọn “Thêm tóm tắt ở đầu”. Ứng dụng viết tối đa ba dòng, kèm dòng báo cáo và ghi chú làm căn cứ cho từng dòng. Bấm vào ghi chú để kiểm tra rồi bấm “Quay lại tóm tắt”. Nếu thông báo đó đã mất, hãy mở lại “Sắp xếp bằng AI” từ báo cáo. Ứng dụng so số thứ tự căn cứ, con số và từ trùng nhau, rồi bỏ dòng không khớp. Ứng dụng không biết ý của câu có đúng không, nên hãy xem căn cứ trước khi dùng. Báo cáo bên dưới giữ nguyên. “Thành ghi chú mới” giữ căn cứ dưới dạng liên kết, còn “Sao chép” không kèm liên kết.'
+  },
+  'Claude나 Codex에 복사해서 시키기': {
+    en: 'Copy to Claude or Codex',
+    ja: 'ClaudeやCodexにコピーして頼む',
+    'zh-Hans': '复制给 Claude 或 Codex',
+    vi: 'Sao chép sang Claude hoặc Codex'
+  },
+  'AI 서버를 잇지 않아도 됩니다. 보고서의 ‘⋯’ 메뉴에서 ‘Claude·Codex에 시킬 말 복사’를 누르면 지시와 보고서가 함께 복사됩니다. Claude나 Codex의 새 대화에 붙여 넣고, 받은 답을 통째로 복사해 앱의 칸에 넣고 ‘답 확인하기’를 누릅니다. 기록에서는 ‘AI로 정리’를 열고 ‘Claude · Codex’를 고릅니다. 앱은 아무 데도 보내지 않지만, 붙여 넣은 글은 그 AI의 서버로 갑니다. 회사가 허락한 곳에만 쓰세요.': {
+    en: 'You don’t need to connect an AI server. “Copy prompt for Claude or Codex” in a report’s “⋯” menu copies the prompt and the report together. Paste them into a new chat in Claude or Codex, copy the whole answer, put it in the box in the app and click “Check the answer”. In a note, open “Tidy with AI” and choose “Claude · Codex”. The app sends nothing, but what you paste goes to that AI’s servers. Use it only where your company allows.',
+    ja: 'AIサーバーにつながなくても使えます。レポートの「⋯」メニューの「Claude・Codexへの指示をコピー」を押すと、指示とレポートがまとめてコピーされます。ClaudeやCodexの新しい会話に貼り付け、受け取った回答を丸ごとコピーしてアプリの欄に入れ、「回答を確認」を押します。ノートでは「AIで整理」を開いて「Claude · Codex」を選びます。アプリはどこにも送りませんが、貼り付けた文章はそのAIのサーバーに渡ります。会社が許可したところでだけ使ってください。',
+    'zh-Hans': '不必连接 AI 服务器。在报告的“⋯”菜单中点击“复制给 Claude 或 Codex 的指令”，指令和报告会一起复制。粘贴到 Claude 或 Codex 的新对话中，再把完整的回答复制到应用的输入框，点击“检查回答”。在笔记中，打开“用 AI 整理”并选择“Claude · Codex”。应用不会发送任何内容，但粘贴的文字会传到该 AI 的服务器。请只在公司允许的地方使用。',
+    vi: 'Không cần kết nối máy chủ AI. “Sao chép chỉ dẫn cho Claude hoặc Codex” trong menu “⋯” của báo cáo sao chép cả chỉ dẫn và báo cáo. Dán vào cuộc trò chuyện mới của Claude hoặc Codex, sao chép toàn bộ câu trả lời vào ô trong ứng dụng rồi bấm “Kiểm tra câu trả lời”. Trong ghi chú, mở “Sắp xếp bằng AI” và chọn “Claude · Codex”. Ứng dụng không gửi gì, nhưng nội dung bạn dán sẽ đến máy chủ của AI đó. Chỉ dùng ở nơi công ty cho phép.'
+  },
+  '보고서 맨 앞에 근거가 달린 요약': {
+    en: 'A summary with sources at the top of a report',
+    ja: 'レポートの先頭に根拠つきの要約',
+    'zh-Hans': '在报告开头加入带依据的摘要',
+    vi: 'Tóm tắt có nguồn ở đầu báo cáo'
+  },
+  '보고서의 ‘⋯’ 메뉴에서 ‘AI로 정리’ → ‘맨 앞에 요약 넣기’를 누르면 세 줄까지 요약하고, 줄마다 근거가 된 기록을 답니다. 누르면 그 기록이 열립니다. 근거를 확인하지 못했거나 보고서에 없는 숫자가 든 줄은 빼고 몇 줄인지 알립니다. 아래의 보고서는 바꾸지 않습니다.': {
+    en: 'From a report’s “⋯” menu, choose “Tidy with AI” → “Add a summary at the top” to get up to three lines, each with the notes it is based on. Click a note to open it. Lines whose sources can’t be confirmed, or with numbers that aren’t in the report, are left out and you’re told how many. The report below is not changed.',
+    ja: 'レポートの「⋯」メニューで「AIで整理」→「先頭に要約を入れる」を選ぶと、3行までに要約し、行ごとに根拠のノートを付けます。押すとそのノートが開きます。根拠を確かめられない行や、レポートにない数字がある行は除き、何行除いたかを知らせます。下のレポートは変えません。',
+    'zh-Hans': '在报告的“⋯”菜单中选择“用 AI 整理”→“在开头加入摘要”，会写出最多三行摘要，每行都附上作为依据的笔记，点击即可打开。无法确认依据的行，或含有报告中没有的数字的行会被去掉，并告知去掉了几行。下面的报告不会改变。',
+    vi: 'Trong menu “⋯” của báo cáo, chọn “Sắp xếp bằng AI” → “Thêm tóm tắt ở đầu” để có tối đa ba dòng, mỗi dòng kèm ghi chú làm căn cứ. Bấm vào để mở ghi chú đó. Dòng không xác nhận được căn cứ hoặc có con số không có trong báo cáo sẽ bị bỏ, và ứng dụng cho biết đã bỏ mấy dòng. Phần báo cáo bên dưới không đổi.'
+  },
+  'Claude나 Codex에 시키기': {
+    en: 'Use Claude or Codex',
+    ja: 'ClaudeやCodexに頼む',
+    'zh-Hans': '交给 Claude 或 Codex',
+    vi: 'Nhờ Claude hoặc Codex'
+  },
+  'AI 서버가 없어도 됩니다. 보고서의 ‘⋯’ 메뉴에서 ‘Claude·Codex에 시킬 말 복사’를 누르면 지시와 보고서를 함께 복사합니다. 붙여 넣어 받은 답을 앱에 넣으면 똑같이 검사합니다. 기록의 ‘AI로 정리’에서도 됩니다.': {
+    en: 'No AI server needed. “Copy prompt for Claude or Codex” in a report’s “⋯” menu copies the prompt and the report together. Paste them there, bring the answer back, and the app checks it the same way. It also works from “Tidy with AI” in a note.',
+    ja: 'AIサーバーがなくても使えます。レポートの「⋯」メニューの「Claude・Codexへの指示をコピー」で、指示とレポートをまとめてコピーします。貼り付けて受け取った回答をアプリに入れると、同じように確かめます。ノートの「AIで整理」でも使えます。',
+    'zh-Hans': '不需要 AI 服务器。在报告的“⋯”菜单中点击“复制给 Claude 或 Codex 的指令”，会把指令和报告一起复制。粘贴过去，再把得到的回答放回应用，就会以同样方式检查。在笔记的“用 AI 整理”中也可以使用。',
+    vi: 'Không cần máy chủ AI. “Sao chép chỉ dẫn cho Claude hoặc Codex” trong menu “⋯” của báo cáo sao chép cả chỉ dẫn và báo cáo. Dán vào đó, mang câu trả lời về ứng dụng và nó được kiểm tra như nhau. Cũng dùng được từ “Sắp xếp bằng AI” trong ghi chú.'
+  },
   '보고서의 프로젝트 현황': {
     en: 'Project status in reports',
     ja: 'レポートのプロジェクトの状況',
@@ -109,54 +157,6 @@ export default {
     ja: 'AIが新しいノートを入れると、似たノートをこのコンピューター内で探して末尾にリンクします。自分で書いたノートでも、タグ欄を開くと合うタグが一番上に出ます。',
     'zh-Hans': 'AI 添加新笔记时，会在本机查找相似的笔记并在末尾添加链接。自己写的笔记，打开标签框时也会先显示合适的标签。',
     vi: 'Khi AI thêm ghi chú, ứng dụng tìm các ghi chú tương tự trên máy này và liên kết ở cuối. Với ghi chú bạn tự viết, ô thẻ cũng hiện các thẻ phù hợp trước.'
-  },
-  'AI에게 있는 기록도 고쳐 달라고 하기': {
-    en: 'Ask AI tools to change existing notes',
-    ja: '既存のノートもAIに直してもらえます',
-    'zh-Hans': '也可以让 AI 工具修改已有笔记',
-    vi: 'Nhờ công cụ AI sửa cả ghi chú đã có'
-  },
-  'Claude Code와 Codex에 “어제 회의 기록에 결정한 것 덧붙여 줘”, “제목이 점검 보고인 글을 표로 고쳐 줘”라고 하면 제목이나 날짜로 찾아 고칩니다. 처음에 앱이 한 번 묻고, 고치기 전의 글은 버전 기록에 남으며, 알림에서 바로 되돌립니다. 지우지는 못합니다.': {
-    en: 'Tell Claude Code or Codex “Add the decisions to yesterday’s meeting note” or “Turn the note titled Inspection report into a table”, and it finds the note by title or date and changes it. The app asks once first, keeps the earlier text in the version history, and lets you undo from the message. It can’t delete anything.',
-    ja: 'Claude CodeやCodexに「昨日の会議ノートに決定事項を追記して」「タイトルが点検報告のノートを表に直して」と頼むと、タイトルや日付で探して変更します。初回にアプリが一度確認し、変更前の内容は版の履歴に残り、通知からすぐに元に戻せます。削除はできません。',
-    'zh-Hans': '对 Claude Code 或 Codex 说“在昨天的会议笔记中补充决定事项”“把标题为检查报告的笔记改成表格”，即可按标题或日期查找并修改。首次使用时应用会询问一次，修改前的内容保留在版本历史中，可在提示中立即撤销。不能删除。',
-    vi: 'Nói với Claude Code hoặc Codex “Thêm các quyết định vào ghi chú họp hôm qua” hay “Sửa ghi chú có tiêu đề Báo cáo kiểm tra thành bảng”, công cụ sẽ tìm theo tiêu đề hoặc ngày rồi sửa. Ứng dụng hỏi một lần lúc đầu, giữ nội dung cũ trong lịch sử phiên bản và cho hoàn tác ngay từ thông báo. Không thể xóa.'
-  },
-  'SVG와 HTML 코드도 그림으로': {
-    en: 'SVG and HTML code shown as pictures',
-    ja: 'SVGやHTMLのコードも図で表示',
-    'zh-Hans': 'SVG 和 HTML 代码显示为图片',
-    vi: 'Mã SVG và HTML hiện thành hình'
-  },
-  '본문의 코드 블록에 SVG나 모양을 정한 HTML을 넣으면 그림으로 보입니다. PDF, Word, HTML로 내보내도 그림으로 들어갑니다. 코드에 든 스크립트는 돌지 않고, 바깥 주소에도 연결하지 않습니다.': {
-    en: 'Put SVG or styled HTML in a code block and it shows as a picture. It also goes into PDF, Word and HTML exports as a picture. Scripts in the code never run and nothing is loaded from the internet.',
-    ja: '本文のコードブロックにSVGやスタイル付きのHTMLを入れると図として表示します。PDF、Word、HTMLへの書き出しにも図として入ります。コード内のスクリプトは動かず、外部のアドレスにも接続しません。',
-    'zh-Hans': '在正文的代码块中放入 SVG 或带样式的 HTML，即可显示为图片。导出为 PDF、Word、HTML 时也会作为图片放入。代码中的脚本不会运行，也不会连接外部地址。',
-    vi: 'Đặt SVG hoặc HTML có định dạng vào khối mã, ứng dụng sẽ hiện thành hình. Khi xuất ra PDF, Word và HTML cũng là hình. Tập lệnh trong mã không chạy và không kết nối ra địa chỉ bên ngoài.'
-  },
-  '구성도의 글이 상자 안에': {
-    en: 'Diagram text stays inside its box',
-    ja: '構成図の文字が枠に収まります',
-    'zh-Hans': '结构图文字不再超出方框',
-    vi: 'Chữ trong sơ đồ nằm gọn trong ô'
-  },
-  'Mermaid 구성도의 상자가 작아 글과 겹치던 것을 고쳤습니다. 넓은 구성도는 읽을 수 있는 크기로 두고 옆으로 밀어 봅니다.': {
-    en: 'Boxes in Mermaid diagrams were too small and overlapped their text. This is fixed. Wide diagrams stay at a readable size, and you scroll sideways to see the rest.',
-    ja: 'Mermaidの構成図で枠が小さく文字と重なっていた問題を直しました。横に広い図は読める大きさのまま表示し、横にスクロールして見ます。',
-    'zh-Hans': '修复了 Mermaid 结构图方框过小、与文字重叠的问题。较宽的结构图保持可读大小，可左右滚动查看。',
-    vi: 'Đã sửa lỗi ô trong sơ đồ Mermaid quá nhỏ nên chồng lên chữ. Sơ đồ rộng giữ kích thước đọc được và bạn cuộn ngang để xem.'
-  },
-  '첫 캡처도 바로': {
-    en: 'The first capture appears right away',
-    ja: '最初のキャプチャもすぐに',
-    'zh-Hans': '首次截图也立即显示',
-    vi: 'Lần chụp đầu tiên cũng hiện ngay'
-  },
-  '캡처 창이 느리게 뜨는 PC에서는 창을 미리 준비해 두어 첫 캡처도 누르자마자 뜹니다. 준비해 두는 동안 모니터 한 대에 메모리를 약 50MB 씁니다. 설정의 ‘도구’에서 늘 켜거나 끕니다.': {
-    en: 'On a PC where the capture window opens slowly, the app keeps it ready so even the first capture appears at once. It uses about 50 MB of memory per display while ready. Turn it always on or off under “Tools” in Settings.',
-    ja: 'キャプチャ画面の表示が遅いPCでは、画面を前もって準備しておき、最初のキャプチャもすぐに表示します。準備している間、モニター1台につき約50MBのメモリを使います。設定の「ツール」で常にオン、またはオフにできます。',
-    'zh-Hans': '在截图窗口打开较慢的电脑上，应用会预先准备窗口，首次截图也能立即显示。准备期间每台显示器约占用 50 MB 内存。可在设置的“工具”中选择始终开启或关闭。',
-    vi: 'Trên máy mở cửa sổ chụp chậm, ứng dụng chuẩn bị sẵn cửa sổ để lần chụp đầu tiên cũng hiện ngay. Khi chuẩn bị sẵn, mỗi màn hình dùng khoảng 50 MB bộ nhớ. Chọn luôn bật hoặc tắt trong mục “Công cụ” của Cài đặt.'
   },
   '말이나 그림으로 일정 등록': {
     en: 'Events from a sentence or a picture',

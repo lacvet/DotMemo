@@ -14,6 +14,7 @@ import type { Core } from '../../core'
 import { lineMarks } from '../../repos/line-marks'
 import { clean, splitWhen } from '../stats/clean'
 import { review } from '../stats/review'
+import { faithful } from './faithful'
 import { tokens } from './prompts'
 import { hiddenFromAi } from './skip'
 
@@ -127,12 +128,6 @@ export function readDraft(batch: readonly AiPart[], v: { items?: unknown } | nul
   return items.filter((x) => sent.has(x.n))
 }
 
-const numbers = (text: string): string[] => text.replace(/(?<=\d),(?=\d{3})/g, '').match(/\d+(?:\.\d+)*/g) ?? []
-/** 원래 글에 없는 숫자를 적었거나 훨씬 길어졌으면 지어낸 것이 섞였다고 본다 */
-const faithful = (from: string, to: string): boolean => {
-  const have = new Set(numbers(from))
-  return numbers(to).every((x) => have.has(x)) && to.length <= from.length * 3 + 60
-}
 const HEADS = (): Record<DraftSection, string> => ({ done: tr('끝낸 일'), decisions: tr('이 기간에 정한 것'), open: tr('남은 일'), events: tr('일정') })
 
 /** 답의 문장을 모은 자리에 끼운다. 답에 없거나 믿을 수 없는 줄은 원래 글을 둔다. kept는 그런 줄의 수 */

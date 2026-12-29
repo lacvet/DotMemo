@@ -1,6 +1,6 @@
 /** 보고서의 머리글: 종류와 기간을 고르고, 저장하거나 복사한다 */
 import { type Msg, named, tr, trLater } from '../../../../shared/i18n'
-import { ChevronLeft, ChevronRight, Copy, Ellipsis, FileChartColumn, FileDown, FileInput, FilePenLine, Sheet, Table2, Sparkles } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ClipboardCopy, Copy, Ellipsis, FileChartColumn, FileDown, FileInput, FilePenLine, Sheet, Table2, Sparkles } from 'lucide-react'
 import { useEffect, useRef, type ReactElement, type ReactNode } from 'react'
 import { REVIEW_TITLE } from '../../../../shared/review-kinds'
 import type { ExportFormat } from '../../lib/api'
@@ -53,7 +53,7 @@ export function ReportHead({ label, ready, acts }: { label: ReactNode; ready: bo
       <div className={s.acts}>
         <Button icon={FileDown} disabled={!ready} onClick={acts.file('docx')}>{tr('Word로 저장')}</Button>
         <Button icon={FileInput} disabled={!ready} onClick={acts.keep}>{tr('기록으로 남기기')}</Button>
-        <Menu align="end" trigger={<IconButton icon={Ellipsis} label={tr('다른 형식으로 저장하거나 복사')} disabled={!ready} />} items={[...copies(acts), { separator: true }, { label: tr('AI로 정리'), icon: Sparkles, onSelect: acts.ai }, { label: tr('회사 양식에 채우기…'), icon: FilePenLine, onSelect: acts.form }, ...(acts.fileTable ? [{ label: tr('Excel로 저장'), icon: Sheet, onSelect: acts.fileTable }] : []), ...OTHERS.map(([f, name]) => ({ label: tr(name), icon: FileDown, onSelect: acts.file(f) }))]} />
+        <Menu align="end" trigger={<IconButton icon={Ellipsis} label={tr('다른 형식으로 저장하거나 복사')} disabled={!ready} />} items={[...copies(acts), { separator: true }, { label: tr('AI로 정리'), icon: Sparkles, onSelect: acts.ai }, { label: tr('Claude·Codex에 시킬 말 복사'), icon: ClipboardCopy, onSelect: acts.askOut }, { label: tr('회사 양식에 채우기…'), icon: FilePenLine, onSelect: acts.form }, ...(acts.fileTable ? [{ label: tr('Excel로 저장'), icon: Sheet, onSelect: acts.fileTable }] : []), ...OTHERS.map(([f, name]) => ({ label: tr(name), icon: FileDown, onSelect: acts.file(f) }))]} />
         <Button variant="primary" icon={Copy} disabled={!ready} onClick={acts.copy}>{tr('복사')}</Button>
       </div>
     </header>

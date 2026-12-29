@@ -21,6 +21,7 @@ const files: readonly { default: Chapter }[] = await Promise.all([
   import('./voice'),
   import('./speech'),
   import('./report'),
+  import('./brief'),
   import('./backup'),
   import('./sync'),
   import('./offline')

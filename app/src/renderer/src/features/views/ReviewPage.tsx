@@ -57,9 +57,9 @@ export default function ReviewPage({ kind }: { kind: ReviewKind }): ReactElement
   const title = of.titled(month ? `${period.title} ${monthName(month)}` : period.title)
   // 쓰던 기록을 저장한 뒤에 다시 읽어 마지막 내용까지 넣는다
   const read = async (forAi?: boolean): Promise<Review> => onlyMonth(await api.stats.review(period.from, period.to, chosen, forAi), month)
-  const { busy, acts } = useReportActs(title, period, async (forAi) => {
-    const d = await read(forAi)
-    return reviewMarkdown(d, shape(d))
+  const { busy, acts } = useReportActs(title, period, async (how) => {
+    const d = await read(how?.forAi)
+    return reviewMarkdown(d, { ...shape(d), ids: !!how?.links })
   }, async () => reviewRows(await read(), parts))
   const empty = !!q.data && !q.data.projects.length
   return (

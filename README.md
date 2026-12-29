@@ -61,6 +61,7 @@
 - Optional AI: summarize, extract tasks, polish, make tables, translate
 - **AI**: Write "meeting Tuesday 3 pm, business trip Thursday for three days", or capture a picture of a schedule, and get event and task cards to confirm. Text is read from pictures on your computer; the picture itself is not sent
 - **AI**: Ask your notes and keep asking; draft meeting minutes from a transcript, and a summary of your day or week
+- **AI**: Put up to three summary lines at the top of a report, each with the notes it is based on; lines without a confirmed source are left out. No server? Copy the prompt to Claude or Codex and paste the answer back
 - **AI**: Let Claude Code or Codex on your computer add notes, events, tasks, journal lines and days off, find and edit an existing note, or write a report with diagrams, in the tone you choose. Projects, tags and related notes are matched to what you already have. Add the guide in **Settings → AI**
 - Import from and export to Obsidian, Notion, Logseq, Joplin and Evernote formats
 - Export to Markdown, PDF, Word, HTML, PNG, text, CSV and Excel; import Excel/CSV tables
@@ -127,6 +128,7 @@ Data leaves, or can be read elsewhere, only in these cases:
 | You turn on sync | Entries and attachments are written, **unencrypted**, to the folder you choose. If another service copies that folder, your data goes with it. |
 | You click a web or mail link | Your browser or mail app opens it. Company mode or policy can restrict this. |
 | You export, share or back up | Files go where you save them. |
+| You copy a prompt for Claude or Codex | The app only puts the text on your clipboard. What you paste goes to that provider, under its terms. |
 | You add the optional guide for an AI assistant on your computer | What you tell that assistant is handled by the assistant's provider, under its terms. |
 
 Data folder: `~/Library/Application Support/SNotion` (macOS), `%AppData%\SNotion` (Windows). The app lock hides the screen but does not encrypt your files. Only password-protected backups are encrypted by password; clipboard history is stored encrypted.
@@ -177,7 +179,7 @@ Issues and pull requests are welcome.
 ## Known limits
 
 - **On a real Windows PC, only an earlier version, S-Notion 5.30.0, has been used** (installing and everyday use, by one person). DotMemo 1.x has not been checked on Windows yet. The automated tests run on macOS, where the Windows builds are also made.
-- **AI has been tested only against a fake test server**, not a real vLLM server or model.
+- **AI has been tested mostly against a fake test server.** Report summaries were also measured with one real model (Qwen 35B on Ollama, made-up reports). A real vLLM server has not been checked.
 - **Google Calendar has been tested only against a fake Google server**, not with a real Google account.
 - Import and export were tested with files made from the published formats, not with real exports from those apps.
 - Transcription accuracy was measured only with computer-generated speech, and transcripts contain mistakes.

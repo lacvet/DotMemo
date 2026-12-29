@@ -1,0 +1,21 @@
+.brief { display: grid; gap: 12px; padding: 16px 20px; border-radius: var(--r-lg); background: var(--accent-soft); }
+.brief h2 { margin: 0; font-size: 15px; line-height: 20px; font-weight: 700; }
+.lines, .facts { display: grid; margin: 0; padding: 0; list-style: none; }
+.lines { gap: 14px; }
+.lines > li { display: grid; gap: 4px; min-width: 0; }
+.lines p { margin: 0; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; user-select: text; }
+.facts { gap: 2px; font-size: 13px; line-height: 20px; color: var(--text-muted); }
+.facts > li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-width: 0; }
+.where { flex: none; font-size: 12px; }
+.where:not(:empty)::after { content: ' ›'; }
+.fact { color: var(--text); min-width: 0; overflow-wrap: anywhere; user-select: text; }
+.facts button { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; min-height: 24px; padding: 0 6px; border-radius: var(--r-sm); color: var(--link); }
+.facts button:hover { background: var(--hover); }
+.facts button svg { flex: none; }
+.facts time { flex: none; color: var(--text-muted); }
+.steps { display: grid; gap: 4px; margin: 0; padding-left: 20px; line-height: 1.6; }
+.paste { display: grid; gap: 12px; }
+.paste textarea { min-height: 220px; font-size: 14px; }
+.by { display: grid; justify-items: start; gap: 8px; }
+.by p { margin: 0; }
+.join { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }

@@ -7,10 +7,12 @@ import { useCommand } from '../../lib/shortcuts'
 import { currentEntryId, useUi } from '../../lib/store'
 import { toast } from '../../lib/toast'
 import { tr } from '../../../../shared/i18n'
-import { forgetTalk } from './kept'
+import { forgetTalk, useBrief } from './kept'
 import type { AiMade } from './planned'
 
-export interface AiReport { title: string; make(): Promise<string> }
+/** forAi: AI로 보낼 글 · links: 줄 끝에 기록의 id를 단다 */
+export interface MakeHow { forAi?: boolean; links?: 'id' }
+export interface AiReport { title: string; make(how?: MakeHow): Promise<string> }
 export interface PlanAsk {
   text?: string
   /** 글이 그림에서 읽은 것이다. 보내기 전에 살펴보게 한다 */
@@ -27,7 +29,7 @@ export interface PlanAsk {
   onLeft?(done: boolean): void
 }
 export type { AiMade }
-export type AiAsk = { entryId: string } | { report: AiReport } | { ask: true }
+export type AiAsk = { entryId: string } | { report: AiReport; /** 열자마자 요약을 시킬 지시를 복사한다 */ copy?: boolean } | { ask: true }
 
 /** more: 일정 창이 열려 있는 동안 온 것. 창을 새로 열면 적어 둔 글이 사라지므로 창이 받아 잇는다 */
 const useAiAsk = create<{ ask: AiAsk | { plan: PlanAsk } | null; more: PlanAsk[] }>()(() => ({ ask: null, more: [] }))
@@ -45,7 +47,14 @@ export const openPlan = (plan: PlanAsk = {}): void => {
 }
 const close = (done?: boolean): void => {
   forgetTalk()
+  useBrief.setState({ kept: null })
   show(null, done)
+}
+/** 요약을 남긴 채 창을 비키고 근거 기록을 연다. 같은 보고서에서 다시 열어도 이어진다 */
+export function lookFrom(entryId: string, report: AiReport): void {
+  show(null)
+  useUi.getState().openEntry(entryId)
+  toast(tr('요약은 남아 있습니다.'), { label: tr('요약으로 돌아가기'), run: () => openAi({ report }) })
 }
 /** 대화를 남긴 채 창을 비키고 근거 기록을 연다. ‘기록에 묻기’를 다시 열어도 이어진다 */
 export function lookAt(entryId: string): void {

@@ -49,6 +49,8 @@ export function aiApi({ core, rules, announce, onLock, readPicture }: AiParts) {
       pick: async (ids) => (await get()).pick(ids),
       draft: async (span, date) => (await get()).draft(span, date),
       find: async (id, question) => (await get()).find(id, question),
+      sheet: async (r) => (await get()).sheet(r),
+      readSheet: async (r, answer) => (await get()).readSheet(r, answer),
       run: async (r) => (await get()).run(r),
       lookUp: async (id, question, before) => (await get()).lookUp(id, question, before),
       talk: async (r) => (await get()).talk(r),

@@ -1,6 +1,7 @@
 /** 글 묶음을 더하면 여기에 적는다 */
 export { default as agent } from './agent.ts'
 export { default as agentEdit } from './agent-edit.ts'
+export { default as aiBrief } from './ai-brief.ts'
 export { default as aiFit } from './ai-fit.ts'
 export { default as ai } from './ai.ts'
 export { default as aiMinutes } from './ai-minutes.ts'

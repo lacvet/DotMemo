@@ -443,7 +443,7 @@ export const API_SHAPE: Shape = {
   tables: { read: true, create: true, cancel: true, undo: true, last: true },
   notesIn: { inspect: true, run: true, cancel: true },
   ai: {
-    state: true, models: true, save: true, forget: true, pick: true, draft: true, find: true, run: true, stop: true,
+    state: true, models: true, save: true, forget: true, pick: true, draft: true, find: true, run: true, sheet: true, readSheet: true, stop: true,
     lookUp: true, talk: true, plan: true, ready: true, readPicture: true, check: true
   },
   agentGuide: { state: true, install: true, refresh: true, remove: true, text: true },

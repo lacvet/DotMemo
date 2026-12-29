@@ -143,6 +143,8 @@ export interface ReviewShape {
   open(projectId: string | null): boolean
   /** 화면에 보이는 줄. 화면과 글이 같은 함수를 쓴다 */
   lines(projectId: string | null, part: ReviewPart, list: readonly ReviewLine[]): { shown: ReviewLine[]; hidden: number }
+  /** 줄 끝에 기록의 id를 [[id]]로 단다 */
+  ids?: boolean
 }
 /** 화면의 글은 기호를 뗀 것이다. '5*3과 6*4'의 별표가 기울임이 되어 '53과 64'로 나가지 않게 한다 */
 const literal = (text: string): string => text.replace(/(?<=[\p{L}\p{N}])\*(?=[\p{L}\p{N}])/gu, '\\*')
@@ -168,7 +170,7 @@ export function reviewMarkdown(r: Review, s: ReviewShape): string {
     for (const { id } of parts) {
       if (!p[id].length) continue
       const { shown, hidden } = s.lines(p.id, id, p[id])
-      out.push('', `### ${labelOf(id)} ${num(countOf(p[id]))}`, ...shown.map((l) => `- ${literal(lineText(l))} (${l.dates.length > 1 ? listed([tr('{n}번', { n: l.dates.length }), whenOf(l)]) : whenOf(l)})`))
+      out.push('', `### ${labelOf(id)} ${num(countOf(p[id]))}`, ...shown.map((l) => `- ${literal(lineText(l))} (${l.dates.length > 1 ? listed([tr('{n}번', { n: l.dates.length }), whenOf(l)]) : whenOf(l)})${s.ids ? ` [[${l.entryId}]]` : ''}`))
       if (hidden) out.push(`- ${tr('그 밖에 {n}줄', { n: num(hidden) })}`)
     }
     if (s.blank) out.push('', `### ${tr('달라진 점')}`, '- ')

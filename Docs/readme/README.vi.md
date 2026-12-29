@@ -61,6 +61,7 @@
 - AI tùy chọn: tóm tắt, rút ra việc cần làm, chỉnh văn, lập bảng, dịch
 - **AI**: Viết “họp thứ Ba 15 giờ, công tác ba ngày từ thứ Năm”, hoặc chụp màn hình có lịch, để nhận thẻ sự kiện và công việc; chỉ được lưu khi bạn xác nhận. Chữ trong ảnh được đọc ngay trên máy, ảnh không được gửi đi
 - **AI**: Hỏi trên ghi chú và hỏi tiếp; soạn biên bản họp từ bản chép lời, và bản tóm tắt ngày hoặc tuần
+- **AI**: Thêm tối đa ba dòng tóm tắt ở đầu báo cáo, mỗi dòng kèm ghi chú làm căn cứ; dòng không xác nhận được căn cứ sẽ bị bỏ. Không có máy chủ? Sao chép chỉ dẫn cho Claude hoặc Codex rồi dán câu trả lời trở lại
 - **AI**: Nhờ Claude Code hoặc Codex trên máy thêm ghi chú, lịch, việc, nhật ký và ngày phép, tìm và sửa ghi chú đã có, hoặc viết báo cáo có sơ đồ theo giọng văn bạn chọn. Dự án, thẻ và ghi chú liên quan được khớp với những gì đã có. Thêm hướng dẫn trong **Cài đặt → AI**
 - Nhập và xuất theo định dạng Obsidian, Notion, Logseq, Joplin, Evernote
 - Xuất Markdown, PDF, Word, HTML, PNG, văn bản, CSV, Excel; nhập bảng Excel/CSV
@@ -127,6 +128,7 @@ Dữ liệu chỉ rời máy, hoặc có thể bị đọc ở nơi khác, trong
 | Bạn bật đồng bộ | Ghi chú và tệp đính kèm được ghi **không mã hóa** vào thư mục bạn chọn. Nếu dịch vụ khác sao chép thư mục đó, dữ liệu đi theo. |
 | Bạn bấm liên kết web hoặc thư | Trình duyệt hoặc ứng dụng thư sẽ mở. Có thể hạn chế bằng chế độ công ty hoặc chính sách. |
 | Xuất, chia sẻ, sao lưu | Tệp được lưu vào nơi bạn chọn. |
+| Khi bạn sao chép chỉ dẫn cho Claude hoặc Codex | Ứng dụng chỉ đưa chữ vào khay nhớ tạm. Nội dung bạn dán được xử lý theo điều khoản của nhà cung cấp đó. |
 | Bạn tự thêm hướng dẫn cho trợ lý AI trên máy | Điều bạn nói với trợ lý được xử lý theo điều khoản của nhà cung cấp trợ lý. |
 
 Thư mục dữ liệu: `~/Library/Application Support/SNotion` (macOS), `%AppData%\SNotion` (Windows). Khóa ứng dụng chỉ che màn hình, không mã hóa tệp. Chỉ bản sao lưu có mật khẩu được mã hóa bằng mật khẩu; lịch sử bộ nhớ tạm được lưu dạng mã hóa.
@@ -177,7 +179,7 @@ Hoan nghênh issue và pull request.
 ## Hạn chế đã biết
 
 - **Trên máy Windows thật mới chỉ kiểm tra việc cài đặt và cách dùng cơ bản của bản cũ S-Notion 5.30.0** (một người dùng thử). DotMemo 1.x chưa được kiểm tra trên Windows. Kiểm thử tự động chạy trên macOS, và bản Windows cũng được đóng gói trên macOS.
-- **Tính năng AI mới chỉ thử với máy chủ giả lập**, chưa thử với máy chủ vLLM và mô hình thật.
+- **Tính năng AI chủ yếu được thử với máy chủ giả lập.** Riêng tóm tắt báo cáo đã đo với một mô hình thật (Qwen 35B trên Ollama, báo cáo bịa). Chưa thử với máy chủ vLLM thật.
 - **Google Lịch mới chỉ thử với máy chủ giả lập**, chưa thử với tài khoản Google thật.
 - Nhập và xuất được thử bằng tệp tạo theo định dạng công bố, chưa thử với dữ liệu xuất thật từ các ứng dụng đó.
 - Độ chính xác chép lời chỉ đo bằng giọng tổng hợp; bản chép có lỗi.

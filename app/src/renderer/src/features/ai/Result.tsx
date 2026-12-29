@@ -2,6 +2,7 @@
 import { ChevronDown, Copy, FilePlus2, RotateCcw } from 'lucide-react'
 import { type ReactElement, type ReactNode, useEffect, useMemo, useState } from 'react'
 import { type AiTask, taskLines } from '../../../../shared/ai'
+import { type BriefLine, withBrief } from '../../../../shared/ai-brief'
 import { tr } from '../../../../shared/i18n'
 import { matchTag } from '../../../../shared/match-name'
 import { api } from '../../lib/api'
@@ -11,21 +12,26 @@ import { Button, Checkbox, Menu, Segmented } from '../../ui'
 import { type Held, MarkdownView, type PutWhere } from '../editor'
 import { checkText } from '../privacy'
 import { Frame } from '../settings/parts'
+import { BriefView } from './BriefView'
 import { copyMd, type Done, newEntry } from './AiDialog'
 import s from './ai.module.css'
 
-interface Props { done: Done; title: string; entryId: string | null; held: Held | null; picked: boolean; onAgain(): void; onBack(): void; onClose(): void }
+interface Props { done: Done; title: string; entryId: string | null; held: Held | null; picked: boolean; onAgain(): void; onBack(): void; onClose(): void; /** 근거 기록을 연다 */ onOpen(entryId: string): void }
 
 /** 고른 글을 고쳐 쓴 것이라, 바꿀 수 없으면 바로 아래에 둔다 */
 const ADDS_BELOW: ReadonlySet<string> = new Set(['polish', 'translate', 'custom', 'table'])
 
-export function Result({ done, title, entryId, held, picked, onAgain, onBack, onClose }: Props): ReactElement {
+export function Result({ done, title, entryId, held, picked, onAgain, onBack, onClose, onOpen }: Props): ReactElement {
   const { job, result, parts, masked } = done
   const { data: entry } = useEntry(entryId)
   const compare = job === 'polish'
   const [view, setView] = useState<'diff' | 'text'>(compare ? 'diff' : 'text')
   const [off, setOff] = useState<ReadonlySet<AiTask>>(new Set())
-  const text = result.tasks ? taskLines(result.tasks.filter((t) => !off.has(t))) : result.text
+  const { brief } = done
+  const lines = brief?.lines.map((x) => x.line) ?? []
+  const linked = (l: BriefLine): string[] => brief!.lines.find((x) => x.line === l)!.facts.flatMap((f) => f.entry?.title ?? [])
+  // 앱 안에 남기는 글에만 근거 링크를 단다
+  const text = brief ? withBrief(brief.whole, lines, linked) : result.tasks ? taskLines(result.tasks.filter((t) => !off.has(t))) : result.text
   const can = !!held?.editable
   const of = { title: parts[0]!.title || tr('제목 없음') }
   const day = { day: parts[0]!.date ?? '' }
@@ -53,7 +59,11 @@ export function Result({ done, title, entryId, held, picked, onAgain, onBack, on
     ...(picked ? [{ label: tr('고른 글 아래에 넣기'), where: 'below' as const }] : []), { label: tr('맨 아래에 넣기'), where: 'end' as const },
     ...(swaps && !picked ? [{ label: tr('본문 바꾸기'), where: 'whole' as const }] : [])
   ].filter((m) => m.where !== main?.where))
-  const copy = async (): Promise<void> => { const clean = await checkText(name, [text], '복사'); if (clean) await copyMd(clean(text)) }
+  const copy = async (): Promise<void> => {
+    const out = brief ? withBrief(brief.whole, lines) : text
+    const clean = await checkText(name, [out], '복사')
+    if (clean) await copyMd(clean(out))
+  }
   const fresh = (): void => { void newEntry(name, text, entry).then(onClose).catch(toastError) }
   const again = <Button variant="ghost" icon={RotateCcw} onClick={onAgain}>{tr('다시 시키기')}</Button>
   if (result.titles)
@@ -74,9 +84,11 @@ export function Result({ done, title, entryId, held, picked, onAgain, onBack, on
       <div className={s.result}>
         <Warnings lost={result.lost} cut={result.cut} off={result.off} />
         {!!result.kept && <p className={s.warn} role="alert">{tr('AI의 문장을 쓰지 않고 원래 글을 둔 줄이 {n}개 있습니다. 답에 없었거나 원래 없던 숫자를 적었습니다.', { n: result.kept })}</p>}
+        {!!result.dropped && <p className={s.warn} role="status">{tr('근거를 확인하지 못한 요약 {n}줄을 뺐습니다. 근거를 잘못 달았거나 보고서에 없는 숫자를 적었습니다.', { n: result.dropped })}</p>}
+        {brief && !lines.length && <p className={s.warn} role="alert">{tr('근거를 확인한 요약이 없어 보고서만 보입니다. 다시 시키거나 다른 모델을 골라 보세요.')}</p>}
         {result.restored && <p className={s.warn} role="alert">{tr('합친 답에서 빠진 결정이나 할 일이 있어, 나누어 뽑은 것을 모두 두었습니다. 겹치는 줄이 있는지 확인하세요.')}</p>}
         {!!result.unsure && <p className={s.warn} role="alert">{tr('근거 시각을 확인하지 못한 줄이 {n}개 있습니다. 그 줄은 받아쓴 글에서 확인하세요.', { n: result.unsure })}</p>}
-        {masked && <p className={s.warn}>{tr('번호를 가리고 보냈습니다. 있던 번호가 지워지지 않게, 글을 바꾸지 않고 더하기만 합니다.')}</p>}
+        {masked && !brief && <p className={s.warn}>{tr('번호를 가리고 보냈습니다. 있던 번호가 지워지지 않게, 글을 바꾸지 않고 더하기만 합니다.')}</p>}
         {compare && <Segmented label={tr('보기')} value={view} onChange={setView} options={[{ value: 'diff', label: tr('바뀐 곳') }, { value: 'text', label: tr('다듬은 글') }]} />}
         {result.tasks ? (result.tasks.length ? (
           <ul className={s.tasks}>
@@ -84,7 +96,9 @@ export function Result({ done, title, entryId, held, picked, onAgain, onBack, on
               <li key={t.name}><label><Checkbox checked={!off.has(t)} onChange={() => setOff((x) => { const n = new Set(x); if (!n.delete(t)) n.add(t); return n })} /><span>{t.name}</span>{t.due && <time>{t.due}</time>}</label></li>
             ))}
           </ul>
-        ) : <p>{tr('할 일을 찾지 못했습니다.')}</p>) : compare && view === 'diff' ? <Diff from={parts.map((p) => p.text).join('\n\n')} to={text} /> : <MarkdownView markdown={text} entryId={entryId ?? undefined} />}
+        ) : <p>{tr('할 일을 찾지 못했습니다.')}</p>) : compare && view === 'diff' ? <Diff from={parts.map((p) => p.text).join('\n\n')} to={text} /> : brief ? (
+          <>{lines.length > 0 && <BriefView brief={brief} onOpen={onOpen} />}<MarkdownView markdown={brief.whole.replace(/^# .*\n+/, '')} /></>
+        ) : <MarkdownView markdown={text} entryId={entryId ?? undefined} />}
         <p className={s.muted}>{tr('AI가 쓴 글은 틀릴 수 있습니다. 넣기 전에 확인하세요.')}</p>
       </div>
     </Frame>

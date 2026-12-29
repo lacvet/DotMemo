@@ -72,7 +72,7 @@ function Draft({ kind }: { kind: DraftKind }): ReactElement {
   const q = useQuery({ queryKey: ['stats', 'report', kind, period.anchor, { ...options, links }], queryFn: () => api.stats.report(kind, period.anchor, { ...options, links }), enabled: !pending, placeholderData: (x) => x })
   const title = of.titled(period.title)
   // 밖으로 내는 글에는 출처 링크를 넣지 않는다
-  const { busy, acts } = useReportActs(title, { from: period.anchor, to: periodEnd(kind, period.anchor) }, (forAi) => api.stats.report(kind, period.anchor, { ...options, forAi }))
+  const { busy, acts } = useReportActs(title, { from: period.anchor, to: periodEnd(kind, period.anchor) }, (how) => api.stats.report(kind, period.anchor, { ...options, ...how }))
   return (
     <>
       <ReportHead label={week ? tr('{week}주차, {period}', { week, period: period.label }) : period.label} ready={q.data !== undefined && !busy} acts={acts} />

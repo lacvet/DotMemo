@@ -1,4 +1,5 @@
 /** 회사의 AI 서버(vLLM처럼 OpenAI와 같은 방식으로 답하는 것)에 글을 보내 정리한다. 계약과 순수 함수 */
+import type { BriefLine } from './ai-brief'
 import { type CompanyRules, isPrivateHost, linkRule } from './company'
 
 export type AiJob = 'summary' | 'tasks' | 'polish' | 'table' | 'translate' | 'names' | 'custom' | 'digest' | 'ask' | 'minutes' | 'draft'
@@ -72,6 +73,10 @@ export interface AiResult {
   restored?: boolean
   /** 초안: AI의 문장을 쓰지 않고 원래 글을 둔 줄의 수 */
   kept?: number
+  /** 보고서의 요약: 근거를 확인한 줄. 많아야 세 줄이고, 하나도 확인하지 못했으면 비어 있다 */
+  brief?: BriefLine[]
+  /** 보고서의 요약: 근거가 없거나 근거에 없는 말을 적어 뺀 줄의 수 */
+  dropped?: number
   titles?: string[]
   tags?: string[]
 }
@@ -108,6 +113,10 @@ export interface AiApi {
   /** 물음에 맞는 기록을 찾아 그 언저리의 글만 돌려준다 */
   find(id: string, question: string): Promise<AiPicked>
   run(r: AiRun): Promise<AiResult>
+  /** Claude나 Codex에 붙여 넣을 지시와 글. 어디에도 보내지 않는다 */
+  sheet(r: Omit<AiRun, 'id'>): Promise<string>
+  /** 거기서 받은 답을 서버의 답과 똑같이 읽고 검사한다. r은 sheet에 준 것과 같아야 한다 */
+  readSheet(r: Omit<AiRun, 'id'>, answer: string): Promise<AiResult>
   stop(id: string): Promise<void>
 }
 

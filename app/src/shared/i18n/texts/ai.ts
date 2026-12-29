@@ -138,11 +138,6 @@ export default {
   '보낼 글': { en: 'Text to send', ja: '送る文章', 'zh-Hans': '要发送的文字', vi: 'Nội dung gửi' },
   '고른 글': { en: 'Selection', ja: '選んだ文章', 'zh-Hans': '所选文字', vi: 'Phần đã chọn' },
   '기록 전체': { en: 'Whole note', ja: 'ノート全体', 'zh-Hans': '整篇笔记', vi: 'Cả ghi chú' },
-  '보고서로 정리': { en: 'Turn into a report', ja: '報告書にまとめる', 'zh-Hans': '整理成报告', vi: 'Sắp thành báo cáo' },
-  '프로젝트별로 한 일, 정한 것, 남은 일을 묶습니다': {
-    en: 'Groups what was done, decided and left, by project', ja: 'プロジェクトごとに、やったこと、決めたこと、残りをまとめます',
-    'zh-Hans': '按项目归纳已完成、已决定和剩余的工作', vi: 'Gom việc đã làm, đã quyết và còn lại theo dự án'
-  },
   '번역': { en: 'Translate', ja: '翻訳', 'zh-Hans': '翻译', vi: 'Dịch' },
   '옮길 언어': { en: 'Language to translate into', ja: '翻訳先の言語', 'zh-Hans': '目标语言', vi: 'Ngôn ngữ đích' },
   '번역하기': { en: 'Translate', ja: '翻訳する', 'zh-Hans': '翻译', vi: 'Dịch' },

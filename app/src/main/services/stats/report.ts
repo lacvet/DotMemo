@@ -25,14 +25,16 @@ const cell = (s: string): string => s.replace(/\|/g, '\\|').replace(/\s+/g, ' ')
 const dayOf = (date: string): number => new Date(`${date}T12:00:00`).getDay()
 
 interface Item { id: string; title: string; date: string; words: number; pid: string | null; content: string }
-interface Todo { text: string; /** 읽기 좋게 바꾸기 전의 할 일 글 */ raw?: string; person: string | null; project: string | null; due: string | null; /** 다른 앱의 표시로 적은 날짜: '마감 12월 25일(금)' */ when: string[]; from: string; /** 기록에 적은 글. 제목 아래에 한 단계 들여 적는다 */ lines?: string[] }
+/** 줄이 나온 기록 */
+interface From { id: string; title: string }
+interface Todo { text: string; /** 읽기 좋게 바꾸기 전의 할 일 글 */ raw?: string; person: string | null; project: string | null; due: string | null; /** 다른 앱의 표시로 적은 날짜: '마감 12월 25일(금)' */ when: string[]; from: From; /** 기록에 적은 글. 제목 아래에 한 단계 들여 적는다 */ lines?: string[] }
 interface Dated { entry_id: string; title: string; text: string; due: string; done: number; pid: string | null; doneOn: string | null }
 interface Marked { id: string; title: string; pid: string | null; content: string }
 
 /** 줄에 적은 #프로젝트는 묶는 데 쓰고 글에서는 뗀다. 표시뿐인 글은 둔다 */
 const bare = (s: string, marks: ProjectMarks): string => stripMarks(s, marks) || s
 /** 맡긴 사람은 할 일 글에서 떼어 괄호 안에 적는다 */
-const todo = (text: string, project: string | null, due: string | null, from: string, marks: ProjectMarks): Todo => {
+const todo = (text: string, project: string | null, due: string | null, from: From, marks: ProjectMarks): Todo => {
   const { text: t, when } = splitWhen(bare(clean(text), marks))
   const { person } = taskParts(t)
   const raw = person ? withPerson(t, null) : t
@@ -40,6 +42,7 @@ const todo = (text: string, project: string | null, due: string | null, from: st
 }
 /** 끝낸 일에는 하려던 시각이 필요 없다 */
 const noTime = (t: Todo): Todo => (!t.raw || taskParts(t.raw).start === null ? t : { ...t, text: readableTask(withTime(t.raw, null)) })
+const of = (t: Dated): From => ({ id: t.entry_id, title: t.title })
 const notes = (...list: (string | false | null | undefined)[]): string => {
   const more = listed(list.filter((x) => !!x) as string[])
   return more && ` (${more})`
@@ -87,7 +90,7 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
   const label = (pid: string | null): string => name(pid) ?? tr('미분류')
   /** `- 내용 (프로젝트, 덧붙임)` */
   const line = (text: string, project: string | null, ...more: (string | null | undefined)[]): string => `- ${text}${notes(name(project), ...more)}`
-  const src = (title: string): string => (o.links ? linkTo(title) : '')
+  const src = ({ id, title }: From): string => (o.links === 'id' ? ` [[${id}]]` : o.links ? linkTo(title) : '')
   if (!/^\d{4}-\d{2}-\d{2}$/.test(anchorDate)) throw new Error(tr('보고서 날짜가 올바르지 않습니다.'))
   const weekly = kind === 'weekly'
   const [year, month] = anchorDate.split('-').map(Number) as [number, number]
@@ -143,14 +146,14 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
     for (const t of i.todos) {
       const is = state(t)
       const project = i.at(t.line)
-      if (is !== 'before' && inScope(project)) (is === 'done' ? done : open).push(todo(t.text, project, t.due, i.title, marks))
+      if (is !== 'before' && inScope(project)) (is === 'done' ? done : open).push(todo(t.text, project, t.due, i, marks))
     }
     // 앱이 자동으로 만들고 아무것도 적지 않은 날짜 기록은 뺀다
     const blank = (i.title.trim() === dayTitle(i.date) || i.title.trim() === i.date) && i.content.replace(/^# .*/, '').trim() === ''
     const diary = isJournal(i)
     const wide = diary ? o.journal : o.notes
     const text = bare(nameOf(i), marks)
-    const title = (project: string | null, name = text, lines?: string[]): Todo => ({ text: name, person: null, due: null, when: [], project, from: i.title, lines })
+    const title = (project: string | null, name = text, lines?: string[]): Todo => ({ text: name, person: null, due: null, when: [], project, from: i, lines })
     if (wide) {
       const { name, groups } = written(i, i.at)
       for (const [project, list] of groups) if (inScope(project)) titles.push(title(project, name, bodyLines(list)))
@@ -161,8 +164,8 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
   const seen = new Set(own.map((i) => i.id))
   for (const t of tasks) {
     const is = seen.has(t.entry_id) ? 'before' : state(t)
-    if (is === 'done') done.push(todo(t.text, t.pid, t.due, t.title, marks))
-    else if (is === 'open' && t.due >= now) open.push(todo(t.text, t.pid, t.due, t.title, marks))
+    if (is === 'done') done.push(todo(t.text, t.pid, t.due, of(t), marks))
+    else if (is === 'open' && t.due >= now) open.push(todo(t.text, t.pid, t.due, of(t), marks))
   }
   // 기록 날짜와 기한이 다른 기간이어도 이 기간에 끝냈으면 넣는다. 끝낸 날을 적으면 기록도 고친 것이 되므로 그 뒤에 고친 기록만 읽는다
   const marked = db.all<Marked>(`SELECT id, title, content, project_id AS pid FROM entries
@@ -170,7 +173,7 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
   for (const i of marked) {
     if (seen.has(i.id) || hide?.has(i.id) || SAVED_REPORT.test(i.content)) continue
     const at = linesOf(i.content, i.pid)
-    for (const t of scanTasks(i.content)) if (t.doneOn && state(t) === 'done' && inScope(at(t.line))) done.push(todo(t.text, at(t.line), t.due, i.title, marks))
+    for (const t of scanTasks(i.content)) if (t.doneOn && state(t) === 'done' && inScope(at(t.line))) done.push(todo(t.text, at(t.line), t.due, i, marks))
   }
   const key = (t: Todo): string => [t.project, t.text, ...(t.lines ?? [])].join('\n')
   const finished = (list: Todo[]): string[] => {
@@ -178,12 +181,12 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
     return order.filter((p) => groups.has(p)).flatMap((p, i) => [...(i ? [''] : []), `### ${label(p)}`, ...groups.get(p)!.flatMap((t) => {
       const link = src(t.from)
       // 할 일이 없는 기록은 제목이 곧 항목이다. 같은 이름을 두 번 적지 않는다
-      return [link && t.text === t.from.trim() ? `-${link}${notes(t.person)}` : `- ${t.text}${notes(t.person)}${link}`, ...(t.lines ?? []).map((x) => x && `  ${x}`)]
+      return [o.links !== 'id' && link && t.text === t.from.title.trim() ? `-${link}${notes(t.person)}` : `- ${t.text}${notes(t.person)}${link}`, ...(t.lines ?? []).map((x) => x && `  ${x}`)]
     })])
   }
   /** 본문에서 찾은 것에 그 줄의 프로젝트를 붙여 고른다 */
   const found = <X extends { text: string; line: number }>(read: (content: string) => X[]) =>
-    uniq(own.flatMap((i) => read(i.content).map((x) => ({ ...x, text: bare(x.text, marks), project: i.at(x.line), from: i.title })).filter((x) => inScope(x.project))), (x) => `${x.project}\n${x.text}`)
+    uniq(own.flatMap((i) => read(i.content).map((x) => ({ ...x, text: bare(x.text, marks), project: i.at(x.line), from: i })).filter((x) => inScope(x.project))), (x) => `${x.project}\n${x.text}`)
   const issues = found(issuesOf).map((x) => { const { text, when } = splitWhen(x.text); return line(text, x.project, ...when, x.done ? tr('완료') : null) + src(x.from) })
   const decided = found(decisionsOf).map((x) => line(x.text, x.project) + src(x.from))
 
@@ -206,7 +209,7 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
   if (weekly) {
     const next = uniq(dated('s.is_done = 0 AND (s.due_date < ? OR s.due_date BETWEEN ? AND ?)', [now, addDays(to, 1), addDays(to, 7)]), (t) => `${t.pid}\n${t.text}\n${t.due}`)
     const plan = (late: boolean): string[] => next.filter((t) => t.due < now === late).map((x) => {
-      const t = todo(x.text, x.pid, x.due, x.title, marks)
+      const t = todo(x.text, x.pid, x.due, of(x), marks)
       return line(t.text, t.project, t.person, late ? tr('{day} 기한 지남', { day: inlineDay(x.due) }) : inlineDay(x.due), ...t.when) + src(t.from)
     })
     const top = [...byDate].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1))[0]
@@ -243,7 +246,7 @@ export function report(db: Sqlite, kind: 'weekly' | 'monthly', anchorDate: strin
   if (want.has('open') && tasks.length) {
     out.push('', `## ${tr('할 일')}`, `- ${tr('이번 달 기한인 할 일: 완료 **{done}**건 / 남음 **{left}**건', taskCount)}`)
     for (const x of left) {
-      const t = todo(x.text, x.pid, x.due, x.title, marks)
+      const t = todo(x.text, x.pid, x.due, of(x), marks)
       out.push(`- ${tr('남음: {task}', { task: t.text })}${notes(t.person, tr('기한 {m}', { m: inlineDay(x.due) }), ...t.when)}${src(t.from)}`)
     }
   }

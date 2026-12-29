@@ -11,6 +11,17 @@ A released version is never changed. If one has to be withdrawn, it stays in thi
 
 ## [Unreleased]
 
+## [1.10.0]
+
+### Added
+
+- “Add a summary at the top” for reports: up to three lines, each with the notes it is based on. Lines without a confirmed source, or with a number that is not in the report, are left out and counted. The report below is not changed.
+- “Copy prompt for Claude or Codex” in a report’s “⋯” menu, and a “Claude · Codex” choice in “Tidy with AI”. The instructions and the text are copied together, and the answer you paste back is checked in the same way. No AI server is needed.
+
+### Changed
+
+- The new summary replaces “Tidy up as a report”, which had the AI rewrite the whole report.
+
 ## [1.9.0]
 
 ### Added
@@ -140,6 +151,12 @@ The first public release. Before this, the app was called S-Notion and used the 
 ---
 
 ## 한국어
+
+### 1.10.0
+
+- **더한 것:** 보고서의 ‘맨 앞에 요약 넣기’. 세 줄까지 쓰고 줄마다 근거가 된 기록을 답니다. 근거를 확인하지 못했거나 보고서에 없는 숫자가 든 줄은 빼고 몇 줄인지 알립니다. 아래의 보고서는 바꾸지 않습니다.
+- **더한 것:** 보고서 ‘⋯’ 메뉴의 ‘Claude·Codex에 시킬 말 복사’와 ‘AI로 정리’의 ‘Claude · Codex’. 지시와 글을 함께 복사하고, 받은 답을 붙여 넣으면 똑같이 검사합니다. AI 서버가 없어도 됩니다.
+- **바꾼 것:** AI가 보고서 전체를 다시 쓰던 ‘보고서로 정리’를 이 요약으로 바꿨습니다.
 
 ### 1.9.0
 
