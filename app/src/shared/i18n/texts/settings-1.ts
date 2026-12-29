@@ -42,10 +42,10 @@ export default {
   '{date} 메모': { en: '{date} quick note', ja: '{date} メモ', 'zh-Hans': '{date} 快速笔记', vi: 'Ghi chú nhanh {date}' },
   '메모 내용': { en: 'Quick note text', ja: 'メモの内容', 'zh-Hans': '快速笔记内容', vi: 'Nội dung ghi chú nhanh' },
   '한 줄에 하나씩 적으세요 (예: 금요일까지 견적서)': {
-    en: 'One task per line (example: “Send the quote 12/28”)',
-    ja: '1行に1つずつ入力 (例:「見積書を送る 12/28」)',
-    'zh-Hans': '每行写一条（例如：“发送报价单 12/28”）',
-    vi: 'Mỗi dòng một việc (ví dụ: “Gửi báo giá 2027-01-15”)'
+    en: 'One task per line (example: “Send the quote by Friday”)',
+    ja: '1行に1つずつ入力 (例:「見積書を送る 金曜日まで」)',
+    'zh-Hans': '每行写一条（例如：“发送报价单 周五之前”）',
+    vi: 'Mỗi dòng một việc (ví dụ: “Gửi báo giá trước thứ sáu”)'
   },
   '생각난 것을 적으세요': { en: 'Write down what’s on your mind', ja: '思いついたことを書いてください', 'zh-Hans': '写下想到的内容', vi: 'Viết điều bạn vừa nghĩ ra' },
   '저장할 곳': { en: 'Save to', ja: '保存先', 'zh-Hans': '保存到', vi: 'Nơi lưu' },

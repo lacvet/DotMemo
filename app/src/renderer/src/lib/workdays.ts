@@ -1,37 +1,43 @@
 /** 회사 쉬는 날까지 넣은 영업일 달력. 셈은 shared/workdays에 있고 여기서는 읽어 두는 일만 한다 */
+import { type HolidayCountry, readCountry } from '../../../shared/holidays'
 import { tr } from '../../../shared/i18n'
 import { QueryObserver } from '@tanstack/react-query'
 import type { SavedView } from '../../../shared/types'
 import { type CompanyDays, type DayMark, type DayOff, NO_NAME, OFF_SCOPE, PUBLIC_DAYS, readDaysOff, workDays, workedId, type WorkDays } from '../../../shared/workdays'
 import { api } from './api'
-import { queryClient, useSettings, useViews } from './queries'
+import { queryClient, settingsNow, useSettings, useViews } from './queries'
 import { toast, toastError } from './toast'
 
 export const OFF_KEY = ['views', OFF_SCOPE] as const
-/** 같은 목록이면 해마다 셈한 결과를 다시 쓴다 */
+/** 같은 목록과 나라면 해마다 셈한 결과를 다시 쓴다 */
 const made = new WeakMap<SavedView[], { days: CompanyDays; cal: WorkDays }>()
-function from(rows: SavedView[]): { days: CompanyDays; cal: WorkDays } {
+function from(rows: SavedView[], country: HolidayCountry): { days: CompanyDays; cal: WorkDays } {
   let hit = made.get(rows)
+  if (hit?.days.country !== country) hit = undefined
   if (!hit) {
-    const days = readDaysOff(rows)
+    const days = readDaysOff(rows, country)
     made.set(rows, (hit = { days, cal: workDays(days) }))
   }
   return hit
 }
-const EMPTY: CompanyDays = { days: [], worked: [] }
+const EMPTY: CompanyDays = { days: [], worked: [], country: 'kr' }
+const useCountry = (): HolidayCountry => readCountry(useSettings()['v5_holiday_country'])
+const countryNow = (): HolidayCountry => readCountry(settingsNow()['v5_holiday_country'])
 
 export function useWorkDays(): WorkDays {
   const { data } = useViews(OFF_SCOPE)
-  return data ? from(data).cal : PUBLIC_DAYS
+  const country = useCountry()
+  return data ? from(data, country).cal : PUBLIC_DAYS
 }
 export function useCompanyDays(): CompanyDays {
   const { data } = useViews(OFF_SCOPE)
-  return data ? from(data).days : EMPTY
+  const country = useCountry()
+  return data ? from(data, country).days : EMPTY
 }
 /** 그리기 밖에서 쓰는 달력: 편집기의 명령, 할 일을 끝낸 뒤의 알림 */
 export function workDaysNow(): WorkDays {
   const data = queryClient.getQueryData<SavedView[]>(OFF_KEY)
-  return data ? from(data).cal : PUBLIC_DAYS
+  return data ? from(data, countryNow()).cal : PUBLIC_DAYS
 }
 /** 달력을 보이는 화면이 없어도 workDaysNow가 지금 값을 주도록 창이 열려 있는 동안 읽어 둔다 */
 export function keepWorkDays(): void {
@@ -60,7 +66,7 @@ const drop = (id: string): Promise<void> => api.views.remove(id)
 /** 쉬는 날을 정하거나 고친다. was는 고치기 전의 것. 있던 것이 바뀌면 되돌릴 수 있게 알린다 */
 export async function saveDayOff(next: DayOff, was?: DayOff): Promise<void> {
   const rows = queryClient.getQueryData<SavedView[]>(OFF_KEY)
-  const before = rows ? from(rows).days.days.filter((d) => d.id === next.id || d.id === was?.id) : []
+  const before = rows ? from(rows, countryNow()).days.days.filter((d) => d.id === next.id || d.id === was?.id) : []
   const back = async (): Promise<void> => {
     for (const d of before) await put(d)
     if (!before.some((d) => d.id === next.id)) await drop(next.id)

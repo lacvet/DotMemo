@@ -17,4 +17,4 @@ new BroadcastChannel(CHANNEL).onmessage = (e) => blocked((e as { data: Attempt }
 guardSockets({ report: blocked })
 const glue = join(import.meta.dirname, 'libwhisper.cjs')
 const guard = installGuard({ glue, boot: join(import.meta.dirname, 'boot.js'), report: (what) => blocked({ way: 'engine', host: what, port: null }) })
-serve(port, (model, threads) => openEngine({ guard, glue, model, sha256: SPEECH_MODEL.sha256, threads }))
+serve(port, (model, threads, language) => openEngine({ guard, glue, model, sha256: SPEECH_MODEL.sha256, threads, language }))

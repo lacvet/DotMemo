@@ -1,4 +1,4 @@
-[English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | **简体中文** | [Tiếng Việt](README.vi.md)
+[English](../../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | **简体中文** | [Tiếng Việt](README.vi.md)
 
 # DotMemo
 
@@ -6,7 +6,7 @@
 
 **离线优先的工作记录应用：笔记、待办和屏幕记录都留在自己的电脑上**
 
-<img src="Docs/readme/en-hero.webp" alt="显示今日日志和待办的首页" width="100%">
+<img src="en-hero.webp" alt="显示今日日志和待办的首页" width="100%">
 
 - **离线可用。** 无需账号，也无需联网。应用会主动拦截自身的对外连接。
 - **数据留在本机。** 记录存入本地数据库，附件存入本地文件夹。
@@ -18,7 +18,7 @@
 
 ### 日志与写作
 
-<img src="Docs/readme/en-write.webp" alt="带清单、表格和反向链接的编辑器" width="100%">
+<img src="en-write.webp" alt="带清单、表格和反向链接的编辑器" width="100%">
 
 - 每天一篇日志，以 Markdown 保存
 - 输入 `/` 插入标题、表格、清单、标注、公式和代码
@@ -28,18 +28,18 @@
 
 ### 待办、项目与日历
 
-<img src="Docs/readme/en-calendar.webp" alt="标有任务、多日日程和休假的月历" width="100%">
+<img src="en-calendar.webp" alt="标有任务、多日日程和休假的月历" width="100%">
 
-<img src="Docs/readme/en-board.webp" alt="按状态分组的看板视图" width="100%">
+<img src="en-board.webp" alt="按状态分组的看板视图" width="100%">
 
 - 按截止日期汇总各条记录中的清单项，支持重复和提醒
 - 用列表、表格、看板、日历、画廊和时间线查看项目
 - 当日计划、周时间表、会议记录和决定事项汇总
-- 休假（全天、半天、四分之一天）的已用与剩余天数，公司假日与工作日
+- 休假（全天、半天、四分之一天）的已用与剩余天数，公司假日与工作日，以及五个国家（韩国、日本、中国、越南、美国）的公共假日
 
 ### 截图、录屏与编辑
 
-<img src="Docs/readme/en-tools.webp" alt="工具页面：截图、图片与视频编辑、会议录音和步骤记录" width="100%">
+<img src="en-tools.webp" alt="工具页面：截图、图片与视频编辑、会议录音和步骤记录" width="100%">
 
 - 屏幕截图（区域、窗口、全屏、自由形状、滚动）以及复制屏幕上的文字
 - 录屏为 MP4；视频编辑支持剪切、遮挡、标题和字幕
@@ -49,12 +49,12 @@
 ### 会议与剪贴板
 
 - 边记录边给会议录音，点击某一行即可听当时的内容
-- 在本机转写录音并查找词语（需自行添加约 504 MB 的模型文件）
+- 在本机转写韩语、英语、日语、中文和越南语录音并查找词语（需自行添加约 504 MB 的模型文件）
 - 保存文字、表格和图片的剪贴板历史（默认关闭）
 
 ### 报告、AI 与数据交换
 
-<img src="Docs/readme/en-report.webp" alt="周报草稿和内容选项" width="100%">
+<img src="en-report.webp" alt="周报草稿和内容选项" width="100%">
 
 - 生成周报、月报、季度和年度总结草稿；填写自己的 `.docx` 模板
 - 可选 AI：总结、提取待办、润色、整理成表格、翻译
@@ -67,20 +67,20 @@ Obsidian、Notion、Logseq、Joplin、Evernote 是其各自所有者的商标，
 
 ### 同步、备份与管控
 
-<img src="Docs/readme/en-plan-dark.webp" alt="深色主题下的今日时间表" width="100%">
+<img src="en-plan-dark.webp" alt="深色主题下的今日时间表" width="100%">
 
 - 通过两台电脑都能访问的文件夹（NAS、U 盘、同步盘）保持同步
 - 每日自动备份、按需恢复、带密码的备份
 - 公司模式、管理员策略文件、导出前的个人信息检查
 - 界面支持韩语、英语、日语、简体中文和越南语；提供浅色和深色主题
 
-同步规则、公司模式和管理员策略文件的详细说明见[韩语指南](Docs/readme/guide.ko.md)。
+同步规则、公司模式和管理员策略文件的详细说明见[韩语指南](guide.ko.md)。
 
 <sub>图中的名称和内容均为虚构，界面为英文版。</sub>
 
 ## 下载
 
-请从 [Releases](../../releases) 获取。版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)，变更内容见 [CHANGELOG.md](CHANGELOG.md)。
+请从 [Releases](../../../../releases) 获取。版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)，变更内容见 [CHANGELOG.md](../../CHANGELOG.md)。
 
 | 电脑 | 文件 |
 |---|---|
@@ -169,11 +169,11 @@ pnpm dist:win                                   # Windows 安装包（app/releas
 
 ## 许可证
 
-[MIT](LICENSE)。内置的库、字体和模型遵循各自的许可证，全文见 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)，也可在应用的开源许可页面查看。
+[MIT](../../LICENSE)。内置的库、字体和模型遵循各自的许可证，全文见 [THIRD_PARTY_NOTICES.txt](../../THIRD_PARTY_NOTICES.txt)，也可在应用的开源许可页面查看。
 
 ## 已知限制
 
-- **在真实的 Windows 电脑上只确认过早期版本 S-Notion 5.30.0 的安装和基本使用**（由一人试用）。DotMemo 1.0.0 尚未在 Windows 上确认。自动测试在 macOS 上运行，Windows 版本也在 macOS 上构建。
+- **在真实的 Windows 电脑上只确认过早期版本 S-Notion 5.30.0 的安装和基本使用**（由一人试用）。DotMemo 1.x 尚未在 Windows 上确认。自动测试在 macOS 上运行，Windows 版本也在 macOS 上构建。
 - **AI 功能只用测试用的模拟服务器验证过**，尚未用真实的 vLLM 服务器和模型验证。
 - 导入导出只用按公开格式制作的文件测试过，未用这些应用实际导出的数据测试。
 - 转写准确率只用合成语音测量过，转写结果会有错误。
@@ -181,7 +181,8 @@ pnpm dist:win                                   # Windows 安装包（app/releas
 - 保存的 Excel 文件和填好的 Word 文件未在 Excel 和 Word 中打开验证。
 - 同步仅通过自动化测试验证。
 - Intel Mac 版本只在 Apple Silicon 的转译环境中验证过。
-- 不使用 AI 时的自然语言日期输入和动画指南仅支持韩语。
+- 动画指南仅有韩语版。
+- 公共假日由计算得出，不包含调休上班日等政府每年公布的安排。
 - 韩语以外的四种语言由 AI 翻译，未经母语者审校。
 - 图片文字识别支持韩语、英语和数字；不能识别日语和中文，越南语错误较多。
 - 尚未在真实的 Windows 电脑上验证覆盖安装 S-Notion，请先备份。

@@ -83,6 +83,8 @@ export const DEFAULT_SETTINGS = {
   v5_views_active: '',
   v5_calendar_mode: 'month',
   v5_holidays: 'true',
+  /** 공휴일을 따르는 나라: kr, jp, cn, vn, us, none. 새로 만든 데이터에는 화면의 언어에 맞춰 적는다(shared/holidays.ts) */
+  v5_holiday_country: 'kr',
   /** 달력에 주차를 보인다. 아래 기준은 꺼져 있어도 템플릿의 {{주차}}가 쓴다(shared/week.ts) */
   v5_week_numbers: 'false',
   /** 달력 줄의 첫 요일: sunday, monday. 이번 주 칸, 주 보기, 보고서는 늘 월요일이다 */

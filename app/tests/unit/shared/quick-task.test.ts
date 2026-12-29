@@ -44,7 +44,7 @@ test('뜻이 분명하지 않으면 글자를 건드리지 않는다', () => {
   for (const x of ['영업일마다', '첫 영업일 정리', '영업일 계산', '매달 영업일 보고']) expect(at(x)).toEqual([x, null])
 })
 test('회사 쉬는 날을 본다', () => {
-  const cal = workDays({ days: [{ id: '', from: '2026-12-22', to: '2026-12-24', name: '휴무', yearly: false }], worked: [] })
+  const cal = workDays({ days: [{ id: '', from: '2026-12-22', to: '2026-12-24', name: '휴무', yearly: false }], worked: [], country: 'kr' })
   expect(parseQuickTask('영업일마다 일지', '2026-12-22', cal).due).toBe('2026-12-28')
 })
 

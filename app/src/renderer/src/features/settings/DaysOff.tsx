@@ -3,6 +3,7 @@ import { lang, listed, tr } from '../../../../shared/i18n'
 import { ChevronLeft, ChevronRight, Trash2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactElement } from 'react'
 import { dayLabel, holidayLabel } from '../../../../shared/day-names'
+import type { HolidayCountry } from '../../../../shared/holidays'
 import { monthDayWeek, monthName, slashDay } from '../../../../shared/i18n/dates'
 import { type DayOff, dayOffIn, holidayGroups, inYear, MAX_OFF_DAYS, type WorkDays } from '../../../../shared/workdays'
 import { addDays, friendlyDate, localDate } from '../../lib/format'
@@ -120,7 +121,7 @@ export function DaysOff(): ReactElement {
       <p className={s.legend}>
         <span><i data-off="holiday">1</i>{tr('공휴일')}</span><span><i data-off="company">1</i>{tr('회사 쉬는 날')}</span><span><i data-off="work">1</i>{tr('일하는 공휴일')}</span>
       </p>
-      <List year={year} days={company.days} worked={company.worked} onPick={(r) => setPick(r)} />
+      <List year={year} days={company.days} worked={company.worked} country={company.country} onPick={(r) => setPick(r)} />
     </div>
   )
 }
@@ -161,9 +162,9 @@ function Month({ days, work, cal, pick, tab, today, onDown, onEnter }: {
 }
 
 /** 그해에 정한 날. 달력에서 찾지 않고도 고치고 지운다 */
-function List({ year, days, worked, onPick }: { year: number; days: readonly DayOff[]; worked: readonly string[]; onPick: (r: Range) => void }): ReactElement | null {
+function List({ year, days, worked, country, onPick }: { year: number; days: readonly DayOff[]; worked: readonly string[]; country: HolidayCountry; onPick: (r: Range) => void }): ReactElement | null {
   const rows = days.flatMap((day) => { const at = inYear(day, year); return at ? [{ day, from: at.from, to: at.to }] : [] }).sort((a, b) => (a.from < b.from ? -1 : 1))
-  const groups = holidayGroups(year).filter((g) => worked.includes(g.key))
+  const groups = holidayGroups(year, country).filter((g) => worked.includes(g.key))
   if (!rows.length && !groups.length) return null
   return (
     <ul className={s.list}>

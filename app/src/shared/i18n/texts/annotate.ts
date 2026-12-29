@@ -45,7 +45,7 @@ export default {
     'zh-Hans': '无法附加视频。已保存的文件仍然保留。',
     vi: 'Không đính kèm được video. Tệp đã lưu vẫn còn nguyên.'
   },
-  '예: 견적서 오류 확인 금요일까지': { en: 'Example: Check the quote for errors 12/28', ja: '例: 見積書の誤りを確認 12/28', 'zh-Hans': '例如：检查报价单错误 12/28', vi: 'Ví dụ: Kiểm tra lỗi báo giá 2027-01-15' },
+  '예: 견적서 오류 확인 금요일까지': { en: 'Example: Check the quote for errors by Friday', ja: '例: 見積書の誤りを確認 金曜日まで', 'zh-Hans': '例如：检查报价单错误 周五之前', vi: 'Ví dụ: Kiểm tra lỗi báo giá trước thứ sáu' },
   '할 일 만들기': { en: 'Create task', ja: 'タスクを作成', 'zh-Hans': '创建待办', vi: 'Tạo việc cần làm' },
   '오늘 일지에 적습니다. 날짜가 없으면 오늘까지입니다.': {
     en: 'It’s added to today’s journal. Without a date, it’s due today.',

@@ -7,6 +7,19 @@ All notable changes to DotMemo are listed here. The format follows [Keep a Chang
 - **Patch** (1.0.1): fixes
 - **Pre-release** (1.1.0-beta.1): something to try before the real release
 
+## [1.1.0]
+
+### Added
+
+- Dates, times and repeats written in English, Japanese, Chinese or Vietnamese, as in “Quote by Friday”. Before, only Korean was understood.
+- Public holidays of Japan, China, Vietnam and the United States, chosen in Settings. Existing data keeps South Korea.
+
+### Fixed
+
+- English recordings were transcribed and then discarded as made-up text.
+- Japanese and Chinese recordings came out as one long line, so you could not jump to the moment something was said.
+- The up arrow did not move to the first line of a note when that line was empty, so text went into the line below.
+
 ## [1.0.0]
 
 The first public release. Before this, the app was called S-Notion and used the numbers 5.0 to 5.34. **1.0.0 comes after 5.34.1**; install it over the old app and your notes and settings carry over.
@@ -28,6 +41,14 @@ The first public release. Before this, the app was called S-Notion and used the 
 ---
 
 ## 한국어
+
+### 1.1.0
+
+- **더한 것:** 영어, 일본어, 중국어, 베트남어로 적은 날짜, 시각, 반복을 알아듣습니다. 전에는 한국어만 됐습니다.
+- **더한 것:** 설정에서 일본, 중국, 베트남, 미국의 공휴일을 고를 수 있습니다. 쓰던 데이터는 대한민국 그대로입니다.
+- **고친 것:** 영어 녹음을 받아쓰고도 지어낸 글로 보고 버리던 것을 바로잡았습니다.
+- **고친 것:** 일본어와 중국어 녹음이 한 줄로 이어져 그 말로 바로 갈 수 없던 것을 바로잡았습니다.
+- **고친 것:** 기록의 첫 줄이 비어 있으면 ↑로 올라가지 못해 글이 아랫줄에 적히던 것을 바로잡았습니다.
 
 ### 1.0.0
 

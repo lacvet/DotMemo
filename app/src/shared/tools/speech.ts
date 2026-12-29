@@ -3,6 +3,8 @@
  * 화면에 보이는 말은 여기 두지 않는다. 첫 화면이 읽지 않게 화면 쪽 파일에 둔다.
  */
 
+import type { Lang } from '../i18n/langs'
+
 /** 받아쓰기 파일(모델). 정해진 해시의 파일만 받는다 */
 export const SPEECH_MODEL = {
   file: 'cohere-transcribe-2-nano-q8_0.gguf',
@@ -11,9 +13,13 @@ export const SPEECH_MODEL = {
   /** .vtt의 model: 줄 */
   label: 'cohere-transcribe-2-nano-q8_0 190d17c4',
   /** 엔진에 넘기는 종류. 'cohere'는 열리지만 텐서가 모자란다 */
-  backend: 'cohere_v2',
-  language: 'ko'
+  backend: 'cohere_v2'
 } as const
+
+/** 받아쓰는 말. 모델은 열네 언어를 알지만 화면의 언어와 같은 다섯만 확인했다 */
+export type SpeechLang = 'ko' | 'en' | 'ja' | 'zh' | 'vi'
+/** 먼저 해 볼 말은 화면의 언어다. 실제로 다른 말이면 엔진이 글을 보고 바꾼다(main/speech/heard-in.ts) */
+export const speechLang = (lang: Lang): SpeechLang => (lang === 'zh-Hans' ? 'zh' : lang)
 
 /** 녹음 하나의 받아쓰기: 전 / 하는 중 / 기다림 / 멈춤 / 다 됨 / 실패 */
 export type SpeechState = 'idle' | 'running' | 'waiting' | 'paused' | 'done' | 'failed'

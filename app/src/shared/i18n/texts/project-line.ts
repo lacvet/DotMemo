@@ -135,9 +135,9 @@ export default {
     vi: 'Một số tìm kiếm đã lưu được chuyển sang thư mục thông minh nhưng thiếu vài điều kiện: {names}'
   },
   '할 일 추가 (예: 내일 14시 업체 전화 #프로젝트)': {
-    en: 'Add a task, such as “12/28 14:00 Call the supplier #project”',
-    ja: 'タスクを追加 (例:「12/28 14:00 取引先に電話 #プロジェクト」)',
-    'zh-Hans': '添加待办（例如“12/28 14:00 给供应商打电话 #项目”）',
-    vi: 'Thêm việc, ví dụ “2027-01-15 14:00 Gọi nhà cung cấp #dự án”'
+    en: 'Add a task, such as “Tomorrow 2pm call the supplier #project”',
+    ja: 'タスクを追加 (例:「明日14時 取引先に電話 #プロジェクト」)',
+    'zh-Hans': '添加待办（例如“明天14点 给供应商打电话 #项目”）',
+    vi: 'Thêm việc, ví dụ “Ngày mai 14h gọi nhà cung cấp #dự án”'
   }
 } as const satisfies TextTable

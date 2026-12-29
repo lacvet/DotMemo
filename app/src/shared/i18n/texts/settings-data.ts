@@ -478,10 +478,10 @@ export default {
   '새 기록을 만듭니다': { en: 'Create a new note', ja: '新しいノートを作成します', 'zh-Hans': '新建笔记', vi: 'Tạo ghi chú mới' },
   '제목이나 본문에 있는 말로 찾습니다': { en: 'Search by words in the title or body', ja: 'タイトルや本文の言葉で検索します', 'zh-Hans': '按标题或正文中的文字查找', vi: 'Tìm theo từ trong tiêu đề hoặc nội dung' },
   '일지에 ‘[] 내일 14시 업체 전화 >’라고 적고 Enter를 누르면 할 일 화면과 달력에 모입니다. 줄에 ‘#프로젝트 이름’을 적으면 그 프로젝트에도 모입니다': {
-    en: 'Type “[] 12/28 14:00 Call the supplier >” in your journal and press Enter to add it to the Tasks page and the calendar. Write “#project name” on the line and it also gathers under that project',
-    ja: '日誌に「[] 12/28 14:00 取引先に電話 >」と書いてEnterを押すと、タスク画面とカレンダーに表示されます。行に「#プロジェクト名」を書くと、そのプロジェクトにも集まります',
-    'zh-Hans': '在日志中输入“[] 12/28 14:00 给供应商打电话 >”并按 Enter，就会汇总到待办页面和日历中。在行中写“#项目名称”，还会归入该项目',
-    vi: 'Viết “[] 2027-01-15 14:00 Gọi nhà cung cấp >” trong nhật ký rồi nhấn Enter, việc đó sẽ có trong trang Việc cần làm và lịch. Ghi “#tên dự án” trên dòng thì việc cũng được gom vào dự án đó'
+    en: 'Type “[] Tomorrow 2pm call the supplier >” in your journal and press Enter to add it to the Tasks page and the calendar. Write “#project name” on the line and it also gathers under that project',
+    ja: '日誌に「[] 明日14時 取引先に電話 >」と書いてEnterを押すと、タスク画面とカレンダーに表示されます。行に「#プロジェクト名」を書くと、そのプロジェクトにも集まります',
+    'zh-Hans': '在日志中输入“[] 明天14点 给供应商打电话 >”并按 Enter，就会汇总到待办页面和日历中。在行中写“#项目名称”，还会归入该项目',
+    vi: 'Viết “[] Ngày mai 14h gọi nhà cung cấp >” trong nhật ký rồi nhấn Enter, việc đó sẽ có trong trang Việc cần làm và lịch. Ghi “#tên dự án” trên dòng thì việc cũng được gom vào dự án đó'
   },
   '한 주가 끝나면 끝낸 일과 정한 것을 모은 보고서 초안이 만들어져 있습니다': {
     en: 'At the end of each week, a draft report of your finished tasks and decisions is ready for you',

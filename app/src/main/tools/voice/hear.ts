@@ -1,9 +1,9 @@
 /** 받아쓰기를 녹음에 잇는다: 녹음이 남아 있는지 보고, 엔진과 소리를 푸는 숨은 창을 띄우고, 다 된 글을 녹음 곁에 둔다 */
-import { tr } from '../../../shared/i18n'
+import { lang, tr } from '../../../shared/i18n'
 import { dirname } from 'node:path'
 import type { BrowserWindow, WebContents } from 'electron'
 import { RATE } from '../../../shared/tools/pieces'
-import type { HearOrder, Hearing } from '../../../shared/tools/speech'
+import { type HearOrder, type Hearing, speechLang } from '../../../shared/tools/speech'
 import { type Transcript, writeTranscript } from '../../../shared/tools/transcript'
 import type { ToolHost } from '../common/host'
 import type { MediaFiles } from '../common/media-files'
@@ -89,7 +89,7 @@ export class Listener {
     const at: Listening = { voice, from, engine, on, win: null }
     let closed = false
     this.now = at
-    const ready = engine.open(this.p.model.path, threads).then(() => {
+    const ready = engine.open(this.p.model.path, threads, speechLang(lang())).then(() => {
       if (closed) return
       const win = this.p.host.openWindow('hear', { width: 200, height: 100, frame: false, skipTaskbar: true, aside: true })
       at.win = win

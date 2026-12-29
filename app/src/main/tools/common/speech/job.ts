@@ -38,8 +38,11 @@ export interface Hands {
 const LOOK = 5000
 /** 이보다 길게 이어진 조용한 곳만 글에 적는다(초) */
 const QUIET = 300
-/** 한 조각의 글이 이보다 빽빽하면(1초에 글자) 지어낸 것이다 */
+/** 한 조각의 글이 이보다 빽빽하면(1초에 글자) 지어낸 것이다. 한글 한 글자의 무게로 센다 */
 const DENSE = 12
+/** 로마자는 같은 시간에 훨씬 많이 적는다. 제대로 받아쓴 영어가 1초에 14자, 베트남어가 10자다 */
+const LATIN = /\p{Script=Latin}/u
+const weight = (text: string): number => [...text].reduce((n, c) => n + (LATIN.test(c) ? 0.4 : 1), 0)
 /** 같은 줄이 이만큼 이어지면 되풀이에 빠진 것이다 */
 const REPEATS = 4
 /** 세 조각이 잇달아 실패하면 멈춘다 */
@@ -49,8 +52,9 @@ const STRAY = 30 * 86_400_000
 /** 켠 시각을 셈한 값은 이만큼 흔들릴 수 있다 */
 const SAME_BOOT = 5 * 60_000
 
-const unheard = (words: readonly Word[], seconds: number): boolean => {
-  if (words.reduce((n, w) => n + [...w.text].length, 0) > DENSE * seconds) return true
+/** 받아썼다고 믿을 수 없는 글인지. 너무 빽빽하거나 같은 줄을 되풀이한다 */
+export const unheard = (words: readonly Word[], seconds: number): boolean => {
+  if (words.reduce((n, w) => n + weight(w.text), 0) > DENSE * seconds) return true
   const lines = splitWords(words).map((l) => l.text)
   return lines.some((x, i) => i >= REPEATS - 1 && lines.slice(i - REPEATS + 1, i).every((y) => y === x))
 }

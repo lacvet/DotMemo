@@ -2,6 +2,51 @@ import type { TextTable } from '.'
 
 /** 5.34.0부터 1.0.0까지의 가이드와 새로운 기능 */
 export default {
+  '빈 첫 줄로 올라가기': {
+    en: 'Moving up to an empty first line', ja: '空の最初の行へ移動', 'zh-Hans': '移到空的首行', vi: 'Di chuyển lên dòng đầu trống'
+  },
+  '맨 위에 빈 줄을 넣고 ↑를 눌러도 올라가지 않아 글이 아랫줄에 적히던 것을 고쳤습니다.': {
+    en: 'After adding an empty line at the top, the up arrow did not move to it and your text went into the line below. That is fixed.',
+    ja: '一番上に空の行を入れて↑を押しても移動せず、文字が下の行に入っていた問題を直しました。',
+    'zh-Hans': '修复了在最上方插入空行后按 ↑ 无法移到该行、文字被写入下一行的问题。',
+    vi: 'Đã sửa lỗi sau khi thêm dòng trống ở trên cùng, phím ↑ không chuyển lên dòng đó và chữ bị ghi vào dòng bên dưới.'
+  },
+  '영어, 일본어, 중국어, 베트남어 받아쓰기': {
+    en: 'Transcription in five languages',
+    ja: '英語、日本語、中国語、ベトナム語の文字起こし',
+    'zh-Hans': '支持英语、日语、中文和越南语转写',
+    vi: 'Chép lời bằng năm ngôn ngữ'
+  },
+  '한국어로만 되던 녹음 받아쓰기가 다섯 언어로 됩니다. 말은 알아서 알아보니 고를 것이 없고, 쓰던 받아쓰기 파일을 그대로 씁니다. 이미 받아쓴 녹음은 ‘다시 받아쓰기’를 누르면 바뀝니다.': {
+    en: 'Transcribing recordings used to work only in Korean. It now works in English, Japanese, Chinese and Vietnamese too. The language is recognized for you, and the same model file is used. For a recording that was already transcribed, transcribe it again.',
+    ja: '韓国語だけだった録音の文字起こしが5つの言語でできます。言語は自動で見分けるので選ぶ必要はなく、今のモデルファイルをそのまま使います。文字起こし済みの録音は、もう一度文字起こしすると新しくなります。',
+    'zh-Hans': '录音转写原来只支持韩语，现在支持五种语言。应用会自动识别语言，无需选择，并继续使用原有的模型文件。已转写的录音重新转写后即可更新。',
+    vi: 'Trước đây chỉ chép lời được tiếng Hàn. Nay có thêm tiếng Anh, tiếng Nhật, tiếng Trung và tiếng Việt. Ứng dụng tự nhận ra ngôn ngữ và vẫn dùng tệp mô hình cũ. Với bản ghi đã chép lời, hãy chép lời lại.'
+  },
+  '화면의 언어로 적는 날짜': {
+    en: 'Dates written in your language',
+    ja: '画面の言語で書く日付',
+    'zh-Hans': '用界面语言书写日期',
+    vi: 'Ngày viết bằng ngôn ngữ của bạn'
+  },
+  '“Quote by Friday”나 “明日14時 取引先に電話”처럼 고른 언어로 날짜, 시각, 반복을 적으면 할 일의 기한이 됩니다. 한국어는 어느 언어에서나 알아듣습니다.': {
+    en: 'Write dates, times and repeats in the language of the app, as in “Quote by Friday” or “Every Monday team report”, and they become the due date of the task. Korean is understood too.',
+    ja: '「明日14時 取引先に電話」や「毎週月曜日 週報」のように、選んだ言語で日付、時刻、繰り返しを書くとタスクの期限になります。韓国語も読み取ります。',
+    'zh-Hans': '用所选语言写下日期、时间和重复，如“明天14点 给供应商打电话”或“每周一 周报”，即可成为待办的期限。韩语也能识别。',
+    vi: 'Viết ngày, giờ và cách lặp bằng ngôn ngữ của ứng dụng, như “Ngày mai 14h gọi nhà cung cấp” hay “Mỗi thứ hai báo cáo tuần”, và chúng thành hạn của việc. Tiếng Hàn cũng được hiểu.'
+  },
+  '공휴일의 나라 고르기': {
+    en: 'Public holidays of your country',
+    ja: '祝日の国を選ぶ',
+    'zh-Hans': '选择公共假日所属国家',
+    vi: 'Chọn nước cho ngày lễ'
+  },
+  '설정 ‘일반’의 ‘공휴일의 나라’에서 대한민국, 일본, 중국, 베트남, 미국 가운데 고르거나 끕니다. 달력과 영업일 계산이 함께 바뀝니다. 쓰던 대로면 대한민국입니다.': {
+    en: 'Under “General” in Settings, choose South Korea, Japan, China, Vietnam or the United States in “Public holidays of”, or turn them off. The calendar and working days follow. It stays South Korea unless you change it.',
+    ja: '設定の「一般」にある「祝日の国」で、韓国、日本、中国、ベトナム、アメリカから選ぶか、オフにできます。カレンダーと営業日の計算が合わせて変わります。変えなければ韓国のままです。',
+    'zh-Hans': '在设置“常规”的“公共假日所属国家”中选择韩国、日本、中国、越南或美国，也可以关闭。日历和工作日计算会随之改变。不更改则仍为韩国。',
+    vi: 'Trong mục “Chung” của Cài đặt, ở “Ngày lễ của nước”, chọn Hàn Quốc, Nhật Bản, Trung Quốc, Việt Nam hoặc Hoa Kỳ, hay tắt đi. Lịch và ngày làm việc thay đổi theo. Nếu không đổi thì vẫn là Hàn Quốc.'
+  },
   '근거 기록을 열어도 남는 대화': {
     en: 'Conversations stay when you open a source',
     ja: '根拠のノートを開いても残る会話',

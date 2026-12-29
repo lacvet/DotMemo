@@ -1,4 +1,4 @@
-[English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | **Tiếng Việt**
+[English](../../README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | **Tiếng Việt**
 
 # DotMemo
 
@@ -6,7 +6,7 @@
 
 **Sổ ghi công việc dùng ngoại tuyến: ghi chú, việc cần làm và màn hình đều nằm trên máy của bạn**
 
-<img src="Docs/readme/en-hero.webp" alt="Màn hình Hôm nay với nhật ký và việc cần làm" width="100%">
+<img src="en-hero.webp" alt="Màn hình Hôm nay với nhật ký và việc cần làm" width="100%">
 
 - **Chạy không cần mạng.** Không cần tài khoản hay Internet. Ứng dụng tự chặn các kết nối ra ngoài của mình.
 - **Dữ liệu ở trên máy bạn.** Ghi chú lưu trong cơ sở dữ liệu cục bộ, tệp đính kèm trong thư mục cục bộ.
@@ -18,7 +18,7 @@
 
 ### Nhật ký và soạn thảo
 
-<img src="Docs/readme/en-write.webp" alt="Trình soạn thảo với danh sách việc, bảng và liên kết ngược" width="100%">
+<img src="en-write.webp" alt="Trình soạn thảo với danh sách việc, bảng và liên kết ngược" width="100%">
 
 - Mỗi ngày một trang nhật ký, lưu dạng Markdown
 - Gõ `/` để chèn tiêu đề, bảng, danh sách việc, khung chú ý, công thức, mã
@@ -28,18 +28,18 @@
 
 ### Công việc, dự án và lịch
 
-<img src="Docs/readme/en-calendar.webp" alt="Lịch tháng có công việc, sự kiện nhiều ngày và ngày nghỉ" width="100%">
+<img src="en-calendar.webp" alt="Lịch tháng có công việc, sự kiện nhiều ngày và ngày nghỉ" width="100%">
 
-<img src="Docs/readme/en-board.webp" alt="Dạng bảng với các thẻ xếp theo trạng thái" width="100%">
+<img src="en-board.webp" alt="Dạng bảng với các thẻ xếp theo trạng thái" width="100%">
 
 - Gom mọi mục việc từ các ghi chú theo hạn, có lặp lại và nhắc nhở
 - Xem dự án dạng danh sách, bảng, bảng thẻ, lịch, thư viện, dòng thời gian
 - Kế hoạch trong ngày, thời khóa biểu tuần, biên bản họp và các quyết định
-- Ngày nghỉ phép (cả ngày, nửa ngày, một phần tư ngày) đã dùng và còn lại, ngày lễ công ty và ngày làm việc
+- Ngày nghỉ phép (cả ngày, nửa ngày, một phần tư ngày) đã dùng và còn lại, ngày nghỉ của công ty và ngày làm việc, cùng ngày lễ của năm nước (Hàn Quốc, Nhật Bản, Trung Quốc, Việt Nam, Hoa Kỳ)
 
 ### Chụp, quay và chỉnh sửa
 
-<img src="Docs/readme/en-tools.webp" alt="Trang Công cụ: chụp màn hình, sửa ảnh và video, ghi âm cuộc họp, ghi lại các bước" width="100%">
+<img src="en-tools.webp" alt="Trang Công cụ: chụp màn hình, sửa ảnh và video, ghi âm cuộc họp, ghi lại các bước" width="100%">
 
 - Chụp màn hình (vùng, cửa sổ, toàn màn hình, tự do, cuộn) và sao chép chữ trên màn hình
 - Quay màn hình ra MP4; dựng video: cắt, che, tiêu đề, phụ đề
@@ -49,12 +49,12 @@
 ### Họp và bộ nhớ tạm
 
 - Ghi âm cuộc họp trong khi viết; bấm vào một dòng để nghe lại lúc đó
-- Chép lời ngay trên máy để tìm từ trong bản ghi (bạn tự thêm tệp mô hình khoảng 504 MB)
+- Chép lời tiếng Hàn, Anh, Nhật, Trung và Việt ngay trên máy để tìm từ trong bản ghi (bạn tự thêm tệp mô hình khoảng 504 MB)
 - Lịch sử bộ nhớ tạm cho chữ, bảng, ảnh (mặc định tắt)
 
 ### Báo cáo, AI và trao đổi dữ liệu
 
-<img src="Docs/readme/en-report.webp" alt="Bản nháp báo cáo tuần và các tùy chọn nội dung" width="100%">
+<img src="en-report.webp" alt="Bản nháp báo cáo tuần và các tùy chọn nội dung" width="100%">
 
 - Bản nháp báo cáo tuần, tháng, quý, năm; điền vào mẫu `.docx` của bạn
 - AI tùy chọn: tóm tắt, rút ra việc cần làm, chỉnh văn, lập bảng, dịch
@@ -67,20 +67,20 @@ Obsidian, Notion, Logseq, Joplin và Evernote là nhãn hiệu của chủ sở 
 
 ### Đồng bộ, sao lưu và kiểm soát
 
-<img src="Docs/readme/en-plan-dark.webp" alt="Lịch trong ngày ở giao diện tối" width="100%">
+<img src="en-plan-dark.webp" alt="Lịch trong ngày ở giao diện tối" width="100%">
 
 - Đồng bộ hai máy qua thư mục mà cả hai truy cập được (NAS, USB, ổ đồng bộ)
 - Tự sao lưu hằng ngày, khôi phục chọn lọc, sao lưu có mật khẩu
 - Chế độ công ty, tệp chính sách cho quản trị viên, kiểm tra thông tin cá nhân trước khi xuất
 - Giao diện tiếng Hàn, Anh, Nhật, Trung giản thể, Việt; giao diện sáng và tối
 
-Hướng dẫn chi tiết (quy tắc đồng bộ, chế độ công ty, tệp chính sách) có [bằng tiếng Hàn](Docs/readme/guide.ko.md).
+Hướng dẫn chi tiết (quy tắc đồng bộ, chế độ công ty, tệp chính sách) có [bằng tiếng Hàn](guide.ko.md).
 
 <sub>Mọi tên và nội dung trong ảnh đều là hư cấu; giao diện trong ảnh là tiếng Anh.</sub>
 
 ## Tải về
 
-Tải tại [Releases](../../releases). Số phiên bản theo [SemVer](https://semver.org/lang/vi/), các thay đổi có trong [CHANGELOG.md](CHANGELOG.md).
+Tải tại [Releases](../../../../releases). Số phiên bản theo [SemVer](https://semver.org/lang/vi/), các thay đổi có trong [CHANGELOG.md](../../CHANGELOG.md).
 
 | Máy tính | Tệp |
 |---|---|
@@ -169,11 +169,11 @@ Hoan nghênh issue và pull request.
 
 ## Giấy phép
 
-[MIT](LICENSE). Thư viện, phông chữ và mô hình đi kèm giữ giấy phép riêng; toàn văn có trong [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) và ở màn hình giấy phép mã nguồn mở trong ứng dụng.
+[MIT](../../LICENSE). Thư viện, phông chữ và mô hình đi kèm giữ giấy phép riêng; toàn văn có trong [THIRD_PARTY_NOTICES.txt](../../THIRD_PARTY_NOTICES.txt) và ở màn hình giấy phép mã nguồn mở trong ứng dụng.
 
 ## Hạn chế đã biết
 
-- **Trên máy Windows thật mới chỉ kiểm tra việc cài đặt và cách dùng cơ bản của bản cũ S-Notion 5.30.0** (một người dùng thử). DotMemo 1.0.0 chưa được kiểm tra trên Windows. Kiểm thử tự động chạy trên macOS, và bản Windows cũng được đóng gói trên macOS.
+- **Trên máy Windows thật mới chỉ kiểm tra việc cài đặt và cách dùng cơ bản của bản cũ S-Notion 5.30.0** (một người dùng thử). DotMemo 1.x chưa được kiểm tra trên Windows. Kiểm thử tự động chạy trên macOS, và bản Windows cũng được đóng gói trên macOS.
 - **Tính năng AI mới chỉ thử với máy chủ giả lập**, chưa thử với máy chủ vLLM và mô hình thật.
 - Nhập và xuất được thử bằng tệp tạo theo định dạng công bố, chưa thử với dữ liệu xuất thật từ các ứng dụng đó.
 - Độ chính xác chép lời chỉ đo bằng giọng tổng hợp; bản chép có lỗi.
@@ -181,7 +181,8 @@ Hoan nghênh issue và pull request.
 - Tệp Excel đã lưu và tệp Word đã điền chưa được mở thử trong Excel và Word.
 - Đồng bộ mới chỉ kiểm tra bằng kiểm thử tự động.
 - Bản Intel Mac chỉ được kiểm tra qua giả lập trên Apple Silicon.
-- Nhập ngày bằng ngôn ngữ tự nhiên không dùng AI và hướng dẫn động chỉ có tiếng Hàn.
+- Hướng dẫn động chỉ có tiếng Hàn.
+- Ngày lễ được tính toán nên không có những ngày do chính phủ quy định hằng năm, như ngày làm bù ở Trung Quốc.
 - Bốn ngôn ngữ ngoài tiếng Hàn do AI dịch, chưa được người bản ngữ rà soát.
 - Nhận dạng chữ trong ảnh hỗ trợ tiếng Hàn, tiếng Anh và chữ số; không đọc được tiếng Nhật, tiếng Trung, còn tiếng Việt thường sai.
 - Chưa kiểm tra việc cài đè lên S-Notion trên máy Windows thật. Hãy sao lưu trước.

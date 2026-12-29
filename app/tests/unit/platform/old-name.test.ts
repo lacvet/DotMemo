@@ -75,5 +75,5 @@ it('예전 이름이 새 이름으로 바뀌어 적히지 않았다', () => {
   expect(nsh).toContain(`!define OLD_NAME "${old}"`)
   expect(nsh).toContain(`!define OLD_EXE "${old}.exe"`)
   expect(nsh.match(/LangString oldRunning .*/g)!.every((l) => l.includes(old) && l.includes(APP_NAME))).toBe(true)
-  expect(read('../README.ko.md')).toContain(`### 예전 이름 ${old}`)
+  expect(read('../Docs/readme/README.ko.md')).toContain(`### 예전 이름 ${old}`)
 })

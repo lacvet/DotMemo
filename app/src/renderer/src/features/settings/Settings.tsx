@@ -174,6 +174,10 @@ function useSections(): Section[] {
         { label: tr('로그인할 때 시작'), desc: tr('창을 띄우지 않고 백그라운드에서 시작합니다.'), words: trLater('자동 실행 시작 프로그램 부팅'), control: <LaunchAtLogin /> },
         { head: tr('오늘과 달력'), label: tr('오늘 화면의 배치'), desc: tr('일지형은 오늘 일지를 바로 쓰고, 계획표형은 할 일을 시간표에 놓습니다. 오늘 화면 위쪽에서도 바꿀 수 있습니다.'), words: trLater('홈 일지 계획표 시간표 레이아웃'), control: <Pick k="v5_home_layout" label={tr('오늘 화면의 배치')} options={[{ value: 'journal', label: tr('일지형') }, { value: 'plan', label: tr('계획표형') }]} /> },
         { label: tr('달력에 쉬는 날 표시'), desc: tr('공휴일과 대체공휴일, 회사 쉬는 날의 이름을 달력에 보입니다. 꺼도 영업일은 똑같이 셉니다.'), words: trLater('공휴일 휴일 빨간날 명절 설날 추석'), control: <Toggle k="v5_holidays" label={tr('달력에 쉬는 날 표시')} /> },
+        {
+          label: tr('공휴일의 나라'), desc: tr('달력과 영업일을 세는 데 씁니다. 중국의 대체 근무일처럼 정부가 해마다 정하는 것은 들어 있지 않습니다.'), words: trLater('국가 한국 일본 중국 베트남 미국 해외 법인 공휴일'),
+          control: <Pick k="v5_holiday_country" label={tr('공휴일의 나라')} options={[{ value: 'kr', label: tr('대한민국') }, { value: 'jp', label: tr('일본') }, { value: 'cn', label: tr('중국') }, { value: 'vn', label: tr('베트남') }, { value: 'us', label: tr('미국') }, { value: 'none', label: tr('공휴일 없음') }]} />
+        },
         { spot: 'daysoff', label: tr('회사 쉬는 날'), desc: tr('영업일마다 되풀이하는 할 일과 달력에 씁니다. 임시공휴일과 선거일은 해마다 달라 직접 더합니다.'), words: trLater('영업일 근무일 휴무 임시공휴일 선거일 창립기념일 노동절 일하는 공휴일'), block: <Suspense fallback={<div className={s.wait} data-wait />}><DaysOff /></Suspense> },
         { label: tr('달력에 주차 보이기'), desc: tr('달력, 오늘 화면, 타임라인, 주간 보고서에 몇 주차인지 적습니다. 달력에서 주차를 누르면 그 주를 봅니다.'), words: trLater('주차 몇째 주 week 위크'), control: <Toggle k="v5_week_numbers" label={tr('달력에 주차 보이기')} /> },
         { label: tr('달력의 한 주 시작'), desc: tr('월 달력, 작은 달력, 날짜를 고르는 창에 씁니다. 주 보기와 보고서는 늘 월요일에 시작합니다.'), words: trLater('요일 일요일 월요일'), control: <Pick k="v5_week_start" label={tr('달력의 한 주 시작')} options={[{ value: 'sunday', label: tr('일요일') }, { value: 'monday', label: tr('월요일') }]} /> },

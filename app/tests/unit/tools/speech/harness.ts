@@ -52,7 +52,7 @@ if (mode === 'probe') {
   const model = join(dir, `${mode}.gguf`)
   if (mode !== 'missing') writeFileSync(model, bytes)
   const sha256 = createHash('sha256').update(mode === 'changed' ? 'what it was' : bytes).digest('hex')
-  serve({ on: (_event, listener) => (listen = listener), postMessage: (reply: Reply) => done({ reply, blocked }) }, (file, threads) =>
-    openEngine({ guard, glue, model: file, sha256, threads }))
-  listen({ data: { type: 'open', model, threads: 2 }, ports: [] })
+  serve({ on: (_event, listener) => (listen = listener), postMessage: (reply: Reply) => done({ reply, blocked }) }, (file, threads, language) =>
+    openEngine({ guard, glue, model: file, sha256, threads, language }))
+  listen({ data: { type: 'open', model, threads: 2, language: 'ko' }, ports: [] })
 }

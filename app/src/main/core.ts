@@ -6,6 +6,8 @@ import { existsSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { backup } from 'node:sqlite'
 import type { DataScope } from '../shared/api'
+import { countryFor, readCountry } from '../shared/holidays'
+import { lang } from '../shared/i18n'
 import { LANG_KEY } from '../shared/i18n/langs'
 import { keepOldLook } from '../shared/settings'
 import { freeTitle, lengthOf, MEETING_BODY, meetingTime, nextTitle, titleLink } from '../shared/meeting'
@@ -103,7 +105,7 @@ export class Core implements AppContext {
     if (Object.keys(old).length) this.settings.setMany(old)
     moveOwnSavedSearches(db)
     // 새로 설치했다. 쓰던 데이터에는 적지 않아 한국어로 남는다
-    if (!existed) this.settings.setMany({ [LANG_KEY]: 'system' })
+    if (!existed) this.settings.setMany({ [LANG_KEY]: 'system', v5_holiday_country: countryFor(lang()) })
   }
 
   private held: Held | null = null
@@ -193,7 +195,7 @@ export class Core implements AppContext {
   }
   /** 회사가 쉬는 날까지 넣은 영업일 달력 */
   workDays(): WorkDays {
-    return workDays(readDaysOff(this.views.list(OFF_SCOPE)))
+    return workDays(readDaysOff(this.views.list(OFF_SCOPE), readCountry(this.settings.get('v5_holiday_country'))))
   }
   toggleTask(id: string, done: boolean): void {
     const next = this.tasks.toggledContent(id, done, this.doneToday(), this.workDays())

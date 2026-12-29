@@ -4,7 +4,12 @@ import type { DayMark } from './workdays'
 
 const NAMES = [
   trLater('신정'), trLater('삼일절'), trLater('노동절'), trLater('어린이날'), trLater('현충일'), trLater('제헌절'), trLater('광복절'), trLater('개천절'), trLater('한글날'), trLater('성탄절'),
-  trLater('설날'), trLater('부처님오신날'), trLater('추석'), trLater('쉬는 날')
+  trLater('설날'), trLater('부처님오신날'), trLater('추석'), trLater('쉬는 날'),
+  // 다른 나라(holidays-abroad.ts)
+  trLater('성인의 날'), trLater('건국기념일'), trLater('천황 탄생일'), trLater('춘분의 날'), trLater('쇼와의 날'), trLater('헌법기념일'), trLater('녹색의 날'), trLater('바다의 날'),
+  trLater('산의 날'), trLater('경로의 날'), trLater('추분의 날'), trLater('스포츠의 날'), trLater('문화의 날'), trLater('근로감사의 날'), trLater('국민의 휴일'), trLater('마틴 루서 킹의 날'),
+  trLater('대통령의 날'), trLater('메모리얼 데이'), trLater('준틴스'), trLater('독립기념일'), trLater('미국 노동절'), trLater('콜럼버스의 날'), trLater('재향군인의 날'), trLater('추수감사절'),
+  trLater('음력 설'), trLater('청명절'), trLater('단오절'), trLater('중추절'), trLater('국경절'), trLater('흥왕 기일'), trLater('통일의 날')
 ]
 const parts = (name: string): string => name.replace(/^대체공휴일\((.+)\)$/, '$1').replace(/ 연휴$/, '')
 const known = (name: string): Msg | undefined => NAMES.find((m) => original(m) === name)

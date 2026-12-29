@@ -1,40 +1,29 @@
-/** 한 줄로 적은 할 일에서 날짜와 시간을 읽는다. 앞이나 끝에 적은 것만 보며, 뜻이 분명한 말만 받는다. */
+/** 한 줄로 적은 할 일에서 날짜와 시간을 읽는다. 앞이나 끝에 적은 것만 보며, 뜻이 분명한 말만 받는다. 한국어는 늘, 다른 말은 화면의 언어만 읽는다(local-words.ts) */
+import { DAYS, type DateRule, fromToday, inWeek, monthDay, monthEnd, nextDay, real } from './date-rules'
+import { compileDates, localDates, onlyLocalTime, readLocalRepeat, readLocalTime, type TimeRead } from './local-words'
 import { findMarks } from './project-line'
 import { canShift, repeatRule, SHIFTS, type Shift } from './repeat'
 import { firstDue, WORK_RULES } from './task-repeat'
 import { putMark, taskParts, toMinutes, withPerson, withTime } from './task-time'
-import { addDays, localDate } from './text'
+import { localDate } from './text'
 import { PUBLIC_DAYS, type WorkDays } from './workdays'
 
-const DAYS = '일월화수목금토'
-const dow = (d: string): number => new Date(`${d}T00:00:00Z`).getUTCDay()
-const real = (y: number, m: number, d: number): string | null => {
-  const t = new Date(Date.UTC(y, m - 1, d))
-  return t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? t.toISOString().slice(0, 10) : null
-}
-/** 해를 적지 않은 날짜가 이미 지났으면 내년으로 본다 */
-function monthDay(m: number, d: number, today: string): string | null {
-  const y = Number(today.slice(0, 4))
-  const date = real(y, m, d)
-  return date && date < today ? real(y + 1, m, d) : date
-}
-/** 월요일을 한 주의 시작으로 본다 */
-const inWeek = (day: string, plus: number, today: string): string => addDays(today, ((DAYS.indexOf(day) + 6) % 7) - ((dow(today) + 6) % 7) + plus * 7)
-
-const RULES: readonly [string, (g: string[], today: string) => string | null][] = [
+const RULES: readonly DateRule[] = [
   ['>?(\\d{4})[-./](\\d{1,2})[-./](\\d{1,2})', ([y, m, d]) => real(Number(y), Number(m), Number(d))],
   ['(\\d{1,2})월 ?(\\d{1,2})일', ([m, d], t) => monthDay(Number(m), Number(d), t)],
   ['(\\d{1,2})/(\\d{1,2})', ([m, d], t) => monthDay(Number(m), Number(d), t)],
-  ['(오늘|내일|모레|글피)', ([w], t) => addDays(t, ['오늘', '내일', '모레', '글피'].indexOf(w!))],
-  ['(이번|다음|다다음) ?주 ?([일월화수목금토])요일', ([w, d], t) => inWeek(d!, ['이번', '다음', '다다음'].indexOf(w!), t)],
-  ['([일월화수목금토])요일', ([d], t) => addDays(t, (DAYS.indexOf(d!) - dow(t) + 7) % 7)],
-  ['(\\d{1,3})일 ?(?:뒤|후)', ([n], t) => addDays(t, Number(n))],
-  ['(\\d{1,2})주 ?(?:뒤|후)', ([n], t) => addDays(t, Number(n) * 7)],
-  ['(일주일) ?(?:뒤|후)', (_g, t) => addDays(t, 7)],
-  ['(이달|이번 ?달) ?말', (_g, t) => new Date(Date.UTC(Number(t.slice(0, 4)), Number(t.slice(5, 7)), 0)).toISOString().slice(0, 10)]
+  ['(오늘|내일|모레|글피)', ([w], t) => fromToday(t, ['오늘', '내일', '모레', '글피'].indexOf(w!))],
+  ['(이번|다음|다다음) ?주 ?([일월화수목금토])요일', ([w, d], t) => inWeek(DAYS.indexOf(d!), ['이번', '다음', '다다음'].indexOf(w!), t)],
+  ['([일월화수목금토])요일', ([d], t) => nextDay(DAYS.indexOf(d!), t)],
+  ['(\\d{1,3})일 ?(?:뒤|후)', ([n], t) => fromToday(t, Number(n))],
+  ['(\\d{1,2})주 ?(?:뒤|후)', ([n], t) => fromToday(t, Number(n) * 7)],
+  ['(일주일) ?(?:뒤|후)', (_g, t) => fromToday(t, 7)],
+  ['(이달|이번 ?달) ?말', (_g, t) => monthEnd(t)]
 ]
 const TAIL = '(?:까지|에)?'
-const COMPILED = RULES.map(([re, f]) => ({ start: new RegExp(`^${re}${TAIL}(?=\\s)\\s+`), end: new RegExp(`\\s+${re}${TAIL}$`), f }))
+const COMPILED = compileDates(RULES, '', TAIL)
+/** 화면의 언어를 먼저 본다. 베트남어의 4/8은 8월 4일이다 */
+const dates = () => [...localDates(), ...COMPILED]
 
 /** '매주 금요일', '매달 25일', '평일마다'. 앞에 적은 것만 본다 */
 const REPEAT = /^(매일|평일(?:마다)?|매주 ?([일월화수목금토])요일|(\d{1,2}) ?(일|주|개월)마다|매[달월] ?(말일|\d{1,2}일)|매년)(?:마다|에)?(?:,(?= ?(?:쉬는|휴일|공휴일)))?\s+(?=\S)/
@@ -50,7 +39,11 @@ function readRepeat(text: string): Repeat | null {
     return { rule, shift, rest: text.slice(w[0].length), cut: w[0].length }
   }
   const m = REPEAT.exec(text)
-  if (!m || Number(m[3] ?? 1) < 1) return null
+  if (!m) {
+    const local = readLocalRepeat(text)
+    return local && { rule: local.rule, shift: null, rest: text.slice(local.cut), cut: local.cut }
+  }
+  if (Number(m[3] ?? 1) < 1) return null
   const rule = m[2] ? `매주 ${m[2]}` : m[3] ? `${Number(m[3])}${m[4]}마다` : m[5] ? `매달 ${m[5]}` : m[1]!.startsWith('평일') ? '평일마다' : m[1]!
   if (!repeatRule(` (${rule})`)) return null
   const s = canShift(rule) ? SHIFT.exec(text.slice(m[0].length)) : null
@@ -61,8 +54,9 @@ function readRepeat(text: string): Repeat | null {
 const CLOCK = '(?:(\\d{1,2}):([0-5]\\d)(?: ?[-~] ?(\\d{1,2}:[0-5]\\d))?|(?:(오전|오후) ?)?(\\d{1,2})시(?: ?(?:(반)|([0-5]?\\d)분))?(?:(?: ?[-~] ?|부터 ?)(?:(오전|오후) ?)?(\\d{1,2})시(?: ?(?:(반)|([0-5]?\\d)분))?)?)'
 const CLOCKS = [new RegExp(`\\s+${CLOCK}${TAIL}$`), new RegExp(`^${CLOCK}${TAIL}(?=\\s)\\s+`)]
 /** '14:00', '14:00-15:30', '14시 반', '오후 2시', '오후 2시-4시'. 오전·오후 없이 적은 1~6시는 낮으로, 끝 시간은 시작보다 뒤로 본다 */
-/** 읽은 말을 뺀 글(rest)과 앞에서 뺀 글자 수(cut)를 함께 돌려준다 */
-function readTime(text: string): { start: number; end: number | null; rest: string; cut: number } | null {
+function readTime(text: string, after = false): TimeRead | null {
+  const local = readLocalTime(text, after)
+  if (local) return local
   for (const re of CLOCKS) {
     const m = re.exec(text)
     if (!m) continue
@@ -86,7 +80,7 @@ const ONLY_CLOCK = new RegExp(`^${CLOCK}$`)
 /** 시간만 적은 글. '14:00', '오후 2시', '9시 반', '14:00-15:30' */
 export function parseTimeWords(input: string): { start: number; end: number | null } | null {
   const text = input.replace(/\s+/g, ' ').trim().replace(/^(\d{1,2})(\d{2})$/, '$1:$2')
-  return ONLY_CLOCK.test(text) ? readTime(` ${text}`) : null
+  return onlyLocalTime(text) ?? (ONLY_CLOCK.test(text) ? readTime(` ${text}`) : null)
 }
 
 /** 어디에 적어도 되는 '@이름'. '@정서연에게'도 받는다 */
@@ -164,9 +158,9 @@ function parse(input: string, today: string, cal: WorkDays): Parsed {
   let text = input
   let cut = 0
   let time: ReturnType<typeof readTime> = null
-  const take = (): void => {
+  const take = (after = false): void => {
     if (time) return
-    time = readTime(text)
+    time = readTime(text, after)
     if (time) { text = time.rest; cut += time.cut }
   }
   const done = (due: string | null, again?: Repeat): Parsed => {
@@ -177,30 +171,29 @@ function parse(input: string, today: string, cal: WorkDays): Parsed {
   if (again) {
     text = again.rest
     cut += again.cut
-    take()
+    take(true)
     return done(firstDue(again.rule, again.shift, cal, today), again)
   }
   // '내일 14시 업체 전화'와 '업체 전화 내일 14시'를 모두 읽도록 날짜의 앞뒤로 두 번 찾는다
   take()
-  for (const r of COMPILED)
+  for (const r of dates())
     for (const re of [r.end, r.start]) {
       const m = re.exec(text)
       const due = m && r.f(m.slice(1), today)
       if (!due) continue
       if (!m.index) cut += m[0].length
       text = text.replace(re, '').trim()
-      take()
+      take(true)
       return done(due)
     }
   return done(null)
 }
 
-const WORDS = RULES.map(([re, f]) => ({ re: new RegExp(`^${re}${TAIL}$`), f }))
 /** 날짜만 적은 글. '내일', '다음 주 월요일', '3일 뒤' */
 export function parseDateWords(input: string, today = localDate()): string | null {
   const text = input.replace(/\s+/g, ' ').trim()
-  for (const r of WORDS) {
-    const m = r.re.exec(text)
+  for (const r of dates()) {
+    const m = r.only.exec(text)
     const date = m && r.f(m.slice(1), today)
     if (date) return date
   }

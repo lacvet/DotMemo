@@ -2,8 +2,9 @@
 import { createHash } from 'node:crypto'
 import { closeSync, createReadStream, fstatSync, openSync, readSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { SPEECH_MODEL, type Word } from '../../shared/tools/speech'
+import { SPEECH_MODEL, type SpeechLang, type Word } from '../../shared/tools/speech'
 import type { Guard } from './guard'
+import { heardIn } from './heard-in'
 import type { EngineFail } from './protocol'
 
 export class EngineError extends Error {
@@ -88,8 +89,9 @@ async function check(model: string, sha256: string): Promise<void> {
   if (hash.digest('hex') !== sha256) throw new EngineError('model', 'the model file is not the expected one')
 }
 
-export async function openEngine(o: { guard: Guard; glue: string; model: string; sha256: string; threads: number }): Promise<Engine> {
+export async function openEngine(o: { guard: Guard; glue: string; model: string; sha256: string; threads: number; language: SpeechLang }): Promise<Engine> {
   const { guard, glue, model, threads } = o
+  let { language } = o
   await check(model, o.sha256)
   const said: string[] = []
   const engine = await loadWhisper(guard, glue, (line) => said.push(line))
@@ -101,13 +103,21 @@ export async function openEngine(o: { guard: Guard; glue: string; model: string;
       file.close()
       throw new EngineError(bad.some((line) => NO_MEMORY.test(line)) ? 'memory' : 'engine', bad.join('\n') || 'the engine did not open the model')
     }
-    engine.asrSetSourceLanguage(SPEECH_MODEL.language)
+    const hear = (pcm: Float32Array): Word[] => {
+      engine.asrSetSourceLanguage(language)
+      return engine.asrTranscribe(pcm, language).flatMap((segment) => segment.words ?? [])
+        .map((w) => ({ start: w.t0 / 100, end: w.t1 / 100, text: w.text.trim() }))
+        .filter((w) => w.text)
+    }
     return {
       transcribe(pcm) {
         try {
-          return engine.asrTranscribe(pcm, SPEECH_MODEL.language).flatMap((segment) => segment.words ?? [])
-            .map((w) => ({ start: w.t0 / 100, end: w.t1 / 100, text: w.text.trim() }))
-            .filter((w) => w.text)
+          const words = hear(pcm)
+          const other = heardIn(words.map((w) => w.text).join(' '), language)
+          if (other === language) return words
+          // 이 조각만 다시 받아쓴다. 다음 조각은 바꾼 말로 시작한다
+          language = other
+          return hear(pcm)
         } catch (e) {
           throw fail(e)
         }

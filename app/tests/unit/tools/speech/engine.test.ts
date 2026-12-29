@@ -50,7 +50,7 @@ function port() {
 describe('엔진 프로세스', () => {
   it('열고 통로를 넘기면 조각의 말이 차례로 온다', async () => {
     const { engine, seen, say } = fake(good)
-    await engine.open('/m.gguf', 2)
+    await engine.open('/m.gguf', 2, 'ko')
     const heard: HearEvent[] = []
     const p = port()
     engine.listen(p.end, (e) => heard.push(e))
@@ -65,7 +65,7 @@ describe('엔진 프로세스', () => {
   })
   it('닫으면 바로 끝내고, 끝난 뒤의 말은 버린다', async () => {
     const { engine, seen, say } = fake(good)
-    await engine.open('/m.gguf', 2)
+    await engine.open('/m.gguf', 2, 'ko')
     const heard: HearEvent[] = []
     engine.listen(port().end, (e) => heard.push(e))
     const closed = engine.close()
@@ -78,26 +78,26 @@ describe('엔진 프로세스', () => {
   })
   it('여는 중에 닫아도 끝내고, 열기는 실패한다', async () => {
     const { engine, seen } = fake(() => {})
-    const opening = engine.open('/m.gguf', 2)
+    const opening = engine.open('/m.gguf', 2, 'ko')
     void engine.close()
     await expect(opening).rejects.toMatchObject({ reason: 'engine' })
     expect(seen.kills).toBe(1)
   })
   it('닫은 뒤에 다시 열면 새 프로세스다', async () => {
     const { engine, seen } = fake(good)
-    await engine.open('/m.gguf', 2)
+    await engine.open('/m.gguf', 2, 'ko')
     await engine.close()
-    await engine.open('/m.gguf', 4)
+    await engine.open('/m.gguf', 4, 'ko')
     expect(seen.forks).toBe(2)
   })
   it('열지 못하면 까닭을 알리고 프로세스를 끝낸다', async () => {
     const { engine, seen } = fake((_r, say) => say({ type: 'failed', reason: 'memory', detail: 'could not allocate memory' }))
-    await expect(engine.open('/m.gguf', 2)).rejects.toMatchObject({ reason: 'memory' })
+    await expect(engine.open('/m.gguf', 2, 'ko')).rejects.toMatchObject({ reason: 'memory' })
     expect(seen.kills).toBe(1)
   })
   it('도중에 끝나면 듣는 쪽에 알린다', async () => {
     const { engine, die } = fake(good)
-    await engine.open('/m.gguf', 2)
+    await engine.open('/m.gguf', 2, 'ko')
     const heard: HearEvent[] = []
     engine.listen(port().end, (e) => heard.push(e))
     die()
@@ -107,7 +107,7 @@ describe('엔진 프로세스', () => {
   })
   it('켜지자마자 끝나면 켜지 못한 것이다', async () => {
     const { engine } = fake((_r, _say, die) => die())
-    await expect(engine.open('/m.gguf', 2)).rejects.toMatchObject({ reason: 'engine' })
+    await expect(engine.open('/m.gguf', 2, 'ko')).rejects.toMatchObject({ reason: 'engine' })
   })
   it('엔진 프로세스가 막은 것을 앱의 기록으로 넘긴다', async () => {
     const attempt: Attempt = { way: 'engine', host: 'system', port: null }
@@ -115,7 +115,7 @@ describe('엔진 프로세스', () => {
       say({ type: 'blocked', attempt })
       good(request, say)
     })
-    await engine.open('/m.gguf', 2)
+    await engine.open('/m.gguf', 2, 'ko')
     expect(blocked).toEqual([attempt])
   })
 })
@@ -149,7 +149,7 @@ describe('조각의 통로', () => {
   })
   it('가짜 엔진도 같은 통로로 듣고, 닫은 뒤에는 말하지 않는다', async () => {
     const engine = fakeEngine(() => [word])
-    await engine.open('', 2)
+    await engine.open('', 2, 'ko')
     const p = port()
     const heard: HearEvent[] = []
     engine.listen(p.end, (e) => heard.push(e))

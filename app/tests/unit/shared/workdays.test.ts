@@ -55,7 +55,7 @@ describe('영업일 달력', () => {
   })
   test('공휴일을 이름으로 묶는다', () => {
     expect(['설날 연휴', '대체공휴일(설날)', '설날', '노동절'].map(holidayKey)).toEqual(['설날', '설날', '설날', '노동절'])
-    const g = holidayGroups(2027)
+    const g = holidayGroups(2027, 'kr')
     expect(g.find((x) => x.key === '설날')!.dates).toEqual(['2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09'])
     expect(g.find((x) => x.key === '노동절')!.dates).toEqual(['2027-05-01', '2027-05-03'])
   })
@@ -112,7 +112,7 @@ describe('쉬는 날을 보는 반복', () => {
     expect(firstDue('평일마다', 'skip', PUBLIC_DAYS, '2026-12-25')).toBe('2026-12-28')
   })
   test('쉬는 날뿐이어도 멈추지 않는다', () => {
-    const all = workDays({ days: Array.from({ length: 80 }, (_, i) => ({ id: String(i), from: new Date(Date.UTC(2026, 0, 1 + i * 60)).toISOString().slice(0, 10), to: new Date(Date.UTC(2026, 0, 60 + i * 60)).toISOString().slice(0, 10), name: '휴업', yearly: false })), worked: [] })
+    const all = workDays({ days: Array.from({ length: 80 }, (_, i) => ({ id: String(i), from: new Date(Date.UTC(2026, 0, 1 + i * 60)).toISOString().slice(0, 10), to: new Date(Date.UTC(2026, 0, 60 + i * 60)).toISOString().slice(0, 10), name: '휴업', yearly: false })), worked: [], country: 'kr' })
     expect(nextDue(T('매주 금', 'skip'), '2026-12-18', all, '2026-12-18')).toBe('2026-12-25')
     expect(nextDue(T('매달 말일', 'before'), '2027-12-31', all, '2027-12-31')).toBe('2028-01-31')
   })

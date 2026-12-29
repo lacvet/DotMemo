@@ -198,7 +198,19 @@ export function onKeyDown(view: EditorView, e: KeyboardEvent, ctx: KeyContext): 
     return false
   }
   if (e.key === 'Backspace' && !mod && !e.altKey && empty) return onBackspace(view)
+  if (e.key === 'ArrowUp' && !mod && !e.altKey) return toEmptyTop(view, e.shiftKey)
   return false
+}
+/** 본문의 첫 줄이 비어 있으면 Chromium은 둘째 줄에서 ↑를 눌러도 올라가지 않는다. 그때만 직접 옮긴다 */
+function toEmptyTop(view: EditorView, extend: boolean): boolean {
+  const { doc, tr, selection } = view.state
+  if (!(selection instanceof TextSelection) || !(selection.empty || extend)) return false
+  const { $anchor, $head } = selection
+  const top = Selection.atStart(doc)
+  if (!(top instanceof TextSelection) || top.$head.parent.content.size || $head.sameParent(top.$head)) return false
+  if (!Selection.findFrom(doc.resolve($head.before()), -1)?.eq(top) || !view.endOfTextblock('up')) return false
+  view.dispatch(tr.setSelection(extend ? TextSelection.between($anchor, top.$head) : top).scrollIntoView())
+  return true
 }
 function applyUnderline(view: EditorView): boolean {
   if (!view.state.selection.empty) applyMark(view, 'html', htmlMark(view.state.schema, 'u'))

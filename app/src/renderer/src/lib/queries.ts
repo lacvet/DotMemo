@@ -158,6 +158,8 @@ const filled = once((data: Record<string, string> | undefined): Record<string, s
 export const projectsById = once((data: T.Project[] | undefined) => new Map((data ?? []).map((p) => [p.id, p])))
 
 /** 기본값이 채워진 설정 */
+/** 그리기 밖에서 읽는 지금의 설정 */
+export const settingsNow = (): Record<string, string> => filled(queryClient.getQueryData<Record<string, string>>(['settings']))
 export function useSettings(): Record<string, string> {
   return filled(useQuery({ queryKey: ['settings'], queryFn: () => api.settings.all() }).data)
 }

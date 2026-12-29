@@ -1,12 +1,12 @@
 /** 주 프로세스, 받아쓰기 엔진 프로세스, 소리를 푸는 숨은 창이 주고받는 말 */
 import type { Attempt } from '../../shared/net-guard'
-import type { Word } from '../../shared/tools/speech'
+import type { SpeechLang, Word } from '../../shared/tools/speech'
 
 /** 켜지지 않음 / 2GB를 거절당함 / 받아쓰기 파일이 없거나 바뀜 */
 export type EngineFail = 'engine' | 'memory' | 'model'
 
 /** 주 프로세스 → 엔진. listen에는 조각이 올 통로를 함께 넘긴다 */
-export type Request = { type: 'open'; model: string; threads: number } | { type: 'listen' }
+export type Request = { type: 'open'; model: string; threads: number; language: SpeechLang } | { type: 'listen' }
 
 /** 엔진 → 주 프로세스. 시각은 녹음의 처음부터 초, words의 시각만 조각의 처음부터다 */
 export type Reply =

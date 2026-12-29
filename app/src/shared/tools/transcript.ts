@@ -25,16 +25,33 @@ export interface Transcript {
 /** 쉰 시간(ms). 초의 소수는 셈하면 어긋나 ms로 견준다 */
 const PAUSE = 1200
 const LONG = 80
-const END = /[.?!]$/
+const END = /[.?!。？！]$/
+/** 낱말 사이를 띄지 않는 글자: 한자, 가나와 그 문장부호 */
+const TIGHT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー、。，；：？！「」『』（）]/u
+const HANGUL = /\p{Script=Hangul}/u
+/** 쉼표에서도 나눌 만큼 길다. 일본어와 중국어는 낱말마다 끊을 곳이 없어 이것이 없으면 말 가운데에서 끊긴다 */
+const ENOUGH = 50
+const COMMA = /[、，；,;：:]$/
 
-/** .?!에서, 1.2초 넘게 쉬면, 80자를 넘으면 나눈다. 잴 때 쓴 것(speech-bench/split_lines.py)과 같다 */
+/** 앞뒤 글자를 보고 띄어 잇는다. 한글과 만나는 자리는 늘 띈다 */
+function join(words: readonly Word[]): string {
+  let out = ''
+  for (const { text } of words) {
+    const [a, b] = [[...out].at(-1) ?? '', [...text][0] ?? '']
+    const tight = (TIGHT.test(a) || TIGHT.test(b)) && !HANGUL.test(a) && !HANGUL.test(b)
+    out += out && !tight ? ` ${text}` : text
+  }
+  return out
+}
+
+/** 문장 끝에서, 1.2초 넘게 쉬면, 80자를 넘으면 나눈다. 한국어에서는 잴 때 쓴 것(speech-bench/split_lines.py)과 같다 */
 export function splitWords(words: readonly Word[]): Line[] {
   const out: Line[] = []
   let line: Word[] = []
   let length = 0
   const push = (): void => {
     if (!line.length) return
-    out.push({ from: Math.round(line[0]!.start * 1000), to: Math.round(line.at(-1)!.end * 1000), text: line.map((w) => w.text).join(' ') })
+    out.push({ from: Math.round(line[0]!.start * 1000), to: Math.round(line.at(-1)!.end * 1000), text: join(line) })
     line = []
     length = 0
   }
@@ -42,7 +59,7 @@ export function splitWords(words: readonly Word[]): Line[] {
     if (line.length && (Math.round((word.start - line.at(-1)!.end) * 1000) > PAUSE || length > LONG)) push()
     line.push(word)
     length += [...word.text].length + 1
-    if (END.test(word.text)) push()
+    if (END.test(word.text) || (length > ENOUGH && COMMA.test(word.text) && line.some((w) => TIGHT.test(w.text[0] ?? '')))) push()
   }
   push()
   return out

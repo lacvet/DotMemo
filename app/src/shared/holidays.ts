@@ -2,7 +2,16 @@
  * 대한민국 공휴일. 인터넷 없이 계산한다.
  * 음력 명절은 Chromium에 들어 있는 한국 음력(dangi)으로 구한다. 선거일과 임시공휴일은 미리 알 수 없어 넣지 않는다.
  */
+import { type Abroad, abroadOf } from './holidays-abroad'
+import type { Lang } from './i18n/langs'
 import { addDays } from './text'
+
+/** 어느 나라의 공휴일을 쉬는지(설정 v5_holiday_country). none이면 회사 쉬는 날만 쉰다 */
+export type HolidayCountry = 'kr' | Abroad | 'none'
+export const HOLIDAY_COUNTRIES: readonly HolidayCountry[] = ['kr', 'jp', 'cn', 'vn', 'us', 'none']
+export const readCountry = (x: unknown): HolidayCountry => HOLIDAY_COUNTRIES.find((c) => c === x) ?? 'kr'
+/** 새로 시작할 때의 나라. 영어는 쓰는 나라가 많아 정하지 않는다 */
+export const countryFor = (lang: Lang): HolidayCountry => ({ ko: 'kr', ja: 'jp', 'zh-Hans': 'cn', vi: 'vn', en: 'none' } as const)[lang]
 
 const ymd = (y: number, m: number, d: number): string => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
 const dow = (d: string): number => new Date(`${d}T00:00:00Z`).getUTCDay()
@@ -28,11 +37,18 @@ function lunarDate(year: number, key: string, [m, d]: readonly [number, number])
   return null
 }
 
-const cache = new Map<number, ReadonlyMap<string, string>>()
+const cache = new Map<string, ReadonlyMap<string, string>>()
 /** 날짜 → 이름 */
-export function holidaysOf(year: number): ReadonlyMap<string, string> {
-  const hit = cache.get(year)
-  if (hit) return hit
+export function holidaysOf(year: number, country: HolidayCountry = 'kr'): ReadonlyMap<string, string> {
+  const key = `${country} ${year}`
+  let out = cache.get(key)
+  if (!out) {
+    const names = country === 'kr' ? koreaOf(year) : country === 'none' ? new Map<string, string[]>() : abroadOf(year, country)
+    cache.set(key, (out = new Map([...names].map(([d, n]) => [d, n.join(' · ')]))))
+  }
+  return out
+}
+function koreaOf(year: number): Map<string, string[]> {
   const names = new Map<string, string[]>()
   const subs: { date: string; name: string; weekend: readonly number[] }[] = []
   const add = (date: string, name: string): void => void names.set(date, [...(names.get(date) ?? []), name])
@@ -59,8 +75,6 @@ export function holidaysOf(year: number): ReadonlyMap<string, string> {
     while (names.has(to) || dow(to) === 0 || dow(to) === 6) to = addDays(to, 1)
     add(to, `대체공휴일(${s.name})`)
   }
-  const out = new Map([...names].map(([d, n]) => [d, n.join(' · ')]))
-  cache.set(year, out)
-  return out
+  return names
 }
 export const holidayOf = (date: string): string | undefined => holidaysOf(Number(date.slice(0, 4))).get(date)

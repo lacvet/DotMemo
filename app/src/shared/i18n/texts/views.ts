@@ -10,10 +10,10 @@ export default {
   },
   '할 일 추가': { en: 'Add task', ja: 'タスクを追加', 'zh-Hans': '添加待办', vi: 'Thêm việc cần làm' },
   '할 일 추가 (예: 내일 14시 업체 전화)': {
-    en: 'Add a task, such as “12/28 14:00 Call the supplier”',
-    ja: 'タスクを追加 (例:「12/28 14:00 取引先に電話」)',
-    'zh-Hans': '添加待办（例如“12/28 14:00 给供应商打电话”）',
-    vi: 'Thêm việc, ví dụ “2027-01-15 14:00 Gọi nhà cung cấp”'
+    en: 'Add a task, such as “Tomorrow 2pm call the supplier”',
+    ja: 'タスクを追加 (例:「明日14時 取引先に電話」)',
+    'zh-Hans': '添加待办（例如“明天14点 给供应商打电话”）',
+    vi: 'Thêm việc, ví dụ “Ngày mai 14h gọi nhà cung cấp”'
   },
   '알림을 {date}로 옮겼습니다.': { en: 'New reminder date: {date}.', ja: 'リマインダーを{date}に移しました。', 'zh-Hans': '已将提醒移到{date}。', vi: 'Ngày mới của lời nhắc: {date}.' },
   '일@@달력 단위': { en: 'Day', ja: '日', 'zh-Hans': '日', vi: 'Ngày' },
@@ -291,13 +291,13 @@ export default {
   '날짜 바꾸기': { en: 'Change date', ja: '日付を変更', 'zh-Hans': '更改日期', vi: 'Đổi ngày' },
   '시간 정하기': { en: 'Set time', ja: '時刻を設定', 'zh-Hans': '设定时间', vi: 'Đặt thời gian' },
   '시작 시간': { en: 'Start time', ja: '開始時刻', 'zh-Hans': '开始时间', vi: 'Thời gian bắt đầu' },
-  '14:00, 오후 2시': { en: '14:00, 9:30', ja: '14:00、9:30', 'zh-Hans': '14:00、9:30', vi: '14:00, 9:30' },
+  '14:00, 오후 2시': { en: '14:00, 2pm', ja: '14:00、午後2時', 'zh-Hans': '14:00、下午2点', vi: '14:00, 2 giờ chiều' },
   '걸리는 시간': { en: 'Duration', ja: '所要時間', 'zh-Hans': '所需时间', vi: 'Thời lượng' },
   '시간을 ‘14:00’이나 ‘오후 2시’처럼 적으세요.': {
-    en: 'Enter a time such as “14:00” or “9:30”.',
-    ja: '時刻は「14:00」や「9:30」のように入力してください。',
-    'zh-Hans': '请按“14:00”或“9:30”的格式输入时间。',
-    vi: 'Hãy nhập thời gian theo dạng “14:00” hoặc “9:30”.'
+    en: 'Enter a time such as “14:00” or “2pm”.',
+    ja: '時刻は「14:00」や「午後2時」のように入力してください。',
+    'zh-Hans': '请按“14:00”或“下午2点”的格式输入时间。',
+    vi: 'Hãy nhập thời gian theo dạng “14:00” hoặc “2 giờ chiều”.'
   },
   '맡긴 사람 이름': { en: 'Assignee name', ja: '担当者の名前', 'zh-Hans': '负责人姓名', vi: 'Tên người phụ trách' },
   '맡긴 사람 없음': { en: 'No assignee', ja: '担当者なし', 'zh-Hans': '无负责人', vi: 'Không có người phụ trách' },
@@ -355,10 +355,10 @@ export default {
   '모두 오늘로': { en: 'Move all to today', ja: 'すべて今日に移す', 'zh-Hans': '全部移到今天', vi: 'Chuyển hết sang hôm nay' },
   '맞는 할 일이 없습니다': { en: 'No tasks match', ja: '一致するタスクがありません', 'zh-Hans': '没有匹配的待办', vi: 'Không có việc phù hợp' },
   '위 칸에 ‘내일 14시 업체 전화’처럼 적으면 날짜와 시간까지 알아듣습니다. 기록에 쓴 체크리스트도 여기에 모입니다.': {
-    en: 'Write something like “12/28 14:00 Call the supplier” in the box above, and the date and time are recognized. Checklists in your notes appear here too.',
-    ja: '上の欄に「12/28 14:00 取引先に電話」のように書くと、日付と時刻まで読み取ります。ノートに書いたチェックリストもここに集まります。',
-    'zh-Hans': '在上方输入框中写下“12/28 14:00 给供应商打电话”，即可识别日期和时间。笔记中的检查清单也会汇总在这里。',
-    vi: 'Viết vào ô phía trên, ví dụ “2027-01-15 14:00 Gọi nhà cung cấp”, ngày và giờ sẽ được nhận ra. Danh sách kiểm tra trong ghi chú cũng được gom ở đây.'
+    en: 'Write something like “Tomorrow 2pm call the supplier” in the box above, and the date and time are recognized. Checklists in your notes appear here too.',
+    ja: '上の欄に「明日14時 取引先に電話」のように書くと、日付と時刻まで読み取ります。ノートに書いたチェックリストもここに集まります。',
+    'zh-Hans': '在上方输入框中写下“明天14点 给供应商打电话”，即可识别日期和时间。笔记中的检查清单也会汇总在这里。',
+    vi: 'Viết vào ô phía trên, ví dụ “Ngày mai 14h gọi nhà cung cấp”, ngày và giờ sẽ được nhận ra. Danh sách kiểm tra trong ghi chú cũng được gom ở đây.'
   },
   '오늘까지 날짜를 정한 할 일이 없습니다': { en: 'No tasks dated today or earlier', ja: '今日までの日付を設定したタスクはありません', 'zh-Hans': '没有日期在今天或之前的待办', vi: 'Không có việc nào có ngày từ hôm nay trở về trước' },
   '날짜 없는 할 일 {undated}개는 ‘날짜 없음’에 있습니다.': {
@@ -383,10 +383,10 @@ export default {
   '오늘 시간표': { en: 'Today’s timetable', ja: '今日のタイムテーブル', 'zh-Hans': '今日时间表', vi: 'Thời gian biểu hôm nay' },
   '18시까지 {spanLabel} 비어 있음': { en: '{spanLabel} free until 18:00', ja: '18時まで{spanLabel}の空き', 'zh-Hans': '18:00 前空闲 {spanLabel}', vi: 'Trống {spanLabel} đến 18:00' },
   '할 일을 여기로 끌거나 빈 칸을 눌러 시간을 정하세요. ‘내일 14시 업체 전화’처럼 적어도 됩니다.': {
-    en: 'Drag a task here or click an empty slot to set a time. You can also write something like “12/28 14:00 Call the supplier”.',
-    ja: 'タスクをここにドラッグするか、空いている枠をクリックして時刻を設定してください。「12/28 14:00 取引先に電話」のように書くこともできます。',
-    'zh-Hans': '将待办拖到这里，或点按空白处设定时间。也可以直接写成“12/28 14:00 给供应商打电话”。',
-    vi: 'Kéo việc cần làm vào đây hoặc nhấn vào ô trống để đặt thời gian. Cũng có thể viết như “2027-01-15 14:00 Gọi nhà cung cấp”.'
+    en: 'Drag a task here or click an empty slot to set a time. You can also write something like “Tomorrow 2pm call the supplier”.',
+    ja: 'タスクをここにドラッグするか、空いている枠をクリックして時刻を設定してください。「明日14時 取引先に電話」のように書くこともできます。',
+    'zh-Hans': '将待办拖到这里，或点按空白处设定时间。也可以直接写成“明天14点 给供应商打电话”。',
+    vi: 'Kéo việc cần làm vào đây hoặc nhấn vào ô trống để đặt thời gian. Cũng có thể viết như “Ngày mai 14h gọi nhà cung cấp”.'
   },
   '‘{fileName}’ 파일을 ‘{entryTitle}’ 기록에 복원했습니다.': {
     en: 'Restored “{fileName}” to the note “{entryTitle}”.',

@@ -1,4 +1,4 @@
-**English** | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Tiếng Việt](README.vi.md)
+**English** | [한국어](Docs/readme/README.ko.md) | [日本語](Docs/readme/README.ja.md) | [简体中文](Docs/readme/README.zh-CN.md) | [Tiếng Việt](Docs/readme/README.vi.md)
 
 # DotMemo
 
@@ -35,7 +35,7 @@
 - Checklists from all your entries gathered by due date, with repeats and reminders
 - Projects, with list, table, board, calendar, gallery and timeline views
 - Today's plan, weekly timetable, meeting notes and recorded decisions
-- Leave days (full, half, quarter) with used and remaining counts, company holidays and working days
+- Leave days (full, half, quarter) with used and remaining counts, company days off and working days, with the public holidays of South Korea, Japan, China, Vietnam or the United States
 
 ### Capture, recording and editing
 
@@ -49,7 +49,7 @@
 ### Meetings and clipboard
 
 - Record a meeting while you write; click a line to hear what was said then
-- On-device transcription to find words in a recording (needs a separate model file, about 504 MB, that you add yourself)
+- On-device transcription in Korean, English, Japanese, Chinese and Vietnamese to find words in a recording (needs a separate model file, about 504 MB, that you add yourself)
 - Clipboard history for text, tables and images (off until you turn it on)
 
 ### Reports, AI and exchange
@@ -173,7 +173,7 @@ Issues and pull requests are welcome.
 
 ## Known limits
 
-- **On a real Windows PC, only an earlier version, S-Notion 5.30.0, has been used** (installing and everyday use, by one person). DotMemo 1.0.0 has not been checked on Windows yet. The automated tests run on macOS, where the Windows builds are also made.
+- **On a real Windows PC, only an earlier version, S-Notion 5.30.0, has been used** (installing and everyday use, by one person). DotMemo 1.x has not been checked on Windows yet. The automated tests run on macOS, where the Windows builds are also made.
 - **AI has been tested only against a fake test server**, not a real vLLM server or model.
 - Import and export were tested with files made from the published formats, not with real exports from those apps.
 - Transcription accuracy was measured only with computer-generated speech, and transcripts contain mistakes.
@@ -181,7 +181,8 @@ Issues and pull requests are welcome.
 - Saved Excel and filled Word files have not been opened in Excel or Word.
 - Sync was checked by automated tests only, not with two real computers and a real sync service.
 - The Intel Mac build was checked only under emulation on Apple Silicon.
-- Without AI, dates written in words are understood in Korean only, and the animated guide is in Korean.
+- The animated guide is in Korean only.
+- Public holidays are calculated, so days a government sets each year, such as make-up working days in China, are not included.
 - The other four interface languages were translated by AI and not reviewed by native speakers.
 - Text in images is read for Korean, English and digits; Japanese and Chinese are not read, and Vietnamese is often wrong.
 - Installing over S-Notion on a real Windows PC has not been checked yet. Back up first.

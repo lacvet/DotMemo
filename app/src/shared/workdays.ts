@@ -1,10 +1,10 @@
 /**
- * 영업일. 토요일과 일요일, 공휴일(holidays.ts), 회사가 정한 쉬는 날을 빼고 센다.
+ * 영업일. 토요일과 일요일, 고른 나라의 공휴일(holidays.ts), 회사가 정한 쉬는 날을 빼고 센다.
  * 쉬는 날은 saved_views에 하루(또는 기간)마다 한 행으로 둔다(OFF_SCOPE). 맞추기가 5.1부터 이 표를 다뤄 두 컴퓨터에서 저절로 같아지고,
  * 행마다 따로 맞추므로 한쪽에서 더한 날이 다른 쪽에서 더한 날을 지우지 않는다. 예전 버전은 scope로만 찾아 이 행을 보이지 않는다.
  */
 import { isHoliday } from './day-names'
-import { holidaysOf } from './holidays'
+import { type HolidayCountry, holidaysOf } from './holidays'
 import { addDays } from './text'
 import type { DayOffRow, SavedView } from './types'
 
@@ -38,6 +38,8 @@ export interface CompanyDays {
   days: DayOff[]
   /** 공휴일이지만 일하는 날의 이름. '노동절'을 적으면 그 대체공휴일도 함께 일한다 */
   worked: string[]
+  /** 공휴일을 따르는 나라 */
+  country: HolidayCountry
 }
 
 /** 이름을 적지 않은 쉬는 날. 이 글로 저장하고 보일 때 옮긴다(day-names.ts) */
@@ -54,8 +56,8 @@ const real = (d: unknown): d is string => typeof d === 'string' && YMD.test(d) &
 const between = (a: string, b: string): number => Math.round((Date.parse(b) - Date.parse(a)) / 864e5)
 
 /** 다른 컴퓨터가 적은 행일 수 있어 읽을 수 있는 것만 받는다 */
-export function readDaysOff(rows: readonly Pick<SavedView, 'id' | 'name' | 'config'>[]): CompanyDays {
-  const out: CompanyDays = { days: [], worked: [] }
+export function readDaysOff(rows: readonly Pick<SavedView, 'id' | 'name' | 'config'>[], country: HolidayCountry = 'kr'): CompanyDays {
+  const out: CompanyDays = { days: [], worked: [], country }
   for (const r of rows) {
     const c: Partial<DayOffRow> | undefined = r.config.dayOff
     if (c?.work) out.worked.push(r.name)
@@ -71,9 +73,9 @@ export function readDaysOff(rows: readonly Pick<SavedView, 'id' | 'name' | 'conf
 /** '대체공휴일(설날)', '설날 연휴' → '설날'. 일하는 공휴일은 이 이름으로 정한다 */
 export const holidayKey = (name: string): string => (/^대체공휴일\((.+)\)$/.exec(name)?.[1] ?? name).replace(/ 연휴$/, '')
 /** 그해에 있는 공휴일. 연휴와 대체공휴일은 한 줄로 묶는다 */
-export function holidayGroups(year: number): { key: string; dates: string[] }[] {
+export function holidayGroups(year: number, country: HolidayCountry): { key: string; dates: string[] }[] {
   const groups = new Map<string, string[]>()
-  for (const [date, names] of [...holidaysOf(year)].sort(([a], [b]) => (a < b ? -1 : 1)))
+  for (const [date, names] of [...holidaysOf(year, country)].sort(([a], [b]) => (a < b ? -1 : 1)))
     for (const n of names.split(' · ')) groups.set(holidayKey(n), [...new Set([...(groups.get(holidayKey(n)) ?? []), date])])
   return [...groups].map(([key, dates]) => ({ key, dates }))
 }
@@ -89,14 +91,14 @@ export function inYear(o: DayOff, year: number): { from: string; to: string } | 
 }
 const weekend = (d: string): boolean => new Date(`${d}T00:00:00Z`).getUTCDay() % 6 === 0
 
-export function workDays({ days, worked }: CompanyDays): WorkDays {
+export function workDays({ days, worked, country }: CompanyDays): WorkDays {
   const busy = new Set(worked)
   const years = new Map<number, ReadonlyMap<string, DayMark>>()
   const marks = (year: number): ReadonlyMap<string, DayMark> => {
     const hit = years.get(year)
     if (hit) return hit
     const out = new Map<string, DayMark>()
-    for (const [date, names] of holidaysOf(year)) {
+    for (const [date, names] of holidaysOf(year, country)) {
       const rest = names.split(' · ').filter((n) => !busy.has(holidayKey(n)))
       out.set(date, { name: rest.length ? rest.join(' · ') : names, off: rest.length > 0, company: false })
     }
@@ -147,4 +149,4 @@ export function dayOffAs(from: string, to: string, name: string, yearly: boolean
   return { id: offId(start), from: start, to: addDays(start, between(from, to)), name, yearly }
 }
 /** 회사 쉬는 날을 정하지 않은 달력. 공휴일만 쉰다 */
-export const PUBLIC_DAYS = workDays({ days: [], worked: [] })
+export const PUBLIC_DAYS = workDays({ days: [], worked: [], country: 'kr' })

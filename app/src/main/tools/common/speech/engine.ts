@@ -3,7 +3,7 @@
  * 진짜 것은 엔진 프로세스를 켜서 말을 주고받고, 화면 시험은 가짜를 쓴다. 닫으면 바로 끝낸다.
  */
 import type { Attempt } from '../../../../shared/net-guard'
-import type { Word } from '../../../../shared/tools/speech'
+import type { SpeechLang, Word } from '../../../../shared/tools/speech'
 import { type AudioPort, feed } from '../../../speech/feed'
 import type { EngineFail, Reply, Request } from '../../../speech/protocol'
 
@@ -16,7 +16,8 @@ export type HearEvent =
   | { type: 'broke'; detail: string }
 
 export interface SpeechEngine {
-  open(model: string, threads: number): Promise<void>
+  /** language: 먼저 해 볼 말 */
+  open(model: string, threads: number, language: SpeechLang): Promise<void>
   /** 통로로 오는 조각을 받아쓴다. 통로의 다른 끝은 소리를 푸는 창이 쥔다 */
   listen(port: AudioPort, on: (event: HearEvent) => void): void
   /** 바로 끝낸다. 엔진 프로세스가 다 끝나면(파일을 놓으면) 이루어진다 */
@@ -89,12 +90,12 @@ export function processEngine(fork: () => EngineChild, report: (a: Attempt) => v
   }
 
   return {
-    async open(model, threads) {
+    async open(model, threads, language) {
       void close()
       const at = (running = start())
       const { promise, resolve, reject } = Promise.withResolvers<void>()
       at.opening = { resolve, reject }
-      at.child.postMessage({ type: 'open', model, threads })
+      at.child.postMessage({ type: 'open', model, threads, language })
       try {
         await promise
         at.opening = null

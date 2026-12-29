@@ -57,13 +57,13 @@ export default {
     'zh-Hans': '有 {n} 个待办因正文已更改而无法移动。',
     vi: 'Không chuyển được {n} việc vì nội dung ghi chú đã thay đổi.'
   },
-  '2026-04-08, 내일, 금요일': { en: '2026-04-08, 4/8', ja: '2026-04-08、4/8', 'zh-Hans': '2026-04-08、4/8', vi: '2026-04-08' },
+  '2026-04-08, 내일, 금요일': { en: '2026-04-08, tomorrow, Friday', ja: '2026-04-08、明日、金曜日', 'zh-Hans': '2026-04-08、明天、周五', vi: '2026-04-08, ngày mai, thứ sáu' },
   '날짜 입력': { en: 'Enter a date', ja: '日付を入力', 'zh-Hans': '输入日期', vi: 'Nhập ngày' },
   '2026-04-08이나 ‘내일’처럼 입력하세요.': {
-    en: 'Enter a date such as “2026-04-08” or “4/8”.',
-    ja: '「2026-04-08」や「4/8」のように入力してください。',
-    'zh-Hans': '请按“2026-04-08”或“4/8”的格式输入。',
-    vi: 'Hãy nhập theo dạng “2026-04-08”.'
+    en: 'Enter a date such as “2026-04-08” or “tomorrow”.',
+    ja: '「2026-04-08」や「明日」のように入力してください。',
+    'zh-Hans': '请按“2026-04-08”或“明天”的格式输入。',
+    vi: 'Hãy nhập như “2026-04-08” hoặc “ngày mai”.'
   },
   '기록을 불러오지 못했습니다@@하나': { en: 'Couldn’t load the note', ja: 'ノートを読み込めませんでした', 'zh-Hans': '无法加载笔记', vi: 'Không tải được ghi chú' },
   '기록을 찾을 수 없습니다': { en: 'Note not found', ja: 'ノートが見つかりません', 'zh-Hans': '找不到笔记', vi: 'Không tìm thấy ghi chú' },

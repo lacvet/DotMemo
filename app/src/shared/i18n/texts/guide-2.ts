@@ -211,11 +211,11 @@ export default {
     'zh-Hans': '关闭窗口后，应用仍在任务栏的通知区域运行并继续提醒。要完全退出，请在该图标的菜单中选择“退出”。启动新版本的便携文件时，也需要先退出之前运行的程序。',
     vi: 'Đóng cửa sổ thì ứng dụng vẫn chạy ở vùng thông báo của thanh tác vụ để nhắc việc. Muốn thoát hẳn, chọn “Thoát” trong menu của biểu tượng đó. Khi mở tệp không cần cài đặt của phiên bản mới, cũng phải thoát bản đang chạy trước.'
   },
-  '설정의 ‘일반’에 있는 ‘언어’에서 고르면 앱을 다시 켜지 않아도 바로 바뀝니다. ‘시스템 언어’를 고르면 컴퓨터의 언어를 따릅니다. 기록, 태그, 프로젝트 이름은 바뀌지 않습니다. 말로 적는 날짜와 반복은 어느 언어에서나 한국어로 적은 것만 알아듣습니다.': {
-    en: 'Choose it in “Language” under “General” in Settings and it changes right away without restarting the app. “System language” follows your computer’s language. Your notes, tags and project names don’t change. Whatever the language, dates and repeats written in words are understood only in Korean.',
-    ja: '設定の「一般」の「言語」で選ぶと、アプリを起動し直さなくてもすぐに変わります。「システムの言語」を選ぶとパソコンの言語に合わせます。ノート、タグ、プロジェクトの名前は変わりません。言葉で書く日付と繰り返しは、どの言語でも韓国語で書いたものだけを読み取ります。',
-    'zh-Hans': '在设置“常规”的“语言”中选择后，无需重新启动应用即可立即改变。选择“系统语言”则跟随电脑的语言。笔记、标签和项目名称不会改变。无论使用哪种语言，用文字书写的日期和重复都只识别韩语。',
-    vi: 'Chọn ở “Ngôn ngữ” trong mục “Chung” của Cài đặt, ngôn ngữ đổi ngay mà không cần khởi động lại ứng dụng. “Ngôn ngữ hệ thống” sẽ theo ngôn ngữ của máy tính. Ghi chú, thẻ và tên dự án không thay đổi. Dù dùng ngôn ngữ nào, ngày và cách lặp viết bằng chữ chỉ được hiểu khi viết bằng tiếng Hàn.'
+  '설정의 ‘일반’에 있는 ‘언어’에서 고르면 앱을 다시 켜지 않아도 바로 바뀝니다. ‘시스템 언어’를 고르면 컴퓨터의 언어를 따릅니다. 기록, 태그, 프로젝트 이름은 바뀌지 않습니다. 말로 적는 날짜와 반복은 고른 언어와 한국어로 적은 것을 알아듣습니다.': {
+    en: 'Choose it in “Language” under “General” in Settings and it changes right away without restarting the app. “System language” follows your computer’s language. Your notes, tags and project names don’t change. Dates and repeats written in words are understood in the language you choose, and in Korean.',
+    ja: '設定の「一般」の「言語」で選ぶと、アプリを起動し直さなくてもすぐに変わります。「システムの言語」を選ぶとパソコンの言語に合わせます。ノート、タグ、プロジェクトの名前は変わりません。言葉で書く日付と繰り返しは、選んだ言語と韓国語で書いたものを読み取ります。',
+    'zh-Hans': '在设置“常规”的“语言”中选择后，无需重新启动应用即可立即改变。选择“系统语言”则跟随电脑的语言。笔记、标签和项目名称不会改变。用文字书写的日期和重复可识别所选语言和韩语。',
+    vi: 'Chọn ở “Ngôn ngữ” trong mục “Chung” của Cài đặt, ngôn ngữ đổi ngay mà không cần khởi động lại ứng dụng. “Ngôn ngữ hệ thống” sẽ theo ngôn ngữ của máy tính. Ghi chú, thẻ và tên dự án không thay đổi. Ngày và cách lặp viết bằng chữ được hiểu theo ngôn ngữ bạn chọn và tiếng Hàn.'
   },
   '화면을 옮기거나 줄이 자리를 바꿀 때의 움직임은 설정의 ‘모양’에 있는 ‘움직임’에서 줄이거나 끕니다. 운영체제에서 ‘동작 줄이기’를 켜면 저절로 줄어듭니다. 키보드로 한 일은 움직임 없이 바로 바뀝니다.': {
     en: 'Reduce or turn off the motion when pages change or lines move under “Motion” in “Appearance” in Settings. If your system is set to reduce motion, it’s reduced by itself. Things done with the keyboard change at once, without motion.',
