@@ -466,11 +466,11 @@ export default {
     'zh-Hans': '公司 域名 办公系统 内网 链接 允许',
     vi: 'công ty tên miền groupware mạng nội bộ liên kết cho phép'
   },
-  'DotMemo는 인터넷에 연결하지 않습니다. 앱 안에서 밖으로 나가는 연결은 사내 모드를 끄더라도 늘 막습니다. 설정의 ‘AI’에서 이은 서버 한 곳만, 시키는 동안에만 엽니다.': {
-    en: 'DotMemo doesn’t connect to the internet. Connections going out from the app are always blocked, even with company mode off. Only the one server you connect under “AI” in Settings is opened, and only while you ask it something.',
-    ja: 'DotMemoはインターネットに接続しません。アプリから外部への接続は、社内モードをオフにしても常にブロックします。設定の「AI」で接続したサーバー1か所だけを、頼んでいる間だけ開きます。',
-    'zh-Hans': 'DotMemo 不会连接互联网。即使关闭公司模式，应用内向外的连接也始终会被阻止。只有在设置的“AI”中连接的那一台服务器，会在执行期间开放。',
-    vi: 'DotMemo không kết nối internet. Mọi kết nối đi ra ngoài từ ứng dụng luôn bị chặn, kể cả khi tắt chế độ công ty. Chỉ máy chủ bạn kết nối trong “AI” của Cài đặt được mở, và chỉ trong lúc bạn yêu cầu.'
+  'DotMemo는 스스로 인터넷에 연결하지 않습니다. 앱 안에서 밖으로 나가는 연결은 사내 모드를 끄더라도 늘 막습니다. 사용자가 이은 AI 서버와 구글 달력만, 쓰는 동안에만 엽니다. 사내 모드를 켜면 구글 달력도 막습니다.': {
+    en: 'DotMemo doesn’t connect to the internet on its own. Connections going out from the app are always blocked, even with company mode off. Only the AI server and Google Calendar you connect yourself are opened, and only while in use. Company mode blocks Google Calendar too.',
+    ja: 'DotMemoが自分からインターネットに接続することはありません。アプリから外部への接続は、社内モードをオフにしても常にブロックします。自分で接続したAIサーバーとGoogleカレンダーだけを、使っている間だけ開きます。社内モードをオンにするとGoogleカレンダーもブロックします。',
+    'zh-Hans': 'DotMemo 不会自行连接互联网。即使关闭公司模式，应用内向外的连接也始终会被阻止。只有您自己连接的 AI 服务器和 Google 日历会在使用期间开放。开启公司模式后，Google 日历也会被阻止。',
+    vi: 'DotMemo không tự kết nối internet. Mọi kết nối đi ra ngoài từ ứng dụng luôn bị chặn, kể cả khi tắt chế độ công ty. Chỉ máy chủ AI và Google Lịch do bạn tự kết nối được mở, và chỉ trong lúc dùng. Bật chế độ công ty thì Google Lịch cũng bị chặn.'
   },
   '점검 네트워크 차단 인터넷 통신': { en: 'check network block internet traffic', ja: '確認 ネットワーク 遮断 インターネット 通信', 'zh-Hans': '检查 网络 阻止 互联网 通信', vi: 'kiểm tra mạng chặn internet kết nối' },
   '저장하는 곳, 쓰는 권한, 막은 연결, 실행 파일의 SHA-256, 오픈소스를 한 장에 모읍니다.': {
@@ -511,11 +511,11 @@ export default {
     'zh-Hans': '诊断 错误 日志 通知 测试 版本 问题 检查',
     vi: 'chẩn đoán lỗi nhật ký thông báo thử phiên bản sự cố kiểm tra'
   },
-  'DotMemo는 인터넷에 연결하지 않습니다. 기록은 이 컴퓨터의 데이터 폴더에 저장되고, 두 컴퓨터 맞추기를 켜면 고른 폴더에도 저장됩니다. AI 서버를 이으면 시킬 때만 고른 글을 그 서버로 보냅니다.': {
-    en: 'DotMemo doesn’t connect to the internet. Your notes are saved in the data folder on this computer, and also in the folder you choose if you turn on syncing two computers. If you connect an AI server, the text you pick is sent to it only when you ask.',
-    ja: 'DotMemoはインターネットに接続しません。ノートはこのパソコンのデータフォルダーに保存され、2台のパソコンの同期をオンにすると、選んだフォルダーにも保存されます。AIサーバーに接続すると、頼んだときだけ選んだ文章をそのサーバーに送ります。',
-    'zh-Hans': 'DotMemo 不会连接互联网。笔记保存在这台电脑的数据文件夹中；开启同步两台电脑后，也会保存到所选文件夹。连接 AI 服务器后，仅在您执行时把所选文字发送到该服务器。',
-    vi: 'DotMemo không kết nối internet. Ghi chú được lưu trong thư mục dữ liệu trên máy này, và cả trong thư mục bạn chọn nếu bật đồng bộ hai máy tính. Nếu kết nối máy chủ AI, phần bạn chọn chỉ được gửi tới đó khi bạn yêu cầu.'
+  'DotMemo는 스스로 인터넷에 연결하지 않습니다. 기록은 이 컴퓨터의 데이터 폴더에 저장되고, 두 컴퓨터 맞추기를 켜면 고른 폴더에도 저장됩니다. AI 서버를 이으면 시킬 때만 고른 글을 그 서버로 보냅니다. 구글 달력을 이으면 일정을 읽어 오기만 합니다.': {
+    en: 'DotMemo doesn’t connect to the internet on its own. Your notes are saved in the data folder on this computer, and also in the folder you choose if you turn on syncing two computers. If you connect an AI server, the text you pick is sent to it only when you ask. If you connect Google Calendar, events are only read.',
+    ja: 'DotMemoが自分からインターネットに接続することはありません。ノートはこのパソコンのデータフォルダーに保存され、2台のパソコンの同期をオンにすると、選んだフォルダーにも保存されます。AIサーバーに接続すると、頼んだときだけ選んだ文章をそのサーバーに送ります。Googleカレンダーに接続すると、予定を読み込むだけです。',
+    'zh-Hans': 'DotMemo 不会自行连接互联网。笔记保存在这台电脑的数据文件夹中；开启同步两台电脑后，也会保存到所选文件夹。连接 AI 服务器后，仅在您执行时把所选文字发送到该服务器。连接 Google 日历后，只读取日程。',
+    vi: 'DotMemo không tự kết nối internet. Ghi chú được lưu trong thư mục dữ liệu trên máy này, và cả trong thư mục bạn chọn nếu bật đồng bộ hai máy tính. Nếu kết nối máy chủ AI, phần bạn chọn chỉ được gửi tới đó khi bạn yêu cầu. Nếu kết nối Google Lịch, ứng dụng chỉ đọc lịch.'
   },
   '오프라인 개인정보': { en: 'offline privacy personal information', ja: 'オフライン 個人情報 プライバシー', 'zh-Hans': '离线 个人信息 隐私', vi: 'ngoại tuyến thông tin cá nhân quyền riêng tư' },
   'DotMemo에 든 오픈소스의 이름과 라이선스 전문입니다. 글 파일로 저장할 수 있습니다.': {

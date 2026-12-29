@@ -15,6 +15,7 @@ const entries = {
   transcribe: toggle,
   clipboard: toggle,
   ai: toggle,
+  google: toggle,
   openLinks: optional(picklist(['all', 'internal', 'none'])),
   internalHosts: optional(array(string())),
   mailLinks: toggle,

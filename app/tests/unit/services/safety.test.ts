@@ -49,14 +49,19 @@ describe('안전 백업 남기기', () => {
     const s = service(c)
     s.startBackground()
     const wait = (): Promise<unknown> => s.list()
-    const settle = async (): Promise<void> => { for (let i = 0; i < 40; i++) await wait() }
+    const made = (): number => (existsSync(safetyDir(c)) ? readdirSync(safetyDir(c)).filter((f) => f.endsWith('.zip')).length : 0)
+    // 백업은 진짜 파일을 쓴다. 바쁜 컴퓨터에서도 그날 것이 생긴 뒤에 다음 날로 넘어간다
+    const settle = async (count: number): Promise<void> => {
+      for (let i = 0; i < 20_000 && made() < count; i++) await new Promise((r) => setImmediate(r))
+      for (let i = 0; i < 40; i++) await wait()
+    }
     await vi.advanceTimersByTimeAsync(60_000)
-    await settle()
+    await settle(1)
     expect(readdirSync(safetyDir(c))).toHaveLength(1)
     for (let d = 2; d <= 7; d++) {
       vi.setSystemTime(day(d, 9))
       await vi.advanceTimersByTimeAsync(10 * 60_000)
-      await settle()
+      await settle(d)
     }
     expect(readdirSync(safetyDir(c))).toHaveLength(7)
     await s.shutdown()

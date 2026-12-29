@@ -17,7 +17,8 @@ import type { Core } from '../../core'
 import { scanLinks, scanWiki } from '../export/links'
 import type { PictureRead } from '../file-search/ocr'
 import { checkServer } from './check'
-import { chat, listModels, type Target } from './client'
+import type { Sealer } from '../sealer'
+import { chat, embed, listModels, type Target } from './client'
 import { draftBatches, draftFacts, readDraft, writeDraft } from './draft'
 import { joinMinutes, type Minutes, mergeMinutes, minutesBundles, readMinutes, writeMinutes } from './minutes'
 import { bundles, joining, mend, type Piece, prompt, type Prompt, tokens, words } from './prompts'
@@ -26,12 +27,6 @@ import { plan } from './plan'
 import { saidOf } from './said'
 import { lookUp, talk, type TalkHost } from './talk'
 
-/** 키를 운영체제의 암호로 감싼다. 시험에서 바꿔 끼운다 */
-export interface Sealer {
-  available(): Promise<boolean>
-  seal(plain: string): Promise<Buffer>
-  open(data: Buffer): Promise<string>
-}
 export interface AiHost {
   /** 주소, 모델, 감싼 키를 두는 파일. 데이터 폴더 밖이라 백업과 맞추기에 들지 않는다 */
   file: string
@@ -175,7 +170,12 @@ export class Ai {
     }
   }
   check(id: string): Promise<AiCheck> {
-    return this.live1(id, async (signal) => checkServer((await this.talking(signal)).send))
+    return this.live1(id, async (signal) => {
+      const { t } = await this.target()
+      return checkServer((await this.talking(signal)).send, {
+        models: async () => (await listModels(t, signal)).map((m) => m.id), embed: (model, texts) => embed(t, model, texts, signal)
+      })
+    })
   }
   lookUp(id: string, question: string, before: AiTurn[]): Promise<AiFound> {
     return this.live1(id, async (signal) => lookUp(await this.talking(signal), question, before))

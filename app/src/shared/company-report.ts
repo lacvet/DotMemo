@@ -27,6 +27,8 @@ export interface CompanyFacts {
   places: ReportPlace[]
   /** 사용자가 이어 둔 AI 서버의 주소 */
   ai?: string | null
+  /** 구글 달력을 이어 두었다 */
+  google?: boolean
 }
 export interface ReportInput {
   facts: CompanyFacts
@@ -67,6 +69,7 @@ const KEYS: readonly [keyof PolicyFile, Msg][] = [
   ['transcribe', trLater('받아쓰기')],
   ['clipboard', trLater('클립보드 모음')],
   ['ai', trLater('AI 서버 연결')],
+  ['google', trLater('구글 달력 연결')],
   ['openLinks', trLater('주소 열기')],
   ['internalHosts', trLater('사내 주소')],
   ['mailLinks', trLater('메일 주소')],
@@ -124,11 +127,15 @@ export function reportSections({ facts, state, recent, check, sync, licenses }: 
       lines: [
         {
           label: tr('인터넷 연결'),
-          value: facts.ai ? tr('하지 않습니다. 아래의 AI 서버 한 곳만 빼고 앱 안에서 밖으로 가는 연결을 모두 막습니다') : tr('하지 않습니다. 앱 안에서 밖으로 가는 연결을 모두 막습니다')
+          value: facts.ai || facts.google ? tr('하지 않습니다. 사용자가 이은 아래의 곳만 빼고 앱 안에서 밖으로 가는 연결을 모두 막습니다') : tr('하지 않습니다. 앱 안에서 밖으로 가는 연결을 모두 막습니다')
         },
         {
           label: tr('AI 서버'),
           value: facts.ai ? tr('{url}. 사용자가 누를 때만 고른 글을 보냅니다', { url: facts.ai }) : state.off.includes('ai') ? tr('쓸 수 없습니다 (회사 정책)') : tr('잇지 않았습니다')
+        },
+        {
+          label: tr('구글 달력'),
+          value: facts.google ? tr('이었습니다. 달력을 볼 때 일정을 읽기만 합니다') : state.off.includes('google') ? tr('쓸 수 없습니다 (회사 정책)') : tr('잇지 않았습니다')
         },
         {
           label: tr('켠 뒤 막은 연결'),

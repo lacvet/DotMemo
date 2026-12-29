@@ -85,14 +85,16 @@ function stored(): Record<string, { state: string; text: string }> {
 }
 const tight = (text: string): string => text.replace(/\s+/g, '')
 
-test('한국어 그림, 16px 한 줄, 긴 캡처를 읽고, 깨진 그림이 있어도 이어 간다. 일본어에서는 한글을 지어내지 않는다', async () => {
+test('한국어 그림, 16px 한 줄, 긴 캡처를 읽고, 깨진 그림이 있어도 이어 간다. 일본어와 중국어도 읽는다', async () => {
   const korean = await picture('입고_화면.png', { width: 720, height: 300, size: 24, lines: [['하반기 자재 입고 점검표', 32, 56], ['육각 볼트 M8 수량 1,250개 확인', 32, 120], ['다음 점검은 12월 28일 오전 10시', 32, 184]] })
   const small = await picture('한_줄.png', { width: 320, height: 24, size: 16, lines: [['창고 위치는 삼층 오른쪽', 8, 18]] })
   const tall = await picture('긴_캡처.png', { width: 1000, height: 4000, size: 26, lines: [['처음 줄 납품 일정', 40, 60], ['가운데 줄 검수 결과', 40, 2000], ['마지막 줄 결재 요청', 40, 3960]] })
   const japanese = await picture('회의.png', { width: 640, height: 200, size: 28, lines: [['来週の打ち合わせは三階で行います', 24, 60], ['ご確認をお願いいたします', 24, 130]] })
+  // 한국어 모델은 한자를 말없이 빼고 '118'만 자신 있게 읽는다. 그런 줄도 다시 읽어야 한다
+  const mixed = await picture('섞임.png', { width: 640, height: 260, size: 26, lines: [['중국 지사 회신', 24, 50], ['请在下周之前提交报价单', 24, 120], ['库存数量 118', 24, 190]] })
   const broken = join(files, '깨진.png')
   writeFileSync(broken, 'this is not a picture')
-  await attachAndRead([korean, small, tall, japanese, broken])
+  await attachAndRead([korean, small, tall, japanese, mixed, broken])
 
   const read = stored()
   expect(read['깨진.png']).toEqual({ state: 'broken', text: '' })
@@ -101,7 +103,8 @@ test('한국어 그림, 16px 한 줄, 긴 캡처를 읽고, 깨진 그림이 있
   for (const words of ['처음줄납품일정', '가운데줄검수결과', '마지막줄결재요청']) expect(tight(read['긴_캡처.png']!.text)).toContain(words)
   // 띠가 겹치는 곳의 줄을 두 번 세지 않는다
   expect(read['긴_캡처.png']!.text.split('\n')).toHaveLength(3)
-  expect(read['회의.png']!.text).not.toMatch(/[가-힣]/)
+  for (const words of ['来週の打ち合わせは三階で行います', 'ご確認をお願いいたします']) expect(tight(read['회의.png']!.text)).toContain(words)
+  for (const words of ['중국지사회신', '请在下周之前提交报价单', '库存数量118']) expect(tight(read['섞임.png']!.text)).toContain(words)
 
   // 읽는 창: preload가 없고, 그 창만 교차 출처 격리이고, 주소는 그 창의 세션에만 있다
   const reading = app.windows().find((w) => w.url().startsWith('snotion-ocr:'))!

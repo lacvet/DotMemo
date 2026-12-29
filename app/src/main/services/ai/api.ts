@@ -1,13 +1,14 @@
 /** AI와 AI 도구 안내의 IPC. 무거운 코드는 쓸 때 읽는다 */
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { app, safeStorage } from 'electron'
+import { app } from 'electron'
 import type { AiText } from '../../../shared/ai'
 import type { CompanyRules } from '../../../shared/company'
 import type { Core } from '../../core'
 import type { ApiImpl } from '../../ipc'
 import type { AgentGuide } from '../agent-guide'
-import type { Ai, AiHost, Sealer } from './index'
+import { sealer } from '../sealer'
+import type { Ai, AiHost } from './index'
 
 export interface AiParts {
   core: Core
@@ -17,14 +18,6 @@ export interface AiParts {
   readPicture: AiHost['readPicture']
 }
 const isE2E = !!process.env['SNOTION_E2E']
-/** 시험에서는 키체인을 묻지 않는다 */
-const sealer: Sealer = isE2E
-  ? { available: async () => true, seal: async (s) => Buffer.from(s).reverse(), open: async (b) => Buffer.from(b).reverse().toString() }
-  : {
-      available: () => safeStorage.isAsyncEncryptionAvailable(),
-      seal: (s) => safeStorage.encryptStringAsync(s),
-      open: async (b) => (await safeStorage.decryptStringAsync(b)).result
-    }
 /** 안내에 적을 앱의 자리. 무설치판은 받은 파일이 임시 폴더에 풀려 돌므로 받은 파일을 적는다 */
 export function appPlace(exe = process.env['PORTABLE_EXECUTABLE_FILE'] ?? process.execPath, platform = process.platform): string {
   return platform === 'darwin' ? exe.replace(/\/Contents\/MacOS\/[^/]+$/, '') : exe

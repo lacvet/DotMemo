@@ -5,7 +5,7 @@ const seal = dialog('암호 걸고 백업')
 
 export default chapter('offline', '네트워크가 막힌 회사에서 쓰기', [
   scene('이름에 `portable`이 있는 파일은 설치하지 않고 두 번 눌러 바로 씁니다.', click(button('설정', sidebar)), click(button('정보', settings)), point(like(words('· 무설치'))), rest(500)),
-  scene('DotMemo는 인터넷에 연결하지 않습니다. 계정도 만들지 않습니다.', point(words('인터넷 연결')), rest(900)),
+  scene('DotMemo는 스스로 인터넷에 연결하지 않습니다. 계정도 만들지 않습니다.', point(words('인터넷 연결')), rest(900)),
   scene('‘사내 모드’를 켜면 바깥 주소를 눌러도 브라우저가 열리지 않습니다.', click(button('사내 모드', settings)), click(role('switch', '사내 모드')), rest(900)),
   scene('회사의 AI 서버는 설정의 ‘AI’에서 이을 때만, 시키는 동안에만 연결합니다.', click(button('AI', settings)), point(like(field('주소'))), rest(700)),
   scene('기록은 이 컴퓨터의 ‘데이터 폴더’에만 저장됩니다.', click(button('데이터', settings)), point(like(words('AppData'))), rest(700)),

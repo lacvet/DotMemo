@@ -1,7 +1,7 @@
 /** 하루를 한눈에: 고리의 각도, 진행 세기, 그날 일정 */
 import { describe, expect, it } from 'vitest'
 import type { EntrySummary, Reminder } from '../../../src/shared/types'
-import { daySchedule } from '../../../src/renderer/src/features/views/model/plan'
+import { daySchedule, type PlanItem } from '../../../src/renderer/src/features/views/model/plan'
 import { progress, type ListTask } from '../../../src/renderer/src/features/views/model/task-order'
 import { fillFrames, halves } from '../../../src/renderer/src/ui/Ring'
 
@@ -44,5 +44,9 @@ describe('그날 일정', () => {
   it('시간을 정한 기록과 알림만 시간순으로 모은다', () => {
     const list = daySchedule('2026-04-06', [entry('오후', '14:00'), entry('시간 없음', null), entry('오전', '09:30'), entry('다른 날', '08:00', '2026-04-07')], [remind('알림', '2026-04-06T11:00:00'), remind('내일 알림', '2026-04-07T11:00:00')])
     expect(list.map((x) => x.key)).toEqual(['e:오전', 'r:알림', 'e:오후'])
+  })
+  it('구글 일정도 시간순으로 끼우고, 종일 일정은 뺀다', () => {
+    const google = (key: string, start: number | null): PlanItem => ({ kind: 'google', key, date: '2026-04-06', start, end: start }) as PlanItem
+    expect(daySchedule('2026-04-06', [entry('오전', '09:30')], [], [google('g:점심', 720), google('g:종일', null), google('g:아침', 540)]).map((x) => x.key)).toEqual(['g:아침', 'e:오전', 'g:점심'])
   })
 })

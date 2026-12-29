@@ -340,10 +340,6 @@ export default {
     'zh-Hans': '导入 S-Notion（旧名称）的数据、其他应用（Notion、Obsidian 等）的资料以及文档文件。', vi: 'Nhập dữ liệu từ S-Notion (tên cũ), ứng dụng khác (Notion, Obsidian…) hoặc tệp tài liệu.'
   },
   'AI 서버 연결': { en: 'AI server connection', ja: 'AIサーバー接続', 'zh-Hans': 'AI 服务器连接', vi: 'Kết nối máy chủ AI' },
-  '하지 않습니다. 아래의 AI 서버 한 곳만 빼고 앱 안에서 밖으로 가는 연결을 모두 막습니다': {
-    en: 'None. Every outgoing connection from the app is blocked, except to the one AI server below', ja: 'しません。下のAIサーバー1か所を除き、アプリから外への接続をすべて止めます',
-    'zh-Hans': '不连接。除下方的一台 AI 服务器外，应用内所有对外连接均被阻止', vi: 'Không. Mọi kết nối ra ngoài từ ứng dụng đều bị chặn, trừ một máy chủ AI bên dưới'
-  },
   '{url}. 사용자가 누를 때만 고른 글을 보냅니다': {
     en: '{url}. The picked text is sent only when the user asks', ja: '{url}。ユーザーが押したときだけ、選んだ文章を送ります',
     'zh-Hans': '{url}。仅在用户点击时发送所选文字', vi: '{url}. Chỉ gửi phần đã chọn khi người dùng bấm'

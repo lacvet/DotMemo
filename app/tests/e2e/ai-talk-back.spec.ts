@@ -109,14 +109,25 @@ test('설정에서 서버를 점검한다. 멈출 수 있고, 안 되는 것을 
 
   const result = box.getByRole('list', { name: '점검 결과' })
   await expect(result).toHaveCount(0)
-  reply = (q) => say(q.body!.response_format ? '{"things":["펜"]}' : '기록하면 좋습니다')
+  const picture = (q: Parameters<Reply>[0]): boolean => JSON.stringify(q.body?.messages ?? '').includes('data:image/png;base64,')
+  reply = (q) => q.path === '/v1/embeddings' ? JSON.stringify({ data: [{ embedding: [0.1, 0.2] }, { embedding: [0.3, 0.4] }] })
+    : say(q.body!.response_format ? '{"things":["펜"]}' : picture(q) ? '7305' : '기록하면 좋습니다')
   await box.getByRole('button', { name: '점검', exact: true }).click()
   await expect(result).toContainText('답을 받았습니다')
   await expect(result).toContainText('답의 모양을 지킵니다')
+  await expect(result).toContainText('그림을 읽습니다')
+  await expect(result).toContainText('임베딩이 됩니다. 모델: team/model-8b')
   if (process.env['SNOTION_SHOTS']) await page.screenshot({ path: join(process.env['SNOTION_SHOTS'], 'ai-check.png') })
-  reply = () => say('펜이 있습니다')
+  reply = (q, _n, res) => {
+    if (q.path !== '/v1/embeddings') return say('펜이 있습니다')
+    res.statusCode = 404
+    return '{"detail":"Not Found"}'
+  }
   await box.getByRole('button', { name: '점검', exact: true }).click()
   await expect(result).toContainText('답의 모양을 맞춰 주지 않습니다')
+  await expect(result).toContainText('시험 그림의 숫자를 읽지 못했습니다')
+  await expect(result).toContainText('임베딩 모델을 찾지 못했습니다')
+  if (process.env['SNOTION_SHOTS']) await page.screenshot({ path: join(process.env['SNOTION_SHOTS'], 'ai-check-no.png') })
   const said = JSON.stringify(server.seen.map((q) => q.body?.messages))
   expect(said).not.toContain('게이지')
 })

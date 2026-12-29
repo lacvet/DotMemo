@@ -24,6 +24,43 @@ export default {
   '점검 결과': { en: 'Check results', ja: '確認の結果', 'zh-Hans': '检查结果', vi: 'Kết quả kiểm tra' },
   '됩니다': { en: 'Works', ja: '使えます', 'zh-Hans': '可用', vi: 'Dùng được' },
   '확인하세요': { en: 'Needs attention', ja: '確認してください', 'zh-Hans': '请确认', vi: 'Cần xem lại' },
+  '안 됩니다': { en: 'Not available', ja: '使えません', 'zh-Hans': '不可用', vi: 'Không dùng được' },
+  '확인하지 못함': { en: 'Could not check', ja: '確認できませんでした', 'zh-Hans': '未能检查', vi: 'Chưa kiểm tra được' },
+  '그림을 읽습니다.': { en: 'It can read images.', ja: '画像を読み取れます。', 'zh-Hans': '可以读取图片。', vi: 'Đọc được hình ảnh.' },
+  '그림을 읽는지는 확인하지 못했습니다. 서버가 바쁘지 않을 때 다시 점검하세요.': {
+    en: 'Could not tell whether it reads images. Check again when the server is less busy.',
+    ja: '画像を読み取れるかは確認できませんでした。サーバーが混んでいないときにもう一度確認してください。',
+    'zh-Hans': '未能确认是否可以读取图片。请在服务器空闲时重新检查。',
+    vi: 'Chưa biết có đọc được hình ảnh không. Hãy kiểm tra lại khi máy chủ bớt bận.'
+  },
+  '시험 그림의 숫자를 읽지 못했습니다. 그림을 읽는 모델이 아닐 수 있습니다.': {
+    en: 'It did not read the number in the test image. This model may not support images.',
+    ja: 'テスト画像の数字を読み取れませんでした。画像に対応していないモデルかもしれません。',
+    'zh-Hans': '未能读出测试图片中的数字。该模型可能不支持图片。',
+    vi: 'Không đọc được số trong ảnh thử. Mô hình này có thể không hỗ trợ hình ảnh.'
+  },
+  '뜻이 비슷한 글을 찾는 데 쓰는 임베딩이 됩니다. 모델: {name}': {
+    en: 'Embeddings, used to find text with a similar meaning, are available. Model: {name}',
+    ja: '意味の近い文章を探すための埋め込みが使えます。モデル: {name}',
+    'zh-Hans': '可使用用于查找含义相近文字的嵌入（embedding）。模型：{name}',
+    vi: 'Có embedding, dùng để tìm nội dung có nghĩa tương tự. Mô hình: {name}'
+  },
+  '임베딩이 되는지는 확인하지 못했습니다. 서버가 바쁘지 않을 때 다시 점검하세요.': {
+    en: 'Could not tell whether embeddings work. Check again when the server is less busy.',
+    ja: '埋め込みが使えるかは確認できませんでした。サーバーが混んでいないときにもう一度確認してください。',
+    'zh-Hans': '未能确认嵌入（embedding）是否可用。请在服务器空闲时重新检查。',
+    vi: 'Chưa biết embedding có dùng được không. Hãy kiểm tra lại khi máy chủ bớt bận.'
+  },
+  '이 주소에서 임베딩 모델을 찾지 못했습니다.': {
+    en: 'No embedding model was found at this address.', ja: 'このアドレスに埋め込みモデルは見つかりませんでした。',
+    'zh-Hans': '在此地址未找到嵌入（embedding）模型。', vi: 'Không tìm thấy mô hình embedding tại địa chỉ này.'
+  },
+  '그림 읽기와 임베딩은 지금 있는 AI 기능에 쓰지 않으므로 없어도 됩니다.': {
+    en: 'The current AI features don’t use image reading or embeddings, so it’s fine if they are missing.',
+    ja: '画像の読み取りと埋め込みは今のAI機能では使わないため、なくてもかまいません。',
+    'zh-Hans': '现有的 AI 功能不使用图片读取和嵌入，因此没有也没关系。',
+    vi: 'Các tính năng AI hiện có không dùng đọc hình ảnh hay embedding, nên thiếu cũng không sao.'
+  },
   '점검하는 중입니다. 서버가 바쁘면 오래 걸립니다.': {
     en: 'Checking. This takes longer when the server is busy.', ja: '確認しています。サーバーが混んでいると時間がかかります。',
     'zh-Hans': '正在检查。服务器繁忙时需要更久。', vi: 'Đang kiểm tra. Sẽ lâu hơn khi máy chủ bận.'

@@ -4,11 +4,11 @@
 
 **macOS** · **Windows** · 5 languages · light and dark · MIT
 
-**An offline-first work log for your notes, tasks and screen — kept on your own computer.**
+**Everyday office work in one app: notes, tasks and calendar, screen capture and recording, image and video editing — with a fully offline mode.**
 
 <img src="Docs/readme/en-hero.webp" alt="The Today screen with a daily note and today's tasks" width="100%">
 
-- **Works offline.** No account and no internet connection needed. The app blocks its own outgoing connections.
+- **Works offline.** No account and no internet connection needed. The app blocks its own outgoing connections, except to an AI server or Google Calendar you connect yourself.
 - **Your data stays on your computer.** Notes live in a local database and attachments in a local folder.
 - **Optional AI on your own server.** Connect a vLLM server you choose, or leave AI off.
 
@@ -36,6 +36,7 @@
 - Projects, with list, table, board, calendar, gallery and timeline views
 - Today's plan, weekly timetable, meeting notes and recorded decisions
 - Leave days (full, half, quarter) with used and remaining counts, company days off and working days, with the public holidays of South Korea, Japan, China, Vietnam or the United States
+- Your Google Calendar events alongside, read-only (optional)
 
 ### Capture, recording and editing
 
@@ -121,6 +122,7 @@ Data leaves, or can be read elsewhere, only in these cases:
 | When | What |
 |---|---|
 | You connect an AI server and check the connection or run an AI action | Sent only to the address you entered: the instruction and the text involved (your selection or entry, matching passages for questions, or report content), plus your API key if you set one. You can mask personal data before sending, and exclude tags from questions and reports. |
+| You connect Google Calendar | The app signs in with Google and asks for your calendar list and events. It only reads them; none of your notes are sent. Company mode or policy blocks this. |
 | You turn on sync | Entries and attachments are written, **unencrypted**, to the folder you choose. If another service copies that folder, your data goes with it. |
 | You click a web or mail link | Your browser or mail app opens it. Company mode or policy can restrict this. |
 | You export, share or back up | Files go where you save them. |
@@ -145,8 +147,8 @@ The app asks for confirmation if the address may be outside your private network
 Requires Node.js and [pnpm](https://pnpm.io) 10. Setup and packaging need internet access to fetch dependencies.
 
 ```bash
-git clone <repository address>
-cd <folder>/app
+git clone https://github.com/lacvet/DotMemo.git
+cd DotMemo/app
 pnpm run setup                                  # once
 SNOTION_DATA_DIR="$(mktemp -d)" pnpm dev        # use a temporary data folder
 pnpm check                                      # types, lint, unit tests
@@ -175,6 +177,7 @@ Issues and pull requests are welcome.
 
 - **On a real Windows PC, only an earlier version, S-Notion 5.30.0, has been used** (installing and everyday use, by one person). DotMemo 1.x has not been checked on Windows yet. The automated tests run on macOS, where the Windows builds are also made.
 - **AI has been tested only against a fake test server**, not a real vLLM server or model.
+- **Google Calendar has been tested only against a fake Google server**, not with a real Google account.
 - Import and export were tested with files made from the published formats, not with real exports from those apps.
 - Transcription accuracy was measured only with computer-generated speech, and transcripts contain mistakes.
 - Screen recording, step recording and scrolling capture were tested mostly with simulated screens and devices.
@@ -184,5 +187,5 @@ Issues and pull requests are welcome.
 - The animated guide is in Korean only.
 - Public holidays are calculated, so days a government sets each year, such as make-up working days in China, are not included.
 - The other four interface languages were translated by AI and not reviewed by native speakers.
-- Text in images is read for Korean, English and digits; Japanese and Chinese are not read, and Vietnamese is often wrong.
+- Text in images is read for Korean, English, Japanese, Chinese and digits; Vietnamese is often wrong.
 - Installing over S-Notion on a real Windows PC has not been checked yet. Back up first.

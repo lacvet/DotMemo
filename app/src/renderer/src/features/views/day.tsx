@@ -1,13 +1,17 @@
 /** 하루를 한눈에: 날짜 옆의 진행, 그날 일정, 끝낸 일 */
-import { Bell, ChevronRight } from 'lucide-react'
+import { Bell, Calendar, ChevronRight } from 'lucide-react'
 import { useMemo, useState, type CSSProperties, type ReactElement, type ReactNode } from 'react'
 import { showTitle } from '../../../../shared/day-title'
 import { toClock } from '../../../../shared/task-time'
+import { useGoogleEvents } from '../../lib/google'
 import { useEntries, useFinishedOn, useProjectMap, useReminders } from '../../lib/queries'
 import { useUi } from '../../lib/store'
 import { Button, Dot, Ring } from '../../ui'
 import { finishTasks } from './actions'
+import { googleItems, googlePlans } from './google'
 import { useHeldIds } from './held'
+import { itemMenu } from './item-menu'
+import { openContextMenu } from './menu'
 import s from './home.module.css'
 import { daySchedule, type PlanItem } from './model/plan'
 import { doneTasks, type ListTask } from './model/task-order'
@@ -27,7 +31,8 @@ export function useDone(date: string, shown: readonly ListTask[]): readonly List
 export const useSchedule = (date: string): PlanItem[] => {
   const { data: entries } = useEntries({ dateFrom: date, dateTo: date })
   const { data: reminders } = useReminders()
-  return useMemo(() => daySchedule(date, entries ?? [], reminders ?? []), [date, entries, reminders])
+  const google = useGoogleEvents(date, date)
+  return useMemo(() => daySchedule(date, entries ?? [], reminders ?? [], googlePlans(google, date, date)), [date, entries, reminders, google])
 }
 
 /** 날짜와 그날의 진행. 할 일과 일정이 없으면 고리만 비워 두어 자리가 움직이지 않는다 */
@@ -47,7 +52,7 @@ export function DayTitle({ title, done, total, events, children }: { title: stri
   )
 }
 
-/** 시간을 정한 기록(회의)과 알림. now보다 앞의 것은 옅게 보인다 */
+/** 시간을 정한 기록(회의), 알림, 구글 일정. now보다 앞의 것은 옅게 보인다 */
 export function Schedule({ items, now, title }: { items: readonly PlanItem[]; now: number | null; title: string }): ReactElement | null {
   const projects = useProjectMap()
   if (!items.length) return null
@@ -56,17 +61,20 @@ export function Schedule({ items, now, title }: { items: readonly PlanItem[]; no
     <section aria-label={title} className={s.schedule} data-flip="schedule">
       <div className={s.head}><h2>{title}</h2><span className={s.count}>{items.length}</span></div>
       {items.map((x) => {
-        const time = `${toClock(x.start!)}${x.end === null ? '' : `-${toClock(x.end)}`}`
-        const [name, id] = x.kind === 'entry' ? [showTitle(x.entry.title), x.entry.id] : x.kind === 'reminder' ? [x.reminder.title, x.reminder.entryId] : ['', null]
+        const time = `${toClock(x.start!)}${x.end === null || x.end <= x.start! ? '' : `-${toClock(x.end)}`}`
+        const [name, id] = x.kind === 'entry' ? [showTitle(x.entry.title), x.entry.id] : x.kind === 'reminder' ? [x.reminder.title, x.reminder.entryId] : x.kind === 'google' ? [showTitle(x.event.title), null] : ['', null]
+        const google = x.kind === 'google' ? x.event : undefined
         const project = x.kind === 'entry' ? projects.get(x.entry.projectId ?? '') : undefined
         return (
           <button
             key={x.key} type="button" className={s.event} data-past={now !== null && (x.end ?? x.start!) < now} data-next={x === next} data-flip={x.key} data-entry-id={x.kind === 'entry' ? id : undefined}
-            style={project && ({ '--c': project.color } as CSSProperties)}
-            disabled={!id} onClick={() => id && useUi.getState().openEntry(id)}
+            style={(project ?? google) && ({ '--c': project?.color ?? google?.color ?? 'var(--accent)' } as CSSProperties)}
+            {...(google && itemMenu(() => googleItems(google, x.date)))}
+            disabled={!id && !google} onClick={(e) => { if (google) openContextMenu(e.currentTarget); else if (id) useUi.getState().openEntry(id) }}
           >
             <time>{time}</time>
             {x.kind === 'reminder' && <Bell size={14} aria-label={tr('알림')} />}
+            {google && <Calendar size={14} aria-label={tr('구글 일정')} />}
             <span className="truncate">{name}</span>
             {project && <small><Dot color={project.color} /><span className="truncate">{project.name}</span></small>}
           </button>

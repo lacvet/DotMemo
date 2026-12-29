@@ -4,11 +4,11 @@
 
 **macOS** · **Windows** · 5 ngôn ngữ · sáng và tối · MIT
 
-**Sổ ghi công việc dùng ngoại tuyến: ghi chú, việc cần làm và màn hình đều nằm trên máy của bạn**
+**Các việc văn phòng thường ngày trong một ứng dụng: ghi chú, việc cần làm và lịch, chụp và quay màn hình, chỉnh sửa ảnh và video, có chế độ hoàn toàn ngoại tuyến.**
 
 <img src="en-hero.webp" alt="Màn hình Hôm nay với nhật ký và việc cần làm" width="100%">
 
-- **Chạy không cần mạng.** Không cần tài khoản hay Internet. Ứng dụng tự chặn các kết nối ra ngoài của mình.
+- **Chạy không cần mạng.** Không cần tài khoản hay Internet. Ứng dụng tự chặn các kết nối ra ngoài của mình, trừ máy chủ AI và Google Lịch do bạn tự kết nối.
 - **Dữ liệu ở trên máy bạn.** Ghi chú lưu trong cơ sở dữ liệu cục bộ, tệp đính kèm trong thư mục cục bộ.
 - **AI tùy chọn, trên máy chủ của bạn.** Kết nối máy chủ vLLM do bạn chọn, hoặc không dùng.
 
@@ -36,6 +36,7 @@
 - Xem dự án dạng danh sách, bảng, bảng thẻ, lịch, thư viện, dòng thời gian
 - Kế hoạch trong ngày, thời khóa biểu tuần, biên bản họp và các quyết định
 - Ngày nghỉ phép (cả ngày, nửa ngày, một phần tư ngày) đã dùng và còn lại, ngày nghỉ của công ty và ngày làm việc, cùng ngày lễ của năm nước (Hàn Quốc, Nhật Bản, Trung Quốc, Việt Nam, Hoa Kỳ)
+- Hiện kèm lịch Google của bạn (chỉ đọc, tùy chọn)
 
 ### Chụp, quay và chỉnh sửa
 
@@ -121,6 +122,7 @@ Dữ liệu chỉ rời máy, hoặc có thể bị đọc ở nơi khác, trong
 | Khi nào | Cái gì |
 |---|---|
 | Bạn kết nối máy chủ AI rồi kiểm tra kết nối hoặc chạy tác vụ AI | Chỉ gửi đến địa chỉ bạn nhập: câu lệnh và phần chữ liên quan (đoạn chọn hoặc ghi chú, đoạn khớp khi đặt câu hỏi, hoặc nội dung báo cáo), cùng khóa API nếu có. Bạn có thể che thông tin cá nhân trước khi gửi và loại các thẻ đã chọn khỏi câu hỏi và báo cáo. |
+| Bạn kết nối Google Lịch | Ứng dụng đăng nhập Google và lấy danh sách lịch cùng sự kiện. Chỉ đọc, không gửi ghi chú của bạn. Chế độ công ty hoặc chính sách có thể chặn việc này. |
 | Bạn bật đồng bộ | Ghi chú và tệp đính kèm được ghi **không mã hóa** vào thư mục bạn chọn. Nếu dịch vụ khác sao chép thư mục đó, dữ liệu đi theo. |
 | Bạn bấm liên kết web hoặc thư | Trình duyệt hoặc ứng dụng thư sẽ mở. Có thể hạn chế bằng chế độ công ty hoặc chính sách. |
 | Xuất, chia sẻ, sao lưu | Tệp được lưu vào nơi bạn chọn. |
@@ -145,8 +147,8 @@ Nếu địa chỉ có thể nằm ngoài mạng nội bộ, ứng dụng sẽ h
 Cần Node.js và [pnpm](https://pnpm.io) 10. Bước thiết lập và đóng gói cần Internet để tải thư viện.
 
 ```bash
-git clone <địa chỉ kho mã>
-cd <thư mục>/app
+git clone https://github.com/lacvet/DotMemo.git
+cd DotMemo/app
 pnpm run setup                                  # chạy một lần
 SNOTION_DATA_DIR="$(mktemp -d)" pnpm dev        # dùng thư mục dữ liệu tạm
 pnpm check                                      # kiểm tra kiểu, lint, unit test
@@ -175,6 +177,7 @@ Hoan nghênh issue và pull request.
 
 - **Trên máy Windows thật mới chỉ kiểm tra việc cài đặt và cách dùng cơ bản của bản cũ S-Notion 5.30.0** (một người dùng thử). DotMemo 1.x chưa được kiểm tra trên Windows. Kiểm thử tự động chạy trên macOS, và bản Windows cũng được đóng gói trên macOS.
 - **Tính năng AI mới chỉ thử với máy chủ giả lập**, chưa thử với máy chủ vLLM và mô hình thật.
+- **Google Lịch mới chỉ thử với máy chủ giả lập**, chưa thử với tài khoản Google thật.
 - Nhập và xuất được thử bằng tệp tạo theo định dạng công bố, chưa thử với dữ liệu xuất thật từ các ứng dụng đó.
 - Độ chính xác chép lời chỉ đo bằng giọng tổng hợp; bản chép có lỗi.
 - Quay màn hình, ghi quy trình và chụp cuộn chủ yếu được thử với màn hình và thiết bị giả lập.
@@ -184,5 +187,5 @@ Hoan nghênh issue và pull request.
 - Hướng dẫn động chỉ có tiếng Hàn.
 - Ngày lễ được tính toán nên không có những ngày do chính phủ quy định hằng năm, như ngày làm bù ở Trung Quốc.
 - Bốn ngôn ngữ ngoài tiếng Hàn do AI dịch, chưa được người bản ngữ rà soát.
-- Nhận dạng chữ trong ảnh hỗ trợ tiếng Hàn, tiếng Anh và chữ số; không đọc được tiếng Nhật, tiếng Trung, còn tiếng Việt thường sai.
+- Nhận dạng chữ trong ảnh hỗ trợ tiếng Hàn, tiếng Anh, tiếng Nhật, tiếng Trung và chữ số; tiếng Việt thường sai.
 - Chưa kiểm tra việc cài đè lên S-Notion trên máy Windows thật. Hãy sao lưu trước.

@@ -26,6 +26,7 @@ const latest = (x: PlanItem): PlanItem => (x.kind === 'task' ? taskItem(latestTa
 
 /** 날짜와 시작 시간을 정한다. start가 null이면 시간을 뺀다. 알림은 시간을 뺄 수 없어 날짜만 옮긴다 */
 export function placePlan(x: PlanItem, date: string, start: number | null): Promise<void> {
+  if (x.kind === 'google') return Promise.resolve()
   if (x.kind === 'reminder') return moveReminderTo(x.reminder, date, start ?? x.start!)
   const to = start === null ? { start: null, end: null } : moveSpan(x, start)
   if (x.kind === 'entry') return timeEntry(x.entry, to.start, to.end, date)

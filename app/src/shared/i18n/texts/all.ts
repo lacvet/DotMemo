@@ -2,6 +2,7 @@
 export { default as ai } from './ai.ts'
 export { default as aiMinutes } from './ai-minutes.ts'
 export { default as aiTalk } from './ai-talk.ts'
+export { default as google } from './google.ts'
 export { default as annotate } from './annotate.ts'
 export { default as backup } from './backup.ts'
 export { default as capture } from './capture.ts'

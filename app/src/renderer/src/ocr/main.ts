@@ -3,9 +3,11 @@ import * as ort from 'onnxruntime-web/wasm'
 import wasm from 'onnxruntime-web/ort-wasm-simd-threaded.wasm?url'
 import det from '../../../../build/ocr/det.onnx?url'
 import keys from '../../../../build/ocr/keys.txt?url'
+import eastKeys from '../../../../build/ocr/keys-cjk.txt?url'
 import rec from '../../../../build/ocr/rec.onnx?url'
+import eastRec from '../../../../build/ocr/rec-cjk.onnx?url'
 import type { OcrBridge } from '../../../shared/ocr'
-import { Reader } from './reader'
+import { Reader, type Script } from './reader'
 
 Object.assign(ort.env.wasm, { numThreads: 1, proxy: false, wasmPaths: { wasm } })
 ort.env.logLevel = 'error'
@@ -18,8 +20,10 @@ async function get(url: string): Promise<Response> {
 }
 const bytes = async (url: string): Promise<Uint8Array> => new Uint8Array(await (await get(url)).arrayBuffer())
 
+const script = async (model: string, table: string): Promise<Script> => ({ model: await bytes(model), keys: await (await get(table)).text() })
+
 const ocr: OcrBridge = {
-  load: async () => reader.load(await bytes(det), await bytes(rec), await (await get(keys)).text()),
+  load: async () => reader.load(await bytes(det), await script(rec, keys), () => script(eastRec, eastKeys)),
   begin: async () => reader.begin(await (await get('/picture')).blob()),
   step: (ms) => reader.step(ms)
 }

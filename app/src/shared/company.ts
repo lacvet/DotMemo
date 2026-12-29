@@ -20,6 +20,8 @@ export interface PolicyFile {
   clipboard?: 'on' | 'off' | undefined
   /** AI 서버 연결. 켜 두어도 openLinks와 internalHosts가 허락한 주소로만 잇는다 */
   ai?: 'on' | 'off' | undefined
+  /** 구글 달력 보기. 켜 두어도 사내 모드이거나 바깥 주소를 막았으면 잇지 않는다 */
+  google?: 'on' | 'off' | undefined
   /** internal: 사내 주소만 · none: 모든 주소를 열지 않는다 */
   openLinks?: OpenLinks | undefined
   internalHosts?: string[] | undefined
@@ -34,7 +36,7 @@ export interface PolicySource {
   /** 이 버전이 모르는 항목 */
   unknown: string[]
 }
-export type Tool = 'capture' | 'recording' | 'microphone' | 'video' | 'voice' | 'transcribe' | 'clipboard' | 'ai'
+export type Tool = 'capture' | 'recording' | 'microphone' | 'video' | 'voice' | 'transcribe' | 'clipboard' | 'ai' | 'google'
 export type OpenLinks = 'all' | 'internal' | 'none'
 
 /** 정책 파일들과 설정을 합친 결과 */
@@ -61,7 +63,7 @@ export interface CompanyState extends CompanyRules {
 }
 export type CompanySetting = 'v5_company_mode' | 'v5_company_hosts'
 
-const TOOLS: readonly Tool[] = ['capture', 'recording', 'microphone', 'video', 'voice', 'transcribe', 'clipboard', 'ai']
+const TOOLS: readonly Tool[] = ['capture', 'recording', 'microphone', 'video', 'voice', 'transcribe', 'clipboard', 'ai', 'google']
 const RANK: Record<OpenLinks, number> = { all: 0, internal: 1, none: 2 }
 
 /**

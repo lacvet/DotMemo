@@ -2,50 +2,13 @@ import type { TextTable } from '.'
 
 /** 5.33.0의 가이드와 새로운 기능 */
 export default {
-  '다른 앱의 기록 가져오기': { en: 'Notes from other apps', ja: 'ほかのアプリのノートを取り込む', 'zh-Hans': '导入其他应用的笔记', vi: 'Nhập ghi chú từ ứng dụng khác' },
-  '설정의 ‘데이터’에서 ‘가져오기’를 열고 ‘다른 앱’을 고르세요. Obsidian, Notion, Logseq, Joplin, Evernote의 자료와 Markdown 폴더를 읽어 링크, 그림과 첨부, 태그, 할 일의 기한까지 옮깁니다. 가져온 뒤에 한 번에 휴지통으로 보낼 수도 있습니다.': {
-    en: 'Open “Import” under “Data” in Settings and choose “Other app”. Notes from Obsidian, Notion, Logseq, Joplin, Evernote and Markdown folders come in with their links, images and attachments, tags and task due dates. You can also move everything you imported to Trash at once.',
-    ja: '設定の「データ」で取り込みを開き、「ほかのアプリ」を選びます。Obsidian、Notion、Logseq、Joplin、EvernoteのノートとMarkdownフォルダーを、リンク、画像と添付、タグ、タスクの期限ごと移します。取り込んだものをまとめてゴミ箱に入れることもできます。',
-    'zh-Hans': '在设置的“数据”中打开导入，选择“其他应用”。可读取 Obsidian、Notion、Logseq、Joplin、Evernote 的笔记和 Markdown 文件夹，并保留链接、图片和附件、标签及待办截止日期。导入后也可以一次全部移到回收站。',
-    vi: 'Mở phần nhập trong “Dữ liệu” của Cài đặt rồi chọn “Ứng dụng khác”. Ghi chú từ Obsidian, Notion, Logseq, Joplin, Evernote và thư mục Markdown được chuyển sang kèm liên kết, ảnh và tệp đính kèm, thẻ, hạn của việc cần làm. Cũng có thể đưa toàn bộ phần vừa nhập vào thùng rác một lần.'
-  },
   '다른 앱으로 내보내기': { en: 'Export to other apps', ja: 'ほかのアプリに書き出す', 'zh-Hans': '导出到其他应用', vi: 'Xuất sang ứng dụng khác' },
-  '내보내기에서 형식을 ‘다른 앱’으로 고르면 Obsidian, Notion, Logseq, Joplin, Evernote가 읽는 모양으로 저장하고, 그 앱에서 여는 방법을 알려 줍니다.': {
-    en: 'Choose “Other app” as the format when you export to save notes the way Obsidian, Notion, Logseq, Joplin or Evernote reads them. The window also tells you how to open them there.',
-    ja: '書き出しで形式を「ほかのアプリ」にすると、Obsidian、Notion、Logseq、Joplin、Evernoteが読める形で保存し、そのアプリでの開き方も案内します。',
-    'zh-Hans': '导出时将格式选为“其他应用”，即可保存为 Obsidian、Notion、Logseq、Joplin、Evernote 可读取的形式，并说明如何在该应用中打开。',
-    vi: 'Khi xuất, chọn định dạng “Ứng dụng khác” để lưu theo dạng mà Obsidian, Notion, Logseq, Joplin hoặc Evernote đọc được, kèm cách mở trong ứng dụng đó.'
-  },
-  '회사의 AI 서버로 정리하기': {
-    en: 'Tidy notes with your company’s AI server',
-    ja: '社内のAIサーバーで整理',
-    'zh-Hans': '用公司的 AI 服务器整理',
-    vi: 'Sắp xếp ghi chú bằng máy chủ AI của công ty'
-  },
-  '설정의 ‘AI’에서 회사에 있는 vLLM 서버를 이으면 요약, 할 일 뽑기, 글 다듬기, 표로 정리, 번역을 시킬 수 있습니다. ‘기록에 묻기’는 물음에 맞는 기록을 찾아 답하고 근거를 보여 줍니다. 시킬 때만 고른 글을 그 서버로 보내고, 결과를 보고 넣기 전에는 기록이 바뀌지 않습니다.': {
-    en: 'Connect your company’s vLLM server under “AI” in Settings to summarize, find tasks, polish writing, make tables and translate. “Ask your notes” finds matching notes, answers, and shows its sources. The text you pick is sent only when you ask, and your notes don’t change until you look at the result and insert it.',
-    ja: '設定の「AI」で社内のvLLMサーバーに接続すると、要約、タスクの抜き出し、文章の手直し、表へのまとめ、翻訳を頼めます。「ノートに質問」は合うノートを探して答え、根拠も見せます。頼んだときだけ選んだ文章を送り、結果を見て入れるまでノートは変わりません。',
-    'zh-Hans': '在设置的“AI”中连接公司的 vLLM 服务器后，可以摘要、提取待办、润色文字、整理成表格和翻译。“向笔记提问”会查找相符的笔记作答并显示依据。仅在您执行时发送所选文字，查看结果并插入之前笔记不会改变。',
-    vi: 'Kết nối máy chủ vLLM của công ty trong “AI” của Cài đặt để tóm tắt, tìm việc cần làm, trau chuốt câu chữ, sắp thành bảng và dịch. “Hỏi ghi chú” tìm ghi chú phù hợp để trả lời và cho xem căn cứ. Phần bạn chọn chỉ được gửi khi bạn yêu cầu, và ghi chú không đổi cho tới khi bạn xem kết quả rồi chèn.'
-  },
-  'Claude Code와 Codex에서 바로 기록하기': {
-    en: 'Write notes from Claude Code and Codex',
-    ja: 'Claude CodeとCodexからそのまま記録',
-    'zh-Hans': '在 Claude Code 和 Codex 中直接记录',
-    vi: 'Ghi chú ngay từ Claude Code và Codex'
-  },
-  '설정의 ‘AI’에서 ‘안내 넣기’를 누르면, 이 컴퓨터의 Claude Code나 Codex에 “DotMemo에 오늘 작업 정리해 줘”라고 해서 기록과 일정, 할 일을 만들 수 있습니다.': {
-    en: 'Click “Add guide” under “AI” in Settings, and you can tell Claude Code or Codex on this computer “Write up today’s work in DotMemo” to create notes, events and tasks.',
-    ja: '設定の「AI」で「案内を入れる」を押すと、このコンピューターのClaude CodeやCodexに「DotMemoに今日の作業をまとめて」と頼んで、ノートや予定、タスクを作れます。',
-    'zh-Hans': '在设置的“AI”中点击“添加说明”后，就可以对此电脑上的 Claude Code 或 Codex 说“把今天的工作整理到 DotMemo”，创建笔记、日程和待办。',
-    vi: 'Bấm “Thêm hướng dẫn” trong “AI” của Cài đặt, rồi bạn có thể bảo Claude Code hoặc Codex trên máy này “Ghi lại việc hôm nay vào DotMemo” để tạo ghi chú, lịch và việc cần làm.'
-  },
   'AI로 정리하기': { en: 'Tidying with AI', ja: 'AIで整理する', 'zh-Hans': '用 AI 整理', vi: 'Sắp xếp bằng AI' },
-  '설정의 ‘AI’에서 회사에 있는 vLLM 서버의 주소를 적고 ‘연결 확인’을 누른 뒤 모델을 고릅니다. 이은 뒤 ‘점검’을 누르면 얼마나 빨리 답하는지와 쓸 수 있는 일을 보입니다. 주소는 `http://10.0.0.5:8000`처럼 적습니다. 앱에는 AI 모델이 들어 있지 않으므로 서버가 있어야 합니다. 회사 밖일 수 있는 주소는 한 번 더 묻습니다. 주소와 키는 이 컴퓨터에만 두고, 키는 암호로 보관합니다. 백업과 맞추기에는 들어가지 않습니다.': {
-    en: 'Under “AI” in Settings, enter the address of your company’s vLLM server, click “Check connection”, then pick a model. Once connected, press “Check” to see how fast it answers and what will work. Write the address like `http://10.0.0.5:8000`. The app doesn’t include an AI model, so you need a server. If an address may be outside your company, the app asks once more. The address and key stay on this computer, and the key is stored encrypted. Neither goes into backups or sync.',
-    ja: '設定の「AI」で社内のvLLMサーバーのアドレスを書き、「接続を確認」を押してからモデルを選びます。接続した後に「確認」を押すと、どのくらい速く答えるかと使えることを表示します。アドレスは`http://10.0.0.5:8000`のように書きます。アプリにAIモデルは入っていないため、サーバーが必要です。社外の可能性があるアドレスはもう一度確認します。アドレスとキーはこのコンピューターだけに置き、キーは暗号化して保存します。バックアップや同期には入りません。',
-    'zh-Hans': '在设置的“AI”中填写公司 vLLM 服务器的地址，点击“检查连接”后选择模型。连接后点击“检查”，可查看回答速度和可用的功能。地址按 `http://10.0.0.5:8000` 的格式填写。应用不包含 AI 模型，因此需要服务器。可能在公司外部的地址会再确认一次。地址和密钥只保存在此电脑上，密钥加密保存，不会进入备份和同步。',
-    vi: 'Trong “AI” của Cài đặt, nhập địa chỉ máy chủ vLLM của công ty, bấm “Kiểm tra kết nối” rồi chọn mô hình. Sau khi kết nối, bấm “Kiểm tra” để xem máy chủ trả lời nhanh thế nào và dùng được gì. Viết địa chỉ như `http://10.0.0.5:8000`. Ứng dụng không kèm mô hình AI nên cần có máy chủ. Địa chỉ có thể ở ngoài công ty sẽ được hỏi lại một lần. Địa chỉ và khóa chỉ nằm trên máy này, khóa được mã hóa. Cả hai không đi vào sao lưu hay đồng bộ.'
+  '설정의 ‘AI’에서 회사에 있는 vLLM 서버의 주소를 적고 ‘연결 확인’을 누른 뒤 모델을 고릅니다. 이은 뒤 ‘점검’을 누르면 얼마나 빨리 답하는지, 할 일 뽑기에 맞는 답을 하는지, 그림을 읽는지, 임베딩이 되는지 보입니다. 지어낸 글과 그림만 보내고 기록은 보내지 않습니다. 주소는 `http://10.0.0.5:8000`처럼 적습니다. 앱에는 AI 모델이 들어 있지 않으므로 서버가 있어야 합니다. 회사 밖일 수 있는 주소는 한 번 더 묻습니다. 주소와 키는 이 컴퓨터에만 두고, 키는 암호로 보관합니다. 백업과 맞추기에는 들어가지 않습니다.': {
+    en: 'Under “AI” in Settings, enter the address of your company’s vLLM server, click “Check connection”, then pick a model. Once connected, press “Check” to see how fast it answers, whether its answers suit finding tasks, whether it reads images, and whether embeddings work. Only made-up text and a made-up image are sent, never your notes. Write the address like `http://10.0.0.5:8000`. The app doesn’t include an AI model, so you need a server. If an address may be outside your company, the app asks once more. The address and key stay on this computer, and the key is stored encrypted. Neither goes into backups or sync.',
+    ja: '設定の「AI」で社内のvLLMサーバーのアドレスを書き、「接続を確認」を押してからモデルを選びます。接続した後に「確認」を押すと、どのくらい速く答えるか、タスクの抽出に合う形で答えるか、画像を読み取れるか、埋め込みが使えるかを表示します。送るのは作り物の文章と画像だけで、ノートは送りません。アドレスは`http://10.0.0.5:8000`のように書きます。アプリにAIモデルは入っていないため、サーバーが必要です。社外の可能性があるアドレスはもう一度確認します。アドレスとキーはこのコンピューターだけに置き、キーは暗号化して保存します。バックアップや同期には入りません。',
+    'zh-Hans': '在设置的“AI”中填写公司 vLLM 服务器的地址，点击“检查连接”后选择模型。连接后点击“检查”，可查看回答速度、回答格式是否适合提取待办、能否读取图片以及嵌入（embedding）是否可用。只发送虚构的文字和图片，不发送笔记。地址按 `http://10.0.0.5:8000` 的格式填写。应用不包含 AI 模型，因此需要服务器。可能在公司外部的地址会再确认一次。地址和密钥只保存在此电脑上，密钥加密保存，不会进入备份和同步。',
+    vi: 'Trong “AI” của Cài đặt, nhập địa chỉ máy chủ vLLM của công ty, bấm “Kiểm tra kết nối” rồi chọn mô hình. Sau khi kết nối, bấm “Kiểm tra” để xem máy chủ trả lời nhanh thế nào, trả lời có hợp để rút việc không, có đọc được hình ảnh và dùng được embedding không. Chỉ gửi văn bản và hình ảnh bịa ra, không gửi ghi chú. Viết địa chỉ như `http://10.0.0.5:8000`. Ứng dụng không kèm mô hình AI nên cần có máy chủ. Địa chỉ có thể ở ngoài công ty sẽ được hỏi lại một lần. Địa chỉ và khóa chỉ nằm trên máy này, khóa được mã hóa. Cả hai không đi vào sao lưu hay đồng bộ.'
   },
   '기록의 ‘⋯’ 메뉴, 글을 고르면 나오는 서식 막대, 명령 팔레트에서 ‘AI로 정리’를 누릅니다. 요약, 할 일 뽑기, 글 다듬기, 표로 정리, 제목과 태그 짓기, 번역을 고르거나 시킬 말을 직접 적습니다. 글을 골랐으면 고른 글만 보냅니다. 다듬은 글은 바뀐 곳을 색으로 보여 줍니다. 넣을 곳을 누르기 전에는 기록이 바뀌지 않고, 넣은 뒤에는 [[Ctrl+Z]]로 되돌립니다. AI가 쓴 글은 틀릴 수 있으니 읽어 보고 넣으세요.': {
     en: 'Choose “Tidy with AI” from a note’s “⋯” menu, the formatting bar that appears when you select text, or the command palette. Pick a summary, tasks, polishing, a table, a title and tags, or a translation, or write your own instruction. If text is selected, only that text is sent. Polished text shows what changed in color. The note doesn’t change until you choose where to insert, and [[Ctrl+Z]] takes it back. AI can be wrong, so read before you insert.',
@@ -98,12 +61,4 @@ export default {
     'zh-Hans': '按 {{export}}，在格式中选择“其他应用”，再选择要打开的应用。链接、附件、待办截止日期和标注会转换成该应用可读取的形式，并显示如何在该应用中打开保存的文件。本应用中的笔记不会改变。',
     vi: 'Nhấn {{export}}, chọn định dạng “Ứng dụng khác” rồi chọn ứng dụng sẽ mở. Liên kết, tệp đính kèm, hạn của việc cần làm và callout được đổi sang dạng ứng dụng đó đọc được, kèm cách mở tệp đã lưu trong ứng dụng đó. Ghi chú trong ứng dụng này không đổi.'
   },
-  '캡처와 절차 기록이 더 빠르게': {
-    en: 'Faster captures and step recordings', ja: 'キャプチャと手順の記録がより速く',
-    'zh-Hans': '截图和步骤记录更快', vi: 'Chụp màn hình và ghi các bước nhanh hơn'
-  },
-  '단축키로 캡처하면 기다리지 않고 바로 화면을 읽습니다. 절차 기록은 Windows에서 누르자마자 누른 자리에 원을 보여 줍니다.': {
-    en: 'Captures started with a shortcut now read the screen right away. On Windows, step recording shows the circle where you clicked as soon as you press the key.', ja: 'ショートカットで始めたキャプチャは、待たずにすぐ画面を読み取ります。Windowsの手順の記録では、押すとすぐにその場所へ円が表示されます。',
-    'zh-Hans': '用快捷键截图时会立即读取屏幕。在 Windows 上记录步骤时，按下后会立即在相应位置显示圆圈。', vi: 'Khi chụp bằng phím tắt, ứng dụng đọc màn hình ngay lập tức. Trên Windows, vòng tròn hiện ngay tại vị trí con trỏ khi bạn nhấn phím ghi bước.'
-  }
 } satisfies TextTable

@@ -9,6 +9,7 @@ import { spansOn } from '../../../../shared/span'
 import { rowStart } from '../../../../shared/week'
 import { api, type EntrySummary, type Reminder, type ScheduledTask } from '../../lib/api'
 import { addDays, friendlyDate, localDate } from '../../lib/format'
+import { useGoogleEvents } from '../../lib/google'
 import { useCalendar, useEntries, useProjectMap, useReminders, useSettings, useTasks } from '../../lib/queries'
 import { useUi } from '../../lib/store'
 import { toast, toastError } from '../../lib/toast'
@@ -22,6 +23,7 @@ import { setCalendarDate as setDate, useCalendarDate, type CalendarUnit } from '
 import c from './CalendarPage.module.css'
 import { DayOffEdit } from './DayOffEdit'
 import { dayItems } from './day-items'
+import { googleEvs, googleItems, GoogleRows } from './google'
 import { LeaveButton, leaveItems } from './LeavePanel'
 import { EntryRow, manageReminders, moveReminderTo, reminderItems, ReminderRow } from './rows'
 import { EntryContext, useFieldMap } from './menu'
@@ -106,6 +108,7 @@ function Month({ date }: { date: string }): ReactElement {
   const remindQ = useReminders({ includeDone: true })
   const book = useDayLeave()
   const spans = useSpans()
+  const google = useGoogleEvents(from, to)
   const [edit, setEdit] = useState<string | null>(null)
   const today = localDate()
 
@@ -145,11 +148,12 @@ function Month({ date }: { date: string }): ReactElement {
         }
       }
     }
+    list.push(...googleEvs(google, from, to))
     // 연차, 여러 날 일정, 시간을 정한 것의 차례로 앞에 둔다
     const at = (ev: Ev): string => (ev.kind === 'leave' ? '' : ev.band ? ` ${String(ev.band.lane).padStart(3, '0')}` : ev.time ? ev.time.padStart(5, '0') : '~')
     list.sort((a, b) => (at(a) < at(b) ? -1 : at(a) > at(b) ? 1 : 0))
     return groupByDate(list)
-  }, [byEntry, byTask, byRemind, byLeave, joins, spans, days, rule.start, projects, from, to, today])
+  }, [byEntry, byTask, byRemind, byLeave, joins, spans, google, days, rule.start, projects, from, to, today])
 
   const onOpen = (ev: Ev, e: MouseEvent | KeyboardEvent): void => {
     if (ev.band) {
@@ -174,6 +178,7 @@ function Month({ date }: { date: string }): ReactElement {
   /** 항목의 우클릭 메뉴. 기록은 EntryContext가 한다 */
   const evItems = (ev: Ev): MenuItem[] => {
     if (ev.band) return spanItems(bySpan.get(ev.band.id)!, ev.date)
+    if (ev.google) return googleItems(ev.google, ev.date)
     if (ev.kind === 'task') return taskItems(byTask.get(ev.key)!)
     if (ev.kind === 'reminder') return reminderItems(byRemind.get(ev.key)!)
     return leaveItems(ev.date, byLeave.get(ev.key))
@@ -198,6 +203,7 @@ function Month({ date }: { date: string }): ReactElement {
           <DayHead key={date} date={date} edit={edit === date} setEdit={(on) => setEdit(on ? date : null)} />
           {!day.length && <p className={s.none}>{tr('이 날의 기록과 할 일이 없습니다.')}</p>}
           {day.some((x) => x.band) && <Section title={tr('일정')}>{spansOn(spans, date).map((x) => <SpanRow key={x.id} span={x} date={date} />)}</Section>}
+          {day.some((x) => x.google) && <Section title={tr('구글 달력')}><GoogleRows events={google} date={date} /></Section>}
           {!!dayEntries.length && <Section title={tr('기록')} count={dayEntries.length}>{dayEntries.map((e) => <EntryRow key={e.id} entry={e} project={e.projectId ? projects.get(e.projectId) : undefined} meta={e.startTime ?? undefined} />)}</Section>}
           {!!dayTasks.length && <Section title={tr('할 일')} count={dayTasks.length}>{dayTasks.map((t) => <TaskRow key={t.id} task={t} stack hideDate={date} />)}</Section>}
           {!!dayReminders.length && <Section title={tr('알림')} count={dayReminders.length} actions={<IconButton icon={Bell} size="sm" label={tr('알림 관리')} onClick={manageReminders} />}>{dayReminders.map((r) => <ReminderRow key={r.id} reminder={r} />)}</Section>}

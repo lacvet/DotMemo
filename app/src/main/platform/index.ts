@@ -21,6 +21,7 @@ import { room } from '../services/file-search/pictures'
 import { broadcast } from '../index'
 import { registerApi, registerTools } from '../ipc'
 import { aiApi } from '../services/ai/api'
+import { googleApi } from '../services/google/api'
 import type { Services } from '../services'
 import { FileLinks } from '../services/file-link'
 import { changeDataDir } from './data-dir'
@@ -152,9 +153,10 @@ export function installPlatform(core: Core, services: Services, first?: string):
       applyMenus()
       settingsChanged()
       broadcast('company:changed', null)
+      google.rulesChanged()
     },
     facts: () => ({
-      ai: () => ai.address(), version, install, os: osName(), dataDir: core.paths.dataDir,
+      ai: () => ai.address(), google: () => google.on(), version, install, os: osName(), dataDir: core.paths.dataDir,
       folders: [
         ...BACKUP_DIRS.flatMap(([key, label]) => (settings()[key] ? [{ label: tr(label), path: settings()[key]! }] : [])),
         ...TOOLS.filter((t) => t.alone?.saves && !parts.isOff(t)).map((t) => ({ label: tr('{name}: 파일로 저장할 때', { name: tr(t.name) }), path: saveDir(t, settings()) })),
@@ -364,7 +366,7 @@ export function installPlatform(core: Core, services: Services, first?: string):
       const scopes = queued
       queued = new Set()
       const has = (...x: DataScope[]): boolean => scopes.has('all') || x.some((v) => scopes.has(v))
-      if (has('settings')) applySettings()
+      if (has('settings')) { applySettings(); google.rulesChanged() }
       if (has('recurring')) scheduler.recurringChanged()
       else if (has('reminders')) scheduler.poke()
       if (has('entries', 'content', 'tasks', 'settings')) scheduler.plansChanged()
@@ -440,8 +442,10 @@ export function installPlatform(core: Core, services: Services, first?: string):
 
   const links = new FileLinks(() => os.files, { read: () => setting('v5_link_servers'), write: (v) => core.settings.setMany({ v5_link_servers: v }) }, undefined, (name) => join(core.paths.media, name))
   const ai = aiApi({ core, rules: () => company.rules, announce: broadcast, onLock: parts.onLock, readPicture: services.readPicture })
+  const google = googleApi({ rules: () => company.rules, announce: broadcast, onLock: parts.onLock })
   registerApi({
     ...ai.api,
+    ...google.api,
     app: {
       info: async (): Promise<PlatformInfo> => ({
         version, platform: process.platform as PlatformInfo['platform'], dataDir: core.paths.dataDir, defaultDataDir: core.paths.defaultDir,

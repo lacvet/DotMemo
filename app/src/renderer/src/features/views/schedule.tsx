@@ -1,9 +1,10 @@
 /** 날짜 칸 격자. 항목(기록·할 일·알림)을 끌어 다른 날로 옮긴다. */
 import { listed, tr } from '../../../../shared/i18n'
 import { DndContext, DragOverlay, PointerSensor, pointerWithin, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core'
-import { Bell, CalendarRange, ChevronLeft, ChevronRight, Plus, Square, SquareCheck, TreePalm } from 'lucide-react'
+import { Bell, Calendar, CalendarRange, ChevronLeft, ChevronRight, Plus, Square, SquareCheck, TreePalm } from 'lucide-react'
 import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode } from 'react'
 import { dayLabel } from '../../../../shared/day-names'
+import type { GoogleEvent } from '../../../../shared/google'
 import { showTitle } from '../../../../shared/day-title'
 import { slashDay } from '../../../../shared/i18n/dates'
 import { rowStart } from '../../../../shared/week'
@@ -27,7 +28,7 @@ import { WeekBadge, WeekNo } from './WeekNo'
 
 export interface Ev {
   key: string
-  kind: 'entry' | 'task' | 'reminder' | 'leave' | 'span'
+  kind: 'entry' | 'task' | 'reminder' | 'leave' | 'span' | 'google'
   date: string
   title: string
   icon?: string | null
@@ -47,12 +48,14 @@ export interface Ev {
   when?: string
   /** 우클릭 메뉴 대상 기록 */
   entryId?: string
+  /** 구글 달력의 일정. 옮길 수 없다 */
+  google?: GoogleEvent
   on?: boolean
 }
 export function EvBody({ ev }: { ev: Ev }): ReactElement {
   return (
     <>
-      {ev.kind === 'task' ? (ev.done ? <SquareCheck size={12} /> : <Square size={12} />) : ev.kind === 'reminder' ? <Bell size={12} /> : ev.kind === 'leave' ? <TreePalm size={12} /> : ev.kind === 'span' ? <CalendarRange size={12} /> : ev.time && <i aria-hidden />}
+      {ev.kind === 'task' ? (ev.done ? <SquareCheck size={12} /> : <Square size={12} />) : ev.kind === 'reminder' ? <Bell size={12} /> : ev.kind === 'leave' ? <TreePalm size={12} /> : ev.kind === 'span' ? <CalendarRange size={12} /> : ev.kind === 'google' && !ev.time ? <Calendar size={12} /> : ev.time && <i aria-hidden />}
       {ev.time && <time>{ev.time}</time>}
       <span className="truncate">{ev.icon && `${ev.icon} `}{showTitle(ev.title)}{ev.sub && <small> {ev.sub}</small>}</span>
     </>
@@ -64,12 +67,12 @@ const lookOf = (ev: Ev) => ({
   'data-prev': ev.join?.prev, 'data-next': ev.join?.next, 'data-quiet': ev.join?.quiet,
   style: ev.color ? ({ '--c': ev.color } as CSSProperties) : undefined
 })
-const evLabel = (ev: Ev): string => listed([`${{ entry: tr('기록@@하나'), task: tr('할 일'), reminder: tr('알림'), leave: tr('연차'), span: tr('일정') }[ev.kind]}: ${listed([showTitle(ev.title), ev.sub].filter((x) => !!x).map(String))}`, ev.when ?? friendlyDate(ev.date)])
+const evLabel = (ev: Ev): string => listed([`${{ entry: tr('기록@@하나'), task: tr('할 일'), reminder: tr('알림'), leave: tr('연차'), span: tr('일정'), google: tr('구글 일정') }[ev.kind]}: ${listed([showTitle(ev.title), ev.sub].filter((x) => !!x).map(String))}`, ev.when ?? friendlyDate(ev.date)])
 /** 기록은 EntryContext가 메뉴를 연다 */
 const menuOf = (ev: Ev, items?: (ev: Ev) => MenuItem[]): ReturnType<typeof itemMenu> | undefined => (items && ev.kind !== 'entry' ? itemMenu(() => items(ev)) : undefined)
 /** skip: 위에 비울 줄의 수. run: 띠의 이름을 적을 칸이면 이어진 칸의 수 */
 function EvItem({ ev, skip, run, onOpen, onShift, items }: { ev: Ev; skip: number; run?: number; items?: (ev: Ev) => MenuItem[]; onOpen: (ev: Ev, e: MouseEvent | KeyboardEvent) => void; onShift: (ev: Ev, days: number) => void }): ReactElement {
-  const d = useDraggable({ id: ev.key, data: { ev } })
+  const d = useDraggable({ id: ev.key, data: { ev }, disabled: ev.kind === 'google' })
   const look = lookOf(ev)
   return (
     <button
@@ -80,7 +83,7 @@ function EvItem({ ev, skip, run, onOpen, onShift, items }: { ev: Ev; skip: numbe
       onClick={(e) => { e.stopPropagation(); onOpen(ev, e) }}
       onKeyDown={(e) => {
         const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]
-        if (step && e.altKey) { e.preventDefault(); e.stopPropagation(); onShift(ev, step) }
+        if (step && e.altKey) { e.preventDefault(); e.stopPropagation(); if (ev.kind !== 'google') onShift(ev, step) }
         else if (step && Math.abs(step) === 7) {
           e.preventDefault()
           e.stopPropagation()

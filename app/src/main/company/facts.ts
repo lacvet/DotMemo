@@ -18,6 +18,7 @@ export interface FactsHost {
   folders: ReportPlace[]
   /** 이어 둔 AI 서버의 주소 */
   ai(): Promise<string | null>
+  google(): Promise<boolean>
 }
 
 /** 큰 파일이므로 흘려 읽는다. asar를 폴더로 보지 않게 original-fs를 쓴다 */
@@ -44,6 +45,7 @@ export async function companyFacts(h: FactsHost): Promise<CompanyFacts> {
     os: h.os,
     exe,
     ai: await h.ai(),
+    google: await h.google(),
     hashes,
     places: places.map((p, i) => ({ ...p, shared: shared[i] ?? null }))
   }

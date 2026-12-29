@@ -1,6 +1,6 @@
 // 그림을 읽는 창의 셈: 띠 나누기, 여백, 행 묶기, 모델의 답을 글로, 버리는 줄
 import { describe, expect, it } from 'vitest'
-import { bands, CFG, decode, fitSize, lineSize, padded, permille, planes, type Quad, readable, rows } from '../../../src/renderer/src/ocr/layout'
+import { bands, CFG, decode, fitSize, lineSize, padded, permille, planes, type Quad, readable, rows, doubtful, eastern } from '../../../src/renderer/src/ocr/layout'
 
 /** 모든 높이의 줄이 띠 하나의 것인지: 가운데가 [from, to)에 든 띠의 수 */
 const owners = (list: ReturnType<typeof bands>, mid: number): number => list.filter((b) => mid >= b.from && mid < b.to).length
@@ -82,4 +82,20 @@ describe('줄 읽기', () => {
     expect(permille(box(100, 50, 200, 25), 1000, 500)).toEqual([100, 100, 200, 50])
     expect(permille(box(-10, -10, 2000, 2000), 1000, 500)).toEqual([0, 0, 1000, 1000])
   })
+})
+
+describe('일본어·중국어 모델로 다시 읽을 줄', () => {
+  const line = (text: string, wide: number, mean = 0.97): boolean => doubtful({ text, mean }, wide * 20, 20)
+  it('확신이 낮거나, 줄 길이에 견주어 글자가 너무 적은 줄이다', () => {
+    expect(line('담당: 사토, 내선 4821', 10, 0.89)).toBe(true)
+    // '仓库A'를 'A'로, '不良率比上个月下降了0.4%。'를 '0.4%'로 읽은 것
+    expect(line('A', 2.3)).toBe(true)
+    expect(line('0.4%', 11)).toBe(true)
+  })
+  it('제대로 읽은 한국어와 영어 줄은 다시 읽지 않는다', () => {
+    expect(line('견적서를 확인했고 다음 주에 답한다고 합니다.', 20)).toBe(false)
+    expect(line('Weekly production plan update', 14)).toBe(false)
+    expect(line('12,500', 3)).toBe(false)
+  })
+  it('한자와 가나를 알아본다', () => expect(['倉庫A', 'ご確認', '창고 A', 'Stock 118'].map(eastern)).toEqual([true, true, false, false]))
 })

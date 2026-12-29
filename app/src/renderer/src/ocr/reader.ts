@@ -2,9 +2,18 @@
 import { initDet, setOCREnv } from 'esearch-ocr'
 import * as ort from 'onnxruntime-web/wasm'
 import { MAX_PIXELS, MIN_SIDE, type OcrBegin, type OcrLine, type OcrStep } from '../../../shared/ocr'
-import { type Band, bands, CFG, decode, fitSize, lineSize, padded, permille, planes, type Quad, readable, rows } from './layout'
+import { type Band, bands, CFG, decode, doubtful, eastern, fitSize, lineSize, padded, permille, planes, type Quad, type Read, readable, rows } from './layout'
 
 type Finder = Awaited<ReturnType<typeof initDet>>
+/** 줄 읽기 모델의 파일과 그 글자 표 */
+export interface Script {
+  model: Uint8Array
+  keys: string
+}
+interface Eye {
+  rec: ort.InferenceSession
+  keys: string[]
+}
 interface Found {
   img: ImageData
   box: Quad
@@ -24,10 +33,23 @@ const rest = (): Promise<void> =>
     c.port2.postMessage(0)
   })
 
+// logSeverityLevel 3이 아니면 모델마다 경고가 수십 줄 나온다
+const OPTION = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' as const, logSeverityLevel: 3 as const }
+async function open(script: Script): Promise<Eye> {
+  const keys = script.keys.split('\n')
+  if (keys.at(-1) !== ' ') keys.push(' ')
+  return { rec: await ort.InferenceSession.create(script.model, OPTION), keys }
+}
+
 export class Reader {
   private finder: Finder | null = null
-  private rec: ort.InferenceSession | null = null
-  private keys: string[] = []
+  /** 한국어와 영어 */
+  private eye: Eye | null = null
+  /** 일본어와 중국어. 처음 필요할 때 읽고, 읽지 못하면 null로 두어 한국어 모델만 쓴다 */
+  private eastEye: Promise<Eye | null> | null = null
+  private east: () => Promise<Script> = () => Promise.reject(new Error('Not loaded'))
+  /** 이 그림에 한자나 가나가 있었다. 그 뒤의 줄은 둘 다로 읽는다 */
+  private both = false
   private pic: ImageBitmap | null = null
   private size = { w: 1, h: 1 }
   private todo: Band[] = []
@@ -35,15 +57,12 @@ export class Reader {
   /** 새 행의 첫 조각을 버렸어도 다음에 남는 조각은 새 줄이다 */
   private newRow = false
 
-  async load(det: Uint8Array, rec: Uint8Array, keys: string): Promise<void> {
-    // logSeverityLevel 3이 아니면 모델마다 경고가 수십 줄 나온다
-    const ortOption = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' as const, logSeverityLevel: 3 as const }
-    this.keys = keys.split('\n')
-    if (this.keys.at(-1) !== ' ') this.keys.push(' ')
+  async load(det: Uint8Array, korean: Script, east: () => Promise<Script>): Promise<void> {
     setOCREnv({ dev: false, log: false })
     // 줄 찾기의 앞뒤 처리는 라이브러리를 쓰고, 줄 읽기는 아래에서 직접 한다
-    this.finder = await initDet({ input: det, ort, ortOption })
-    this.rec = await ort.InferenceSession.create(rec, ortOption)
+    this.finder = await initDet({ input: det, ort, ortOption: OPTION })
+    this.eye = await open(korean)
+    this.east = east
   }
 
   async begin(blob: Blob): Promise<OcrBegin> {
@@ -96,6 +115,7 @@ export class Reader {
     this.todo = []
     this.found = []
     this.newRow = false
+    this.both = false
   }
 
   private async find(band: Band): Promise<void> {
@@ -120,7 +140,23 @@ export class Reader {
     this.found = rows(this.found)
   }
 
-  private async line(img: ImageData): Promise<{ text: string; mean: number }> {
+  /** 한국어 모델로 먼저 읽고, 못 미더우면 일본어·중국어 모델로도 읽어 더 확실한 것을 쓴다 */
+  private async line(img: ImageData): Promise<Read> {
+    const first = await this.look(this.eye!, img)
+    if (!this.both && !doubtful(first, img.width, img.height)) return first
+    this.eastEye ??= this.east().then(open).catch((e: unknown) => {
+      console.warn('[ocr] the Japanese and Chinese model did not open', e)
+      return null
+    })
+    const eye = await this.eastEye
+    if (!eye) return first
+    const second = await this.look(eye, img)
+    if (second.mean <= first.mean) return first
+    if (readable(second) && eastern(second.text)) this.both = true
+    return second
+  }
+
+  private async look({ rec, keys }: Eye, img: ImageData): Promise<Read> {
     const H = CFG.lineHeight
     const { w: W, turned } = lineSize(img.width, img.height)
     const src = paper(img.width, img.height)
@@ -132,10 +168,9 @@ export class Reader {
       g.rotate(-Math.PI / 2)
       g.drawImage(src.canvas, 0, 0, H, W)
     } else g.drawImage(src.canvas, 0, 0, W, H)
-    const rec = this.rec!
     const input = new ort.Tensor('float32', planes(g.getImageData(0, 0, W, H).data, W * H), [1, 3, H, W])
     const out = (await rec.run({ [rec.inputNames[0]!]: input }))[rec.outputNames[0]!]!
-    const read = decode(out.data as Float32Array, out.dims[1]!, out.dims[2]!, this.keys)
+    const read = decode(out.data as Float32Array, out.dims[1]!, out.dims[2]!, keys)
     out.dispose()
     input.dispose()
     return read

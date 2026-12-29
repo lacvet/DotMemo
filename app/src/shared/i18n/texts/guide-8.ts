@@ -2,6 +2,42 @@ import type { TextTable } from '.'
 
 /** 5.34.0부터 1.0.0까지의 가이드와 새로운 기능 */
 export default {
+  '구글 달력을 함께 보기': {
+    en: 'See Google Calendar too',
+    ja: 'Googleカレンダーも一緒に表示',
+    'zh-Hans': '一并查看 Google 日历',
+    vi: 'Xem cùng Google Lịch'
+  },
+  '구글 달력의 일정이 달력, 주간 시간표, 오늘 화면에 함께 보입니다. 설정의 ‘사내 모드’에서 구글 계정을 이으세요. 읽기만 하고 구글의 일정은 바꾸지 않으며, 사내 모드를 켜면 연결하지 않습니다.': {
+    en: 'Google Calendar events now appear in the calendar, the weekly timetable and Today. Connect your Google account under “Company mode” in Settings. DotMemo only reads the events and never changes them, and it doesn’t connect while company mode is on.',
+    ja: 'Googleカレンダーの予定が、カレンダー、週間の時間割、今日の画面に一緒に表示されます。設定の「社内モード」でGoogleアカウントに接続してください。読み取るだけでGoogleの予定は変更せず、社内モードをオンにすると接続しません。',
+    'zh-Hans': 'Google 日历的日程会一并显示在日历、周时间表和今天页面中。请在设置的“公司模式”中连接 Google 账号。只读取日程，不会更改；开启公司模式后不会连接。',
+    vi: 'Lịch Google nay hiện cùng trong lịch, thời gian biểu tuần và trang Hôm nay. Hãy kết nối tài khoản Google trong “Chế độ công ty” của Cài đặt. Ứng dụng chỉ đọc, không thay đổi lịch trên Google, và không kết nối khi bật chế độ công ty.'
+  },
+  '그림과 임베딩까지 보는 점검': {
+    en: 'The AI check covers images and embeddings',
+    ja: '画像と埋め込みも調べる確認',
+    'zh-Hans': '检查也涵盖图片和嵌入',
+    vi: 'Kiểm tra AI xem cả ảnh và embedding'
+  },
+  '설정의 ‘AI’에서 ‘점검’을 누르면 이은 서버의 모델이 그림을 읽는지, 임베딩이 되는지도 알려 줍니다. 숫자를 그린 작은 그림과 짧은 글만 보내고 기록은 보내지 않습니다.': {
+    en: '“Check” under “AI” in Settings now also tells you whether the connected server’s model reads images and whether embeddings work. It sends only a small picture of a number and a few words, never your notes.',
+    ja: '設定の「AI」で「確認」を押すと、接続したサーバーのモデルが画像を読めるか、埋め込みが使えるかもわかります。数字を描いた小さな画像と短い文章だけを送り、ノートは送りません。',
+    'zh-Hans': '在设置的“AI”中点击“检查”，还会告知所连服务器的模型能否读取图片、能否使用嵌入。只发送一张画有数字的小图片和简短文字，不会发送笔记。',
+    vi: 'Bấm “Kiểm tra” trong “AI” của Cài đặt sẽ cho biết thêm mô hình trên máy chủ có đọc được ảnh không và embedding có dùng được không. Chỉ gửi một ảnh nhỏ vẽ con số và vài từ ngắn, không gửi ghi chú.'
+  },
+  '그림 속 일본어와 중국어 읽기': {
+    en: 'Japanese and Chinese text in images',
+    ja: '画像内の日本語と中国語を読み取り',
+    'zh-Hans': '识别图片中的日语和中文',
+    vi: 'Đọc chữ Nhật và chữ Trung trong ảnh'
+  },
+  '기록에 붙인 그림에서 일본어와 중국어 글자도 읽어 찾기에 나옵니다. 한 그림에 여러 언어가 섞여 있어도 됩니다. 이미 붙여 둔 그림은 뒤에서 한 번 다시 읽습니다.': {
+    en: 'Text in the images you attach is now read in Japanese and Chinese too, so you can find it by searching. One image can mix languages. Images you already attached are read once more in the background.',
+    ja: 'ノートに添付した画像の日本語と中国語も読み取り、検索で見つかるようになりました。1枚の画像に複数の言語が混ざっていても読み取ります。添付済みの画像は、裏側で一度だけ読み直します。',
+    'zh-Hans': '现在也能读取笔记所附图片中的日语和中文，并可通过搜索找到。一张图片中混有多种语言也可以。已附加的图片会在后台重新读取一次。',
+    vi: 'Chữ Nhật và chữ Trung trong ảnh đính kèm nay cũng được đọc và tìm thấy khi tìm kiếm. Một ảnh có thể lẫn nhiều ngôn ngữ. Ảnh đã đính kèm trước đây sẽ được đọc lại một lần ở chế độ nền.'
+  },
   '빈 첫 줄로 올라가기': {
     en: 'Moving up to an empty first line', ja: '空の最初の行へ移動', 'zh-Hans': '移到空的首行', vi: 'Di chuyển lên dòng đầu trống'
   },
@@ -71,65 +107,17 @@ export default {
     'zh-Hans': '在设置的“AI”中点击“检查”，即可查看已连接的服务器能否回答、速度如何，以及能否提取待办和创建日程。只发送虚构的文字，不发送笔记。',
     vi: 'Bấm “Kiểm tra” trong mục “AI” của phần cài đặt để xem máy chủ đã kết nối có trả lời không, nhanh thế nào và có rút việc, tạo lịch được không. Chỉ gửi văn bản bịa ra, không gửi ghi chú.'
   },
-  '새 이름 DotMemo': {
-    en: 'A new name, DotMemo',
-    ja: '新しい名前はDotMemo',
-    'zh-Hans': '新名称 DotMemo',
-    vi: 'Tên mới: DotMemo'
-  },
-  '예전 이름은 S-Notion입니다. 기록과 설정은 그대로 이어집니다. Windows에서는 작업 표시줄에 고정한 아이콘을 한 번 다시 고정해야 할 수 있습니다.': {
-    en: 'S-Notion is the old name. Your notes and settings carry over as they are. On Windows you may need to pin the taskbar icon again once.',
-    ja: 'S-Notionは以前の名前です。ノートと設定はそのまま引き継がれます。Windowsでは、タスクバーにピン留めしたアイコンを一度ピン留めし直す必要がある場合があります。',
-    'zh-Hans': 'S-Notion 是旧名称。您的笔记和设置会原样保留。在 Windows 上，可能需要重新固定一次任务栏图标。',
-    vi: 'S-Notion là tên cũ. Ghi chú và cài đặt được giữ nguyên. Trên Windows, có thể bạn cần ghim lại biểu tượng trên thanh tác vụ một lần.'
-  },
   '말이나 그림으로 일정 등록': {
     en: 'Events from a sentence or a picture',
     ja: '文章や画像から予定を登録',
     'zh-Hans': '用一句话或图片创建日程',
     vi: 'Tạo lịch từ câu chữ hoặc ảnh'
   },
-  '할 일 칸에 “화요일 3시 회의, 목요일부터 사흘 출장”처럼 적고 옆의 단추를 누르거나, 캡처에서 읽은 글의 ‘일정으로’를 누르세요. 확인 카드에서 고친 뒤 눌러야만 만듭니다. 설정의 ‘AI’에서 회사의 서버를 이어야 보입니다.': {
-    en: 'Type something like “Meeting Tuesday at 3, business trip for three days from Thursday” in the task box and press the button beside it, or press “To calendar” on text read from a capture. Nothing is created until you check a card and press it. It appears once you connect your company’s server under “AI” in Settings.',
-    ja: 'タスク欄に「火曜3時に会議、木曜から3日間出張」のように書いて横のボタンを押すか、キャプチャから読み取った文字の「予定にする」を押します。確認カードを直して押すまで作成しません。設定の「AI」で社内のサーバーに接続すると表示されます。',
-    'zh-Hans': '在待办栏输入“周二 3 点开会，周四起出差三天”并点击旁边的按钮，或在截图识别的文字上点击“转为日程”。只有在确认卡片上修改并点击后才会创建。在设置的“AI”中连接公司的服务器后显示。',
-    vi: 'Gõ như “Họp thứ Ba lúc 3 giờ, công tác ba ngày từ thứ Năm” vào ô việc cần làm rồi bấm nút bên cạnh, hoặc bấm “Thành lịch” trên chữ đọc từ ảnh chụp. Chỉ tạo khi bạn xem thẻ xác nhận và bấm. Mục này hiện sau khi kết nối máy chủ của công ty trong “AI” của Cài đặt.'
-  },
   '회의록과 하루·한 주 초안': {
     en: 'Minutes and daily or weekly drafts',
     ja: '議事録と1日・1週間の下書き',
     'zh-Hans': '会议纪要与当日、本周草稿',
     vi: 'Biên bản họp và bản nháp ngày, tuần'
-  },
-  '‘AI로 정리’에서 받아쓴 녹음과 내가 적은 글로 회의록을 쓰고, 끝낸 일과 정한 것, 남은 일을 모아 하루나 한 주의 초안을 씁니다. 회의록의 줄에는 녹음의 어느 때에서 나왔는지 시각이 붙습니다.': {
-    en: '“Tidy with AI” can write minutes from a transcribed recording and your own note, or gather finished tasks, decisions and open tasks into a draft of the day or week. Lines in the minutes show the time in the recording they came from.',
-    ja: '「AIで整理」で、文字起こしした録音と自分のメモから議事録を書いたり、終えたタスク、決定事項、残りのタスクを集めて1日や1週間の下書きを書いたりします。議事録の行には、録音のどの時刻の話かが付きます。',
-    'zh-Hans': '“用 AI 整理”可根据转写的录音和您的笔记撰写会议纪要，也可汇总已完成事项、决定和剩余待办，写成当日或本周草稿。纪要的各行会标明来自录音的哪个时刻。',
-    vi: '“Sắp xếp bằng AI” có thể viết biên bản từ bản ghi âm đã chép lời và ghi chú của bạn, hoặc gom việc đã xong, quyết định và việc còn lại thành bản nháp ngày hay tuần. Các dòng trong biên bản có kèm thời điểm trong bản ghi âm.'
-  },
-  '기록에 이어서 묻기': {
-    en: 'Follow-up questions about your notes',
-    ja: 'ノートに続けて質問',
-    'zh-Hans': '向笔记连续提问',
-    vi: 'Hỏi tiếp về ghi chú'
-  },
-  '‘기록에 묻기’에서 답을 본 뒤 이어서 물을 수 있습니다. 답에서 할 일이나 일정을 만들어 달라고 하면 확인 카드가 나옵니다.': {
-    en: 'In “Ask your notes” you can keep asking after an answer. Ask it to make a task or an event and a card to check appears.',
-    ja: '「ノートに質問」で、回答を見たあとに続けて質問できます。タスクや予定を作るように頼むと、確認カードが出ます。',
-    'zh-Hans': '在“向笔记提问”中，看到回答后可以继续提问。请它创建待办或日程时，会出现确认卡片。',
-    vi: 'Trong “Hỏi ghi chú”, bạn có thể hỏi tiếp sau khi xem câu trả lời. Khi nhờ tạo việc hoặc lịch, thẻ xác nhận sẽ hiện ra.'
-  },
-  '이어서 찍을 때 바로 뜨는 캡처': {
-    en: 'Captures that open at once when you take several',
-    ja: '続けて撮るときにすぐ開くキャプチャ',
-    'zh-Hans': '连续截图时立即打开',
-    vi: 'Chụp liên tiếp mở ngay'
-  },
-  '한 번 캡처하면 10분 동안 다음 캡처를 미리 준비해 둡니다. 느리게 느껴지면 설정의 ‘캡처 속도 재기’로 재어 숫자를 복사할 수 있습니다.': {
-    en: 'After a capture, the next one is kept ready for 10 minutes. If it feels slow, “Measure capture speed” in Settings gives you numbers to copy.',
-    ja: '一度キャプチャすると、10分間は次のキャプチャを準備しておきます。遅く感じたら、設定の「キャプチャの速度を測る」で測った数値をコピーできます。',
-    'zh-Hans': '截图一次后，会在 10 分钟内预先准备好下一次截图。如果感觉慢，可用设置中的“测量截图速度”测量并复制数值。',
-    vi: 'Sau một lần chụp, lần chụp tiếp theo được chuẩn bị sẵn trong 10 phút. Nếu thấy chậm, “Đo tốc độ chụp màn hình” trong Cài đặt cho bạn các con số để sao chép.'
   },
   '할 일 칸이나 시간표의 빈 칸에 여러 일정을 말하듯 적고 ‘AI로 일정 만들기’를 누릅니다. 달력의 날짜를 우클릭하거나 명령 팔레트에서도 엽니다. 캡처의 글자 읽기에서 ‘일정으로’를 누르거나, 기록 속 그림을 우클릭하거나, 확인 창에 그림을 붙여 넣어도 됩니다. 그림의 글자는 이 컴퓨터에서 읽고 글만 보내며, 보내기 전에 고칠 수 있습니다. AI가 찾은 것은 카드로 보이고, 날짜와 시각을 확인하고 눌러야만 만듭니다. 만든 것은 알림의 ‘실행 취소’로 되돌립니다. 날짜는 틀릴 수 있으니 꼭 확인하세요.': {
     en: 'Write several plans as you would say them in the task box or an empty slot of the timetable, then press “Create events with AI”. You can also right-click a date in the calendar or use the command palette. With a picture, press “To calendar” after reading text from a capture, right-click an image in a note, or paste an image into the window. Text in the picture is read on this computer. Only the text is sent, and you can edit it first. What AI finds appears as cards, and nothing is created until you check the date and time and press. Undo from the notification. Dates can be wrong, so always check them.',

@@ -6,11 +6,13 @@ import { dayLabel } from '../../../../shared/day-names'
 import { joinLeave, type Leave } from '../../../../shared/leave'
 import { useDayLeave } from '../../lib/day-leave'
 import { addDays, friendlyDate, parseDate, weekday } from '../../lib/format'
+import { useGoogleEvents } from '../../lib/google'
 import { useEntries, useReminders, useTasks } from '../../lib/queries'
 import { useSpans } from '../../lib/day-spans'
 import { useDayMarks } from '../../lib/workdays'
 import { IconButton, useTurn } from '../../ui'
 import { dayItems } from './day-items'
+import { googlePlans } from './google'
 import { itemMenu } from './item-menu'
 import { LeaveBar } from './LeavePanel'
 import { useNow } from './home-date'
@@ -42,13 +44,14 @@ export function WeekTable({ days, onDate, onDay }: { days: readonly string[]; on
   const entriesQ = useEntries({ dateFrom: from, dateTo: to, sort: 'createdAt', ascending: true })
   const tasksQ = useTasks({ from, to, includeDone: true })
   const remindQ = useReminders({ includeDone: true })
+  const google = useGoogleEvents(from, to)
   const box = useRef<HTMLDivElement>(null)
   const keep = useKeepFocus(box)
   useTurn(box, from)
   const [all, setAll] = useState(false)
   const [adding, setAdding] = useState<string | null>(null)
   const [over, setOver] = useState<string | null>(null)
-  const items = useMemo(() => [...(tasksQ.data ?? []).map(taskItem), ...(entriesQ.data ?? []).map(entryItem), ...(remindQ.data ?? []).map(reminderItem)].filter((x) => x.date >= from && x.date <= to), [tasksQ.data, entriesQ.data, remindQ.data, from, to])
+  const items = useMemo(() => [...(tasksQ.data ?? []).map(taskItem), ...(entriesQ.data ?? []).map(entryItem), ...(remindQ.data ?? []).map(reminderItem), ...googlePlans(google, from, to)].filter((x) => x.date >= from && x.date <= to), [tasksQ.data, entriesQ.data, remindQ.data, google, from, to])
   const byDay = useMemo(() => Map.groupBy(items, (x) => x.date), [items])
   const failed = [entriesQ, tasksQ, remindQ].find((q) => q.isError && !q.data)
   if (failed) return <Failed failed={tr('달력을 불러오지 못했습니다')} error={failed.error} retry={() => { void entriesQ.refetch(); void tasksQ.refetch(); void remindQ.refetch() }} />

@@ -24,6 +24,7 @@ import { SyncFolderSetting } from './SyncFolder'
 import { BackupNow, Maintenance } from './Backup'
 import { SecondDir } from './BackupNotice'
 import { aiRows } from '../ai/rows'
+import { GoogleSetting } from '../google'
 import { useClipRows } from './clips-rows'
 import { useSpeechRows } from './speech-rows'
 import { byPolicy, CompanyHosts, CompanySwitch, Connections, PolicyFiles } from './Company'
@@ -317,7 +318,11 @@ function useSections(): Section[] {
           label: tr('사내 주소'), desc: tr('사설 IP와 점 없는 이름(http://groupware)은 처음부터 사내로 봅니다. 도메인을 더하면 그 아래 주소까지 브라우저로 엽니다.'),
           words: trLater('회사 도메인 그룹웨어 인트라넷 링크 허용'), block: <CompanyHosts />
         }] : []),
-        { label: tr('막은 연결'), desc: tr('DotMemo는 인터넷에 연결하지 않습니다. 앱 안에서 밖으로 나가는 연결은 사내 모드를 끄더라도 늘 막습니다. 설정의 ‘AI’에서 이은 서버 한 곳만, 시키는 동안에만 엽니다.'), words: trLater('점검 네트워크 차단 인터넷 통신'), block: <Connections /> },
+        {
+          label: tr('구글 달력'), words: trLater('구글 캘린더 일정 연동 계정 google calendar'), block: <GoogleSetting />,
+          desc: tr('구글 달력의 일정을 달력과 시간표에 함께 보입니다. 읽기만 하고 구글의 일정은 바꾸지 않습니다. 읽은 일정은 이 컴퓨터에만 두고, 기록, 백업, 맞추기에는 넣지 않습니다. 사내 모드를 켜면 막힙니다.')
+        },
+        { label: tr('막은 연결'), desc: tr('DotMemo는 스스로 인터넷에 연결하지 않습니다. 앱 안에서 밖으로 나가는 연결은 사내 모드를 끄더라도 늘 막습니다. 사용자가 이은 AI 서버와 구글 달력만, 쓰는 동안에만 엽니다. 사내 모드를 켜면 구글 달력도 막습니다.'), words: trLater('점검 네트워크 차단 인터넷 통신'), block: <Connections /> },
         {
           label: tr('보안 담당자에게 보여 줄 요약'), desc: tr('저장하는 곳, 쓰는 권한, 막은 연결, 실행 파일의 SHA-256, 오픈소스를 한 장에 모읍니다.'),
           words: trLater('보안 요약 심사 허가 해시 보고'), control: open(tr('요약 보기'), 'companyReport')
@@ -334,7 +339,7 @@ function useSections(): Section[] {
         { label: tr('움직이는 설명서'), desc: tr('실제 화면으로 사용법을 보여 줍니다. 파일로 저장해 보내면 DotMemo가 없는 컴퓨터에서도 브라우저로 볼 수 있습니다.'), words: trLater('도움말 사용법 동영상 영상 가이드 html'), control: <div className={s.inline}><MovingGuide save /></div> },
         { label: tr('단축키 모음'), control: open(tr('단축키 보기'), 'shortcuts') },
         { label: tr('상태 확인'), desc: tr('문제가 있으면 결과를 복사해 알려 주세요. 기록의 제목과 본문, 이름, 폴더 경로는 넣지 않습니다.'), words: trLater('진단 오류 로그 알림 시험 버전 문제 점검'), block: <Status /> },
-        { label: tr('인터넷 연결'), desc: tr('DotMemo는 인터넷에 연결하지 않습니다. 기록은 이 컴퓨터의 데이터 폴더에 저장되고, 두 컴퓨터 맞추기를 켜면 고른 폴더에도 저장됩니다. AI 서버를 이으면 시킬 때만 고른 글을 그 서버로 보냅니다.'), words: trLater('오프라인 개인정보') },
+        { label: tr('인터넷 연결'), desc: tr('DotMemo는 스스로 인터넷에 연결하지 않습니다. 기록은 이 컴퓨터의 데이터 폴더에 저장되고, 두 컴퓨터 맞추기를 켜면 고른 폴더에도 저장됩니다. AI 서버를 이으면 시킬 때만 고른 글을 그 서버로 보냅니다. 구글 달력을 이으면 일정을 읽어 오기만 합니다.'), words: trLater('오프라인 개인정보') },
         { label: tr('오픈소스 라이선스'), desc: tr('DotMemo에 든 오픈소스의 이름과 라이선스 전문입니다. 글 파일로 저장할 수 있습니다.'), words: trLater('저작권 고지 license mit'), control: open(tr('라이선스 보기'), 'licenses') }
       ]
     }

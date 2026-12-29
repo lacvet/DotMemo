@@ -8,7 +8,7 @@ import { reconcile } from './reconcile'
 import { eraseIndex, eraseStray, type FileRow, type FileState, isCorrupt, Store } from './store'
 
 /** 읽는 코드의 판. 그 종류의 판을 올리면 그 종류만 다시 읽는다. xlsx 2: 퍼센트, 앞자리 0, 긴 번호, 시각을 보이는 뜻대로 적는다 */
-export const readVer = (kind: FileKind): number => (kind === 'xlsx' ? 2 : 1)
+export const readVer = (kind: FileKind): number => (kind === 'xlsx' || kind === 'image' ? 2 : 1)
 /** 읽다가 죽거나 오류가 나는 파일을 다시 읽는 횟수 */
 const TRIES = 3
 

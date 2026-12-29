@@ -97,6 +97,24 @@ function isSecond(d: ArrayLike<number>, q: number, size: number, space: number):
 /** 확신이 낮거나 글자와 숫자가 둘보다 적은 조각은 버린다. 무늬를 글자로 읽은 것이다 */
 export const readable = (line: { text: string; mean: number }): boolean => line.mean >= CFG.min && (line.text.match(/[\p{L}\p{N}]/gu)?.length ?? 0) >= 2
 
+export interface Read { text: string; mean: number }
+const EASTERN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u
+/** 한자나 가나가 있다 */
+export const eastern = (text: string): boolean => EASTERN.test(text)
+/** 글자가 차지할 폭을 줄 높이로 센 어림 */
+function widthOf(text: string): number {
+  let n = 0
+  for (const c of text) n += /[\p{Script=Hangul}，。、：（）]/u.test(c) || eastern(c) ? 0.92 : c === ' ' ? 0.28 : /[A-Z0-9%@—–]/.test(c) ? 0.6 : /[il.,:;'|!·()[\]-]/.test(c) ? 0.3 : 0.52
+  return n
+}
+/**
+ * 한국어 모델이 제대로 읽지 못한 줄. 확신이 낮거나, 줄의 길이에 견주어 글자가 너무 적다.
+ * 이 모델은 모르는 한자와 가나를 말없이 빼고 숫자만 자신 있게 읽는다('仓库A'를 'A'로).
+ * 한국어와 영어 줄의 채움은 가장 작은 것이 0.79였고, 빼먹은 줄은 거의 0.6 아래였다
+ */
+export const doubtful = (read: Read, w: number, h: number): boolean =>
+  read.mean < 0.9 || widthOf(read.text) < (0.6 * Math.max(w, h)) / Math.max(1, Math.min(w, h))
+
 /** 줄인 그림의 네 점을 [x, y, 폭, 높이] 천분율로 */
 export function permille(box: Quad, w: number, h: number): number[] {
   const at = (v: number, size: number): number => Math.min(1000, Math.max(0, Math.round((v / size) * 1000)))

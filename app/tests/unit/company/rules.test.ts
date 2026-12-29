@@ -111,7 +111,7 @@ describe('정책 합치기', () => {
     expect(mergeRules([file(null)], off)).toMatchObject({
       on: true,
       forced: true,
-      off: ['capture', 'recording', 'microphone', 'video', 'voice', 'transcribe', 'clipboard', 'ai'],
+      off: ['capture', 'recording', 'microphone', 'video', 'voice', 'transcribe', 'clipboard', 'ai', 'google'],
       openLinks: 'internal'
     })
   })

@@ -17,6 +17,7 @@ import { ContextMenu, type MenuItem } from '../../ui'
 import { openPlan as openAiPlan, type AiMade, useAiReady } from '../ai'
 import { addTask } from './AddTask'
 import { createEntry, toggleTask } from './actions'
+import { googleItems } from './google'
 import { entryMenu, isMenuKey, openContextMenu, type FieldMap } from './menu'
 import { endOf, type PlanItem } from './model/plan'
 import { Checkbox, enter } from './parts'
@@ -34,9 +35,14 @@ export function useKeepFocus(box: RefObject<HTMLElement | null>): (key: string |
   })
   return (k) => { key.current = k }
 }
-export const planName = (x: PlanItem): string => (x.kind === 'task' ? x.parts.name : showTitle(x.kind === 'entry' ? x.entry.title : x.reminder.title))
+export const planName = (x: PlanItem): string => (x.kind === 'task' ? x.parts.name : showTitle(x.kind === 'entry' ? x.entry.title : x.kind === 'google' ? x.event.title : x.reminder.title))
 const isDone = (x: PlanItem): boolean => (x.kind === 'task' ? x.task.isDone : x.kind === 'reminder' && x.reminder.isDone)
-function openPlan(x: PlanItem, e: { metaKey: boolean; ctrlKey: boolean }): void {
+function openPlan(x: PlanItem, e: { metaKey: boolean; ctrlKey: boolean; currentTarget: HTMLElement }): void {
+  // 앱의 기록이 아니라 열 것이 없다. 할 수 있는 일을 보인다
+  if (x.kind === 'google') {
+    openContextMenu(e.currentTarget)
+    return
+  }
   const ui = useUi.getState()
   const id = x.kind === 'task' ? x.task.entryId : x.kind === 'entry' ? x.entry.id : x.reminder.entryId
   const tab = e.metaKey || e.ctrlKey
@@ -57,11 +63,12 @@ export function PlanChip({ item: x, map, keep, onDay, style, grabAt, brief }: It
   const project = useProjectMap().get((x.kind === 'task' ? x.task.projectId : x.kind === 'entry' ? x.entry.projectId : null) ?? '')
   const name = planName(x)
   const done = isDone(x)
+  const fixed = done || x.kind === 'google'
   const minutes = x.start === null ? 0 : endOf(x) - x.start
   const when = x.start === null ? '' : x.kind === 'reminder' || brief ? toClock(x.start) : listed([toClock(x.start), spanLabel(minutes)])
   const onKeyDown = (e: KeyboardEvent<HTMLElement>): void => {
     const by = { ArrowUp: [-30, 0], ArrowDown: [30, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key]
-    if (by && e.altKey && !done && (by[0] ? x.start !== null : onDay)) {
+    if (by && e.altKey && !fixed && (by[0] ? x.start !== null : onDay)) {
       e.preventDefault()
       e.stopPropagation()
       keep(x.key)
@@ -69,20 +76,20 @@ export function PlanChip({ item: x, map, keep, onDay, style, grabAt, brief }: It
       if (by[1]) onDay!(by[1], x.date)
     } else if (isMenuKey(e)) { e.preventDefault(); openContextMenu(e.currentTarget) }
   }
-  const items = (): MenuItem[] => (x.kind === 'task' ? taskMenu(x.task) : x.kind === 'entry' ? entryMenu([x.entry], map) : [{ label: tr('알림 관리'), onSelect: () => useUi.getState().showDialog('reminders') }])
-  const kind = { task: tr('할 일'), entry: tr('기록@@하나'), reminder: tr('알림') }[x.kind]
+  const items = (): MenuItem[] => (x.kind === 'task' ? taskMenu(x.task) : x.kind === 'entry' ? entryMenu([x.entry], map) : x.kind === 'google' ? googleItems(x.event, x.date) : [{ label: tr('알림 관리'), onSelect: () => useUi.getState().showDialog('reminders') }])
+  const kind = { task: tr('할 일'), entry: tr('기록@@하나'), reminder: tr('알림'), google: tr('구글 일정') }[x.kind]
   const person = x.kind === 'task' && x.parts.person && `@${personLabel(x.parts.person)}`
   return (
     <ContextMenu items={items}>
       {/* biome-ignore lint/a11y/noStaticElementInteractions: 끌기용. 키보드로는 안쪽 단추에서 Alt+화살표로 옮긴다 */}
       <div
-        className={style ? s.block : s.chip} data-kind={x.kind} data-done={done} data-short={!!style && minutes < 45} data-past={x.date < localDate()} data-ev={x.key} data-task={x.kind === 'task' ? x.task.id : undefined} data-late={x.kind === 'task' && !done && x.date < localDate()} draggable={!done}
-        style={{ ...style, '--c': project?.color ?? 'var(--text-2)' } as CSSProperties} onDragStart={(e) => dragPlan(e, x, grabAt?.(e.clientY))}
+        className={style ? s.block : s.chip} data-kind={x.kind} data-done={done} data-short={!!style && minutes < 45} data-past={x.date < localDate()} data-ev={x.key} data-task={x.kind === 'task' ? x.task.id : undefined} data-late={x.kind === 'task' && !done && x.date < localDate()} draggable={!fixed}
+        style={{ ...style, '--c': (x.kind === 'google' ? x.event.color : project?.color) ?? 'var(--text-2)' } as CSSProperties} onDragStart={(e) => dragPlan(e, x, grabAt?.(e.clientY))}
       >
         {x.kind === 'task' && <Checkbox checked={done} aria-label={done ? tr('{name} 완료 취소', { name }) : tr('{name} 완료', { name })} onChange={(e) => void toggleTask(x.task, e.target.checked)} />}
         {x.kind === 'reminder' && <Bell size={13} />}
         <button
-          type="button" title={`${listed([name, person, when].filter((v) => !!v).map(String))}${done ? '' : `\n${tr('끌거나 Alt+화살표로 옮깁니다')}`}`} aria-label={listed([x.kind === 'task' ? name : `${kind}: ${name}`, ...(x.start === null ? [] : [toClock(x.start), spanLabel(minutes)])])}
+          type="button" title={`${listed([name, person, when].filter((v) => !!v).map(String))}${fixed ? '' : `\n${tr('끌거나 Alt+화살표로 옮깁니다')}`}`} aria-label={listed([x.kind === 'task' ? name : `${kind}: ${name}`, ...(x.start === null ? [] : [toClock(x.start), spanLabel(minutes)])])}
           onClick={(e) => openPlan(x, e)} onKeyDown={onKeyDown} onBlur={(e) => { if (e.relatedTarget) keep(null) }}
         >
           <strong className="truncate">{name}</strong>

@@ -9,7 +9,7 @@ import { useUi } from '../../lib/store'
 import { toastError } from '../../lib/toast'
 import { shortcutOf } from '../../../../shared/commands'
 import { Button, Input } from '../../ui'
-import { EARLIER, OLD_RELEASES, type Release } from './changelog'
+import { EARLIER, named, OLD_RELEASES, type Release } from './changelog'
 import { GUIDE } from './guide'
 import { MovingGuide } from './MovingGuide'
 import { Frame, usePlatformInfo, type Close } from './parts'
@@ -69,7 +69,7 @@ function ReleaseNotes({ r, marks }: { r: Release; marks?: boolean }): ReactEleme
   const settings = useSettings()
   return (
     <section>
-      <h3>{tr('버전 {version}', { version: r.version })}</h3>
+      <h3>{r.version.startsWith('S-Notion') ? r.version : tr('버전 {version}', { version: r.version })}</h3>
       {r.items.map(([title, detail]) => <div key={title} className={s.docItem}><strong>{title}</strong><p>{marks ? rich(detail, settings) : detail}</p></div>)}
     </section>
   )
@@ -100,9 +100,9 @@ export function WhatsNewDialog({ onClose }: Close): ReactElement {
         {version && <p className={s.muted}>{tr('지금 버전 {version}', { version })}</p>}
         <NewLook />
         {WHATS_NEW.map((r) => <ReleaseNotes key={r.version} r={newsOf(r)} marks />)}
-        {!foreign && EARLIER.map((r) => <ReleaseNotes key={r.version} r={r} marks />)}
+        {!foreign && EARLIER.map((r) => <ReleaseNotes key={r.version} r={named(r)} marks />)}
         {!old && <Button size="sm" variant="ghost" onClick={() => setOld(true)}>{foreign ? tr('이전 버전 보기@@한국어로만 있음') : tr('이전 버전 보기')}</Button>}
-        {old && <div lang="ko">{[...(foreign ? EARLIER : []), ...OLD_RELEASES].map((r) => <ReleaseNotes key={r.version} r={r} marks={EARLIER.includes(r)} />)}</div>}
+        {old && <div lang="ko">{[...(foreign ? EARLIER : []), ...OLD_RELEASES].map((r) => <ReleaseNotes key={r.version} r={named(r)} marks={EARLIER.includes(r)} />)}</div>}
       </div>
     </Frame>
   )

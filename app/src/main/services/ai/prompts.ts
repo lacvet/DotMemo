@@ -67,7 +67,13 @@ const JOBS: Record<Exclude<AiJob, 'ask'>, (say: string, today: string) => Told> 
 }
 const JOIN = `These are partial results made from consecutive pieces of one long source. Merge them into one result, removing repetition. ${PLAIN}`
 
-export interface Prompt { system: string; user: string; schema?: { name: string; schema: object } }
+export interface Prompt {
+  system: string
+  user: string
+  schema?: { name: string; schema: object }
+  /** 함께 보낼 그림의 data URL. 그림을 읽는 모델만 받는다 */
+  image?: string
+}
 /** 닫는 표시를 본문에 적어 자료 밖으로 나오지 못하게 한다 */
 const safe = (t: string): string => t.replace(/<(\/?note)/gi, '‹$1')
 const note = (p: AiPart, n?: number, kind?: string): string => `<note${n ? ` number="${n}"` : ''}${kind ? ` kind="${kind}"` : ''}${p.title ? ` title="${safe(p.title).replace(/"/g, "'")}"` : ''}${p.date ? ` date="${p.date}"` : ''}>\n${safe(p.text)}\n</note>`

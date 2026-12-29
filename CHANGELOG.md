@@ -2,10 +2,27 @@
 
 All notable changes to DotMemo are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-- **Major** (2.0.0): data that older versions cannot open, or a big change in how the app is used
-- **Minor** (1.1.0): new features
-- **Patch** (1.0.1): fixes
-- **Pre-release** (1.1.0-beta.1): something to try before the real release
+- **Major** (2.0.0): something you rely on breaks. Older versions cannot open the new data, a feature or a supported system is dropped, or a company policy setting changes its meaning
+- **Minor** (1.1.0): new features. Your data still opens in older versions
+- **Patch** (1.0.1): fixes only
+- **Pre-release** (1.1.0-beta.1, 1.1.0-rc.1): something to try before the real release
+
+A released version is never changed. If one has to be withdrawn, it stays in this list marked `[YANKED]`.
+
+## [Unreleased]
+
+## [1.3.0]
+
+### Added
+
+- The AI server check also tells whether the model reads images and whether embeddings are available.
+- Google Calendar events can be shown in the calendar, the weekly timetable and Today. DotMemo only reads them. You connect with your own Google Cloud OAuth client (type “Desktop app”); company mode or the policy setting `google: off` blocks the connection.
+
+## [1.2.0]
+
+### Added
+
+- Text in images is read in Japanese and Chinese too. Pictures that were already read are read once more in the background.
 
 ## [1.1.0]
 
@@ -41,6 +58,15 @@ The first public release. Before this, the app was called S-Notion and used the 
 ---
 
 ## 한국어
+
+### 1.3.0
+
+- **더한 것:** AI 서버 점검이 그림을 읽는 모델인지, 임베딩이 되는지도 알려 줍니다.
+- **더한 것:** 구글 달력의 일정을 달력, 주간 시간표, 오늘 화면에서 함께 봅니다. 읽기만 하며, 직접 만든 구글 클라우드의 ‘데스크톱 앱’ 클라이언트로 잇습니다. 사내 모드를 켜거나 정책에 `google: off`를 적으면 연결하지 않습니다.
+
+### 1.2.0
+
+- **더한 것:** 그림 속 일본어와 중국어도 읽습니다. 이미 읽은 그림은 뒤에서 한 번 다시 읽습니다.
 
 ### 1.1.0
 

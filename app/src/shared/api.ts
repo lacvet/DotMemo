@@ -5,6 +5,7 @@
  * - 메서드를 추가하면 API_SHAPE에도 이름을 추가해야 타입체크를 통과한다.
  */
 import type { AgentGuideApi } from './agent-guide'
+import { GOOGLE_API, type GoogleApi } from './google'
 import type { AiApi, AiText } from './ai'
 import type { AiTalkApi } from './ai-talk'
 import type { NotesInApi } from './notes-in'
@@ -352,6 +353,7 @@ export interface SNotionApi extends ToolApis {
   /** 다른 앱(Obsidian, Notion, Logseq, Joplin, Evernote, Markdown 폴더)의 자료 가져오기. 진행은 progress의 'notes-in'이다 */
   notesIn: NotesInApi
   ai: AiApi & AiTalkApi
+  google: GoogleApi
   agentGuide: AgentGuideApi
   exporter: {
     /** 저장 위치 대화상자를 띄우고 저장한 경로를 반환. 취소 시 null */
@@ -441,6 +443,7 @@ export const API_SHAPE: Shape = {
     lookUp: true, talk: true, plan: true, ready: true, readPicture: true, check: true
   },
   agentGuide: { state: true, install: true, remove: true, text: true },
+  google: GOOGLE_API,
   exporter: { run: true, privacy: true, importFiles: true, openFile: true, saveMarkdownAs: true, saveCsv: true, saveXlsx: true },
   lock: { state: true, unlock: true, lockNow: true, enable: true, change: true, disable: true },
   sync: { state: true, inspect: true, enable: true, disable: true, runNow: true, removePeer: true },
@@ -464,6 +467,8 @@ export interface SNotionEvents {
   'ai:text': AiText
   /** AI를 잇거나 끊었다. 다른 창의 단추와 명령도 바뀐다 */
   'ai:changed': null
+  /** 구글 달력을 잇거나 끊었거나, 새로 읽었다 */
+  'google:changed': null
   'lock:changed': T.LockState
   'sync:changed': T.SyncState
   'backup:changed': T.BackupStatus

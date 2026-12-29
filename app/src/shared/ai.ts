@@ -84,6 +84,10 @@ export interface AiCheck {
   thinks: boolean
   /** 정한 모양의 JSON으로 답했다 */
   shape: boolean
+  /** 그림 속 숫자를 맞게 읽었다. 바쁘거나 끊겨 보지 못했으면 null */
+  sees: boolean | null
+  /** 임베딩을 주는 모델의 이름. 찾지 못했으면 false, 바쁘거나 끊겨 보지 못했으면 null */
+  embeds: string | false | null
 }
 export interface AiText { id: string; text: string; thinking: boolean; turn: number; turns: number }
 export interface AiApi {

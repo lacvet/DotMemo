@@ -43,7 +43,7 @@ const INVALIDATES: Record<DataScope, string[]> = {
   properties: ['propertyDefs', 'propertyValues'],
   // 할 일 순서도 이 표에 있다 (ORDER_VIEW)
   views: ['views', 'tasks'],
-  settings: ['settings', 'company'],
+  settings: ['settings', 'company', 'google'],
   snippets: ['snippets'],
   all: []
 }
@@ -74,12 +74,14 @@ export function startInvalidation(): () => void {
   })
   const ai = (): void => { refresh('ai'); refresh('ai-ready') }
   // 관리자가 둔 정책 파일이 바뀌었다
-  const offPolicy = api.on('company:changed', () => { refresh('company'); ai() })
+  const offPolicy = api.on('company:changed', () => { refresh('company'); refresh('google'); ai() })
+  const offGoogle = api.on('google:changed', () => refresh('google'))
   const offAi = api.on('ai:changed', ai)
   return () => {
     off()
     offPolicy()
     offAi()
+    offGoogle()
     clearTimeout(timer)
     clearTimeout(links)
   }

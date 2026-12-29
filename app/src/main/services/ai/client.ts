@@ -1,17 +1,19 @@
 /** vLLM의 OpenAI 호환 서버와 말하는 어댑터. 흘러오는 답은 eventsource-parser로 읽는다 */
 import http, { type IncomingMessage } from 'node:http'
 import https from 'node:https'
-import tls from 'node:tls'
 import { createParser } from 'eventsource-parser'
 import type { AiAddress, AiModel } from '../../../shared/ai'
 import { tr } from '../../../shared/i18n'
 import { through } from '../../net-guard/gate'
+import { authorities } from '../authorities'
 
 export interface Target { at: AiAddress; key: string | null }
 export interface Ask {
   model: string
   system: string
   user: string
+  /** 함께 보낼 그림의 data URL */
+  image?: string
   /** 정해진 모양의 JSON으로 답하게 한다 */
   schema?: { name: string; schema: object }
   quick: boolean
@@ -22,10 +24,7 @@ const CONNECT_MS = 10_000
 /** 다른 사람의 요청이 밀려 있으면 첫 글자가 늦다 */
 const QUIET_MS = 180_000
 const MOST = 4_000_000
-
-let trusted: string[] | undefined
-/** 사내 인증 기관은 운영체제에만 등록되어 있다. 확인을 끄는 길은 두지 않는다 */
-const authorities = (): string[] => (trusted ??= [...new Set([...tls.getCACertificates('default'), ...tls.getCACertificates('system')])])
+const CHAT = '/chat/completions'
 
 function why(e: NodeJS.ErrnoException, signal: AbortSignal): Error {
   const code = e.code ?? ''
@@ -46,7 +45,7 @@ function open({ at, key }: Target, path: string, body: object | null, signal: Ab
     const data = body && Buffer.from(JSON.stringify(body))
     const req = (at.secure ? https : http).request(`${at.base}${path}`, {
       method: data ? 'POST' : 'GET', signal, agent: false, ...(at.secure && { ca: authorities() }),
-      headers: { accept: data ? 'text/event-stream' : 'application/json', ...(data && { 'content-type': 'application/json', 'content-length': data.length }), ...(key && { authorization: `Bearer ${key}` }) }
+      headers: { accept: path === CHAT ? 'text/event-stream' : 'application/json', ...(data && { 'content-type': 'application/json', 'content-length': data.length }), ...(key && { authorization: `Bearer ${key}` }) }
     }, resolve)
     const slow = setTimeout(() => req.destroy(Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' })), CONNECT_MS)
     req.on('socket', (s) => s.once(at.secure ? 'secureConnect' : 'connect', () => clearTimeout(slow)))
@@ -98,20 +97,36 @@ export function listModels(t: Target, signal: AbortSignal): Promise<AiModel[]> {
   })
 }
 
+/** 글마다 숫자 묶음 하나를 받는다. 임베딩 모델이 아니면 서버가 거절한다 */
+export function embed(t: Target, model: string, texts: string[], signal: AbortSignal): Promise<number[][]> {
+  return through(t.at.host, t.at.port, async () => {
+    try {
+      const res = await open(t, '/embeddings', { model, input: texts, encoding_format: 'float' }, signal)
+      if (res.statusCode !== 200) throw await refused(res)
+      let list: { embedding?: unknown }[] | undefined
+      try { list = (JSON.parse(await whole(res)) as { data?: [] } | null)?.data } catch { /* 모양이 다르면 빈 것으로 본다 */ }
+      return Array.isArray(list) ? list.flatMap((v) => (Array.isArray(v?.embedding) && v.embedding.every((n) => typeof n === 'number') ? [v.embedding as number[]] : [])) : []
+    } catch (e) {
+      throw why(e as Error, signal)
+    }
+  })
+}
+
 /** 답을 흘려 받는다. 생각한 글은 버리고, 생각하는 중이라는 것만 알린다 */
 export function chat(t: Target, ask: Ask, signal: AbortSignal, onText: (text: string, thinking: boolean) => void): Promise<Answer> {
+  const user = ask.image ? [{ type: 'image_url', image_url: { url: ask.image } }, { type: 'text', text: ask.user }] : ask.user
   const body = (extras: boolean): object => ({
-    model: ask.model, stream: true, temperature: 0.2, messages: [{ role: 'system', content: ask.system }, { role: 'user', content: ask.user }],
+    model: ask.model, stream: true, temperature: 0.2, messages: [{ role: 'system', content: ask.system }, { role: 'user', content: user }],
     ...(extras && ask.schema && { response_format: { type: 'json_schema', json_schema: ask.schema } }),
     ...(extras && ask.quick && { chat_template_kwargs: { enable_thinking: false } })
   })
   return through(t.at.host, t.at.port, async () => {
     try {
-      let res = await open(t, '/chat/completions', body(true), signal)
+      let res = await open(t, CHAT, body(true), signal)
       // 모르는 항목을 거절하는 서버가 있다. 모양은 시키는 말에도 적어 두었으므로 빼고 한 번 더 한다
       if ((res.statusCode === 400 || res.statusCode === 422) && (ask.schema || ask.quick)) {
         res.resume()
-        res = await open(t, '/chat/completions', body(false), signal)
+        res = await open(t, CHAT, body(false), signal)
       }
       if (res.statusCode !== 200) throw await refused(res)
       return await stream(res, onText)
